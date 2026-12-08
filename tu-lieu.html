@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chuyên đề &amp; Thư viện Tư liệu — Không gian Kịch Lưu Quang Vũ</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 52% 40% at 50% 8%, rgba(223, 186, 116, 0.08), transparent 65%),
+        radial-gradient(ellipse 46% 42% at 82% 76%, rgba(184, 46, 46, 0.06), transparent 65%);
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 5;
+      padding-top: 126px;
+    }
+
+    .page-intro {
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .page-h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 4.2vw, 54px);
+      font-weight: 600;
+      line-height: 1.16;
+      color: var(--ink-white);
+      margin-bottom: 18px;
+      max-width: 820px;
+    }
+
+    /* LONGFORM READING ESSAY (Frameless Editorial) */
+    .essay-section {
+      padding: 76px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .essay-measure {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .essay-title {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 3vw, 40px);
+      line-height: 1.24;
+      color: var(--ink-white);
+      margin-bottom: 24px;
+    }
+
+    .essay-copy p {
+      font-family: var(--font-literary);
+      font-size: 18px;
+      line-height: 1.92;
+      color: var(--ink-body);
+      margin-bottom: 24px;
+    }
+
+    .essay-copy p.drop-cap::first-letter {
+      float: left;
+      font-family: var(--font-serif);
+      font-size: 64px;
+      line-height: 0.85;
+      padding-right: 14px;
+      padding-top: 6px;
+      color: var(--gold);
+    }
+
+    .essay-copy h3 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      color: var(--ink-white);
+      margin: 38px 0 14px;
+    }
+
+    /* FRAMELESS FILTERABLE ARCHIVE INDEX */
+    .archive-section {
+      padding: 76px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .filter-strip {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+      margin: 24px 0 36px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .filter-tab {
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 4px 0;
+      transition: color 0.25s ease;
+    }
+
+    .filter-tab:hover,
+    .filter-tab.active {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .doc-index-list {
+      border-top: 1px solid var(--hairline);
+    }
+
+    .doc-row {
+      display: grid;
+      grid-template-columns: 160px 1fr auto;
+      gap: 32px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--hairline);
+      align-items: baseline;
+      transition: padding-left 0.4s var(--ease-expo), border-color 0.3s ease;
+    }
+
+    .doc-row:hover {
+      padding-left: 12px;
+      border-bottom-color: var(--gold);
+    }
+
+    .doc-cat {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .doc-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      color: var(--ink-white);
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .doc-desc {
+      font-size: 15px;
+      color: var(--ink-muted);
+      line-height: 1.7;
+      max-width: 680px;
+    }
+
+    /* BIBLIOGRAPHY */
+    .bib-section {
+      padding: 72px 0 12px;
+    }
+
+    .bib-rows {
+      list-style: none;
+      max-width: 900px;
+      border-top: 1px solid var(--hairline);
+      margin-top: 28px;
+    }
+
+    .bib-rows li {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--hairline);
+      font-size: 15.5px;
+      color: var(--ink-body);
+      line-height: 1.75;
+    }
+
+    @media (max-width: 900px) {
+      .doc-row { grid-template-columns: 1fr; gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="page-transition-veil" class="transition-veil is-entering">
+    <div class="veil-inner">
+      <span class="veil-kicker" id="veil-title">Chuyên đề &amp; Thư viện Tư liệu</span>
+      <div class="veil-line"></div>
+    </div>
+  </div>
+  <script>(function(){var s=sessionStorage.getItem('lqv_veil_title');if(s){document.getElementById('veil-title').textContent=s;sessionStorage.removeItem('lqv_veil_title');}})();</script>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="theatre-nav">
+    <a href="index.html" class="tn-brand" data-transition-title="Không gian Kịch Lưu Quang Vũ">
+      <div class="tn-seal">LV</div>
+      <div class="tn-title">Không gian Kịch Lưu Quang Vũ</div>
+    </a>
+    <nav aria-label="Điều hướng chính">
+      <ul class="tn-links">
+        <li><a href="doi-chieu.html" data-transition-title="Từ Văn bản đến Sân khấu">Văn bản → Sân khấu</a></li>
+        <li><a href="trien-lam.html" data-transition-title="Triển lãm Tiếp nhận số">Triển lãm Tiếp nhận</a></li>
+        <li><a href="tu-lieu.html" class="active" data-transition-title="Chuyên đề & Thư viện Tư liệu">Chuyên đề &amp; Tư liệu</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <div class="container">
+      <section class="page-intro hero-animate">
+        <span class="eyebrow-label fade-up">Cơ sở lý luận &amp; Lưu trữ học thuật</span>
+        <h1 class="page-h1">
+          <span class="mask-line"><span>Chuyên đề nghiên cứu &amp;</span></span>
+          <span class="mask-line mask-delay-1"><span>Thư viện Tư liệu</span></span>
+        </h1>
+        <p style="font-size:16.5px; color:var(--ink-muted); max-width:680px;" class="fade-up fade-delay-2">
+          Hệ thống hóa khung lý thuyết về sự chuyển đổi từ văn bản kịch sang nghệ thuật biểu diễn sân khấu cùng danh mục hồ sơ và thư mục tài liệu tham khảo của khóa luận.
+        </p>
+      </section>
+
+      <!-- CHUYÊN LUẬN TRỌNG TÂM -->
+      <section class="essay-section" data-reveal>
+        <div class="essay-measure">
+          <span class="eyebrow-label fade-up">Chuyên luận trọng tâm · Chương 1</span>
+          <h2 class="essay-title">
+            <span class="mask-line"><span>Tính lưỡng diện của văn bản kịch và</span></span>
+            <span class="mask-line mask-delay-1"><span>bài toán không gian tiếp nhận số</span></span>
+          </h2>
+
+          <div class="essay-copy fade-up fade-delay-2">
+            <p class="drop-cap">
+              Trong lịch sử sân khấu Việt Nam hiện đại, Lưu Quang Vũ giữ một vị trí đặc biệt hiếm có: các kịch bản của ông vừa đạt tới độ chín muồi về giá trị văn chương khi đọc trên trang giấy, vừa sở hữu khả năng bùng nổ mãnh liệt khi bước lên sàn diễn. Chính tính lưỡng diện ấy đặt ra yêu cầu nghiên cứu không thể tách rời văn bản văn học khỏi đời sống sân khấu của tác phẩm.
+            </p>
+
+            <h3>1. Từ ký hiệu ngôn từ đến hệ thống ký hiệu đa phương tiện</h3>
+            <p>
+              Nếu ở văn bản văn học, mọi xung đột, tâm lý và bối cảnh đều được mã hóa duy nhất bằng ngôn từ (lời thoại và chỉ dẫn sân khấu), thì khi chuyển sang kịch bản sân khấu, tác phẩm được mở rộng sang nhiều kênh biểu đạt đồng thời: bố cục không gian, sắc thái ánh sáng, âm thanh, đạo cụ, tiết tấu diễn xuất và phản ứng trực tiếp của khán phòng.
+            </p>
+
+            <blockquote class="editorial-quote">
+              “Văn bản kịch không phải là một cấu trúc khép kín trên trang giấy; nó là một bản tổng phổ mở chờ đợi ánh đèn sân khấu và sự đồng sáng tạo của đạo diễn, diễn viên cùng công chúng.”
+            </blockquote>
+
+            <h3>2. Vai trò của Không gian tiếp nhận số đối với di sản kịch nói</h3>
+            <p>
+              Nghệ thuật sân khấu mang tính “nhất thời”: buổi diễn kết thúc, thế hệ sau chủ yếu chỉ còn tiếp xúc với kịch bản in. Ứng dụng công nghệ web 3D và giao diện đối chiếu song song giúp tái hiện cầu nối sống động giữa trang giấy và ánh đèn rạp hát, đồng thời lưu giữ tiếng nói tiếp nhận của công chúng hôm nay.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- KHO HỒ SƠ TƯ LIỆU (KHÔNG CARD!) -->
+      <section class="archive-section" data-reveal>
+        <span class="eyebrow-label fade-up">Danh mục hồ sơ nghiên cứu</span>
+        <h2 class="essay-title" style="margin-bottom:0;">
+          <span class="mask-line"><span>Kho tư liệu phân loại theo chuyên đề</span></span>
+        </h2>
+
+        <div class="filter-strip fade-up fade-delay-1">
+          <button class="filter-tab active" onclick="locTuLieu('tat-ca', this)">Tất cả (06)</button>
+          <button class="filter-tab" onclick="locTuLieu('ly-luan', this)">Cơ sở lý luận</button>
+          <button class="filter-tab" onclick="locTuLieu('coi-nho', this)">Người trong cõi nhớ</button>
+          <button class="filter-tab" onclick="locTuLieu('toi-chung-ta', this)">Tôi và chúng ta</button>
+        </div>
+
+        <div class="doc-index-list fade-up fade-delay-2">
+          <a href="doi-chieu.html" class="doc-row" data-cat="ly-luan" data-transition-title="Từ Văn bản đến Sân khấu">
+            <span class="doc-cat">Lý luận · 01</span>
+            <div>
+              <div class="doc-title">Hệ thống chỉ dẫn sân khấu và chức năng dẫn hướng dàn dựng</div>
+              <p class="doc-desc">Phân loại các nhóm chỉ dẫn về không gian, ánh sáng, cử chỉ và khoảng lặng trong kịch Lưu Quang Vũ giai đoạn 1978–1988.</p>
+            </div>
+            <span style="color:var(--gold);">→</span>
+          </a>
+
+          <a href="doi-chieu.html?vo=coi-nho" class="doc-row" data-cat="coi-nho" data-transition-title="Người trong cõi nhớ">
+            <span class="doc-cat">Cõi nhớ · 02</span>
+            <div>
+              <div class="doc-title">Cấu trúc không gian “ba cõi” trên văn bản và trên sân khấu</div>
+              <p class="doc-desc">Đối chiếu quan niệm ba cõi trong nguyên tác 1982 với giải pháp màn voan và phân tầng ánh sáng ở bản dựng Nhà hát Kịch Việt Nam (2022).</p>
+            </div>
+            <span style="color:var(--gold);">→</span>
+          </a>
+
+          <a href="doi-chieu.html?vo=toi-chung-ta" class="doc-row" data-cat="toi-chung-ta" data-transition-title="Tôi và chúng ta">
+            <span class="doc-cat">Tôi &amp; Chúng ta · 03</span>
+            <div>
+              <div class="doc-title">Hiện tượng sân khấu 1985 và tiếng vọng trước thềm Đổi Mới</div>
+              <p class="doc-desc">Bối cảnh Xí nghiệp Thắng Lợi, tuyến nhân vật Hoàng Việt – Lê Sơn – Nguyễn Chính – Trương và phản hồi khán giả thập niên 1980.</p>
+            </div>
+            <span style="color:var(--gold);">→</span>
+          </a>
+
+          <a href="trien-lam.html" class="doc-row" data-cat="ly-luan" data-transition-title="Triển lãm Tiếp nhận số">
+            <span class="doc-cat">Lý luận · 04</span>
+            <div>
+              <div class="doc-title">Lý thuyết tiếp nhận (H. R. Jauss) và mô hình Nhân văn số</div>
+              <p class="doc-desc">Vận dụng khái niệm “tầm đón đợi” để lý giải cách thế hệ độc giả mới tiếp cận di sản kịch nói qua môi trường tương tác số.</p>
+            </div>
+            <span style="color:var(--gold);">→</span>
+          </a>
+
+          <a href="doi-chieu.html?vo=coi-nho" class="doc-row" data-cat="coi-nho" data-transition-title="Người trong cõi nhớ">
+            <span class="doc-cat">Cõi nhớ · 05</span>
+            <div>
+              <div class="doc-title">Chất thơ và ngầm ngôn trong lời thoại Bích, Nhà văn, Người bà</div>
+              <p class="doc-desc">Khảo sát nhạc tính của ngôn ngữ kịch Lưu Quang Vũ khi chuyển thành tiết tấu nói và khoảng lặng diễn xuất.</p>
+            </div>
+            <span style="color:var(--gold);">→</span>
+          </a>
+
+          <a href="doi-chieu.html?vo=toi-chung-ta" class="doc-row" data-cat="toi-chung-ta" data-transition-title="Tôi và chúng ta">
+            <span class="doc-cat">Tôi &amp; Chúng ta · 06</span>
+            <div>
+              <div class="doc-title">Nghệ thuật tổ chức xung đột chính luận qua đối thoại dồn dập</div>
+              <p class="doc-desc">Phân tích kỹ thuật ngắt lời, phản biện trực diện và chuyển trục đội hình nhân vật tạo cao trào trong phòng họp xí nghiệp.</p>
+            </div>
+            <span style="color:var(--gold);">→</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- THƯ MỤC TÀI LIỆU THAM KHẢO -->
+      <section class="bib-section" id="tham-khao" data-reveal>
+        <span class="eyebrow-label fade-up">Thư mục khóa luận</span>
+        <h2 class="essay-title">
+          <span class="mask-line"><span>Tài liệu tham khảo chọn lọc</span></span>
+        </h2>
+        <ol class="bib-rows fade-up fade-delay-1">
+          <li><strong style="color:var(--gold);">[1]</strong> Lưu Quang Vũ (2010), <em>Tuyển tập kịch Lưu Quang Vũ</em>, Nhà xuất bản Sân khấu, Hà Nội.</li>
+          <li><strong style="color:var(--gold);">[2]</strong> Phan Trọng Thưởng (2005), <em>Những vấn đề lịch sử văn học và sân khấu Việt Nam hiện đại</em>, Nhà xuất bản Khoa học xã hội, Hà Nội.</li>
+          <li><strong style="color:var(--gold);">[3]</strong> Patrice Pavis (1998), <em>Dictionary of the Theatre: Terms, Concepts, and Analysis</em>, University of Toronto Press.</li>
+          <li><strong style="color:var(--gold);">[4]</strong> Hans Robert Jauss (1982), <em>Toward an Aesthetic of Reception</em>, University of Minnesota Press.</li>
+          <li><strong style="color:var(--gold);">[5]</strong> Nhà hát Kịch Việt Nam (2022), <em>Tư liệu vở diễn “Người trong cõi nhớ”</em> — Đạo diễn NSƯT Trịnh Mai Nguyên.</li>
+        </ol>
+      </section>
+
+      <footer class="theatre-footer">
+        <div class="tf-grid">
+          <div>
+            <div class="tf-heading">Không gian Tiếp nhận số · Kịch Lưu Quang Vũ</div>
+            <p>Kho lưu trữ lý luận và tư liệu học thuật đồng bộ trong không gian sân khấu số.</p>
+          </div>
+          <div>
+            <div class="tf-heading">Điều hướng</div>
+            <ul class="tf-list">
+              <li><a href="index.html" data-transition-title="Không gian Kịch Lưu Quang Vũ">Trang chủ</a></li>
+              <li><a href="doi-chieu.html" data-transition-title="Từ Văn bản đến Sân khấu">Đối chiếu Văn bản → Sân khấu</a></li>
+              <li><a href="trien-lam.html" data-transition-title="Triển lãm Tiếp nhận số">Triển lãm Tiếp nhận số</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="tf-heading">Tác phẩm</div>
+            <ul class="tf-list">
+              <li><a href="doi-chieu.html?vo=coi-nho" data-transition-title="Người trong cõi nhớ">Người trong cõi nhớ (1982)</a></li>
+              <li><a href="doi-chieu.html?vo=toi-chung-ta" data-transition-title="Tôi và chúng ta">Tôi và chúng ta (1984)</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="tf-bottom">
+          <span>Chuyên trang nghiên cứu khóa luận Ngữ văn &amp; Sân khấu học.</span>
+          <span>Không gian chuyển cảnh liền mạch.</span>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    function locTuLieu(cat, btn) {
+      document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.doc-row').forEach(row => {
+        row.style.display = (cat === 'tat-ca' || row.dataset.cat === cat) ? 'grid' : 'none';
+      });
+    }
+  </script>
+  <script src="transitions.js"></script>
+</body>
+</html>

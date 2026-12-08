@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Triển lãm Tiếp nhận số — Không gian Kịch Lưu Quang Vũ</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 44% at 24% 16%, rgba(152, 194, 245, 0.07), transparent 65%),
+        radial-gradient(ellipse 52% 46% at 80% 70%, rgba(223, 186, 116, 0.08), transparent 65%);
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 5;
+      padding-top: 126px;
+    }
+
+    .page-intro {
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .page-h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 4.2vw, 54px);
+      font-weight: 600;
+      line-height: 1.16;
+      color: var(--ink-white);
+      margin-bottom: 18px;
+      max-width: 820px;
+    }
+
+    .band-section {
+      padding: 76px 0;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .band-title {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 2.8vw, 38px);
+      color: var(--ink-white);
+      line-height: 1.25;
+      margin-bottom: 36px;
+      max-width: 760px;
+    }
+
+    /* MODULE 1: LIVE STAGE LIGHTING LAB (Frameless viewport + pure hairline controls) */
+    .lab-layout {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .stage-live-box {
+      min-height: 360px;
+      padding: 46px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: background 0.7s ease;
+      border-top: 1px solid var(--hairline-gold);
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .mood-am {
+      background: radial-gradient(ellipse 65% 75% at 50% 10%, rgba(223, 174, 96, 0.24), transparent 72%), #0B0806;
+    }
+
+    .mood-trang-nghiem {
+      background: radial-gradient(ellipse 65% 75% at 50% 10%, rgba(132, 182, 240, 0.24), transparent 72%), #070B10;
+    }
+
+    .mood-kich-tinh {
+      background: radial-gradient(ellipse 65% 75% at 50% 10%, rgba(196, 52, 52, 0.28), transparent 72%), #100707;
+    }
+
+    .live-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .live-quote {
+      font-family: var(--font-literary);
+      font-style: italic;
+      font-size: clamp(22px, 2.2vw, 30px);
+      line-height: 1.55;
+      color: var(--ink-white);
+      margin: 34px 0;
+    }
+
+    .live-sound {
+      font-size: 14px;
+      color: var(--ink-muted);
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .live-note {
+      margin-top: 22px;
+      font-size: 15.5px;
+      color: var(--ink-body);
+      line-height: 1.8;
+    }
+
+    .ctrl-col {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .ctrl-title {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .ctrl-list {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .ctrl-item {
+      text-align: left;
+      background: none;
+      border: none;
+      border-bottom: 1px solid var(--hairline);
+      padding: 15px 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      color: var(--ink-muted);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      transition: color 0.25s ease, padding-left 0.35s var(--ease-expo), border-color 0.25s ease;
+    }
+
+    .ctrl-item:hover {
+      color: var(--ink-white);
+      padding-left: 8px;
+    }
+
+    .ctrl-item.active {
+      color: var(--ink-white);
+      border-bottom-color: var(--gold);
+      padding-left: 10px;
+      font-weight: 600;
+    }
+
+    .ctrl-item.active::after {
+      content: '●';
+      color: var(--gold);
+      font-size: 10px;
+    }
+
+    /* MODULE 2: 2-COLUMN FRAMELESS ERA COMPARISON */
+    .era-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+    }
+
+    .era-col {
+      padding-top: 24px;
+      border-top: 1px solid var(--hairline-gold);
+    }
+
+    .era-col h3 {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      color: var(--ink-white);
+      margin: 10px 0 16px;
+    }
+
+    .era-col p {
+      font-size: 16px;
+      color: var(--ink-body);
+      line-height: 1.8;
+      margin-bottom: 18px;
+    }
+
+    .era-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    .era-list li::before {
+      content: '— ';
+      color: var(--gold);
+    }
+
+    /* MODULE 3: FRAMELESS GUESTBOOK LIST ("GÓC CÕI NHỚ") */
+    .guestbook-rows {
+      border-top: 1px solid var(--hairline);
+      margin-bottom: 48px;
+    }
+
+    .gb-row {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 200px;
+      gap: 36px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--hairline);
+      align-items: baseline;
+    }
+
+    .gb-quote {
+      font-family: var(--font-literary);
+      font-style: italic;
+      font-size: 17px;
+      color: var(--ink-white);
+      line-height: 1.65;
+    }
+
+    .gb-comment {
+      font-size: 15px;
+      color: var(--ink-body);
+      line-height: 1.75;
+    }
+
+    .gb-author {
+      text-align: right;
+      font-size: 13.5px;
+      color: var(--gold);
+    }
+
+    .gb-author span {
+      display: block;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    /* Minimal Hairline Underline Inputs (NO clunky boxed form!) */
+    .minimal-form {
+      max-width: 820px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      margin-bottom: 24px;
+    }
+
+    .line-input,
+    .line-select,
+    .line-textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 12px 0;
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      color: var(--ink-white);
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .line-select option {
+      background: #120E0D;
+      color: var(--ink-white);
+    }
+
+    .line-input:focus,
+    .line-select:focus,
+    .line-textarea:focus {
+      border-bottom-color: var(--gold);
+    }
+
+    .line-textarea {
+      min-height: 76px;
+      resize: vertical;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 980px) {
+      .lab-layout,
+      .era-columns,
+      .gb-row,
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      .gb-author { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div id="page-transition-veil" class="transition-veil is-entering">
+    <div class="veil-inner">
+      <span class="veil-kicker" id="veil-title">Triển lãm Tiếp nhận số</span>
+      <div class="veil-line"></div>
+    </div>
+  </div>
+  <script>(function(){var s=sessionStorage.getItem('lqv_veil_title');if(s){document.getElementById('veil-title').textContent=s;sessionStorage.removeItem('lqv_veil_title');}})();</script>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="theatre-nav">
+    <a href="index.html" class="tn-brand" data-transition-title="Không gian Kịch Lưu Quang Vũ">
+      <div class="tn-seal">LV</div>
+      <div class="tn-title">Không gian Kịch Lưu Quang Vũ</div>
+    </a>
+    <nav aria-label="Điều hướng chính">
+      <ul class="tn-links">
+        <li><a href="doi-chieu.html" data-transition-title="Từ Văn bản đến Sân khấu">Văn bản → Sân khấu</a></li>
+        <li><a href="trien-lam.html" class="active" data-transition-title="Triển lãm Tiếp nhận số">Triển lãm Tiếp nhận</a></li>
+        <li><a href="tu-lieu.html" data-transition-title="Chuyên đề & Thư viện Tư liệu">Chuyên đề &amp; Tư liệu</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <div class="container">
+      <section class="page-intro hero-animate">
+        <span class="eyebrow-label fade-up">Ứng dụng Tiếp nhận số</span>
+        <h1 class="page-h1">
+          <span class="mask-line"><span>Triển lãm tương tác &amp;</span></span>
+          <span class="mask-line mask-delay-1"><span>Tiếp nhận đa thế hệ</span></span>
+        </h1>
+        <p style="font-size:16.5px; color:var(--ink-muted); max-width:680px;" class="fade-up fade-delay-2">
+          Thử nghiệm trực tiếp tác động của ánh sáng sân khấu lên cảm xúc lời thoại, đối sánh chân trời tiếp nhận giữa hai thế hệ và để lại dấu ấn trong Sổ lưu bút Cõi Nhớ.
+        </p>
+      </section>
+
+      <!-- MODULE 1: PHÒNG THỬ NGHIỆM ÁNH SÁNG -->
+      <section class="band-section" data-reveal>
+        <span class="eyebrow-label fade-up">01 · Trải nghiệm dàn dựng</span>
+        <h2 class="band-title">
+          <span class="mask-line"><span>Cùng một câu thoại — Cảm xúc biến chuyển</span></span>
+          <span class="mask-line mask-delay-1"><span>theo không khí ánh sáng sân khấu</span></span>
+        </h2>
+
+        <div class="lab-layout fade-up fade-delay-2">
+          <div>
+            <div class="stage-live-box mood-am" id="stage-canvas">
+              <div class="live-meta">
+                <span id="canvas-play">Người trong cõi nhớ (1982)</span>
+                <span id="canvas-mood-label">Ánh sáng: Ấm áp, hoài niệm</span>
+              </div>
+              <div class="live-quote" id="canvas-quote">
+                “Con người chỉ thực sự tan biến khi không còn sống trong lòng người khác nữa.”
+              </div>
+              <div class="live-sound" id="canvas-sound">
+                Âm thanh nền gợi ý: Tiếng gió nhẹ và tiếng đàn thưa thớt tạo khoảng lặng sâu lắng.
+              </div>
+            </div>
+            <p class="live-note" id="stage-commentary">
+              <strong style="color:var(--gold);">Nhận xét tiếp nhận:</strong> Đặt câu thoại dưới luồng sáng vàng ấm dịu làm nổi bật chất thơ, sự bao dung và nỗi khắc khoải về tình người trong vở diễn.
+            </p>
+          </div>
+
+          <aside class="ctrl-col">
+            <div>
+              <div class="ctrl-title">Chọn câu thoại khảo sát</div>
+              <div class="ctrl-list">
+                <button class="ctrl-item active" onclick="chonCauThoai('coi-nho', this)">Người trong cõi nhớ — Triết lý tồn tại</button>
+                <button class="ctrl-item" onclick="chonCauThoai('toi-chung-ta', this)">Tôi và chúng ta — Lời đối chất Hoàng Việt</button>
+              </div>
+            </div>
+
+            <div>
+              <div class="ctrl-title">Thay đổi sắc thái ánh sáng</div>
+              <div class="ctrl-list">
+                <button class="ctrl-item active" onclick="chonAnhSang('am', this)">Ánh sáng vàng ấm (Hoài niệm, sâu lắng)</button>
+                <button class="ctrl-item" onclick="chonAnhSang('trang-nghiem', this)">Ánh sáng xanh trầm (Tĩnh lặng, chiêm nghiệm)</button>
+                <button class="ctrl-item" onclick="chonAnhSang('kich-tinh', this)">Ánh sáng đỏ tương phản (Căng thẳng, đối đầu)</button>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- MODULE 2: CHÂN TRỜI TIẾP NHẬN HAI THỜI ĐẠI -->
+      <section class="band-section" data-reveal>
+        <span class="eyebrow-label eyebrow-cool fade-up">02 · Chân trời tiếp nhận (H. R. Jauss)</span>
+        <h2 class="band-title">
+          <span class="mask-line"><span>Sự dịch chuyển tiếp nhận qua bốn thập kỷ</span></span>
+        </h2>
+
+        <div class="era-columns fade-up fade-delay-2">
+          <article class="era-col">
+            <span class="eyebrow-label" style="margin-bottom:6px;">1982 – 1988 · Tại nhà hát</span>
+            <h3>Khán giả thời Đổi Mới: Cộng hưởng trực tiếp &amp; thời sự</h3>
+            <p>
+              Trong bối cảnh đất nước trước thềm Đổi Mới (1986), khán giả đến rạp xem <em>Tôi và chúng ta</em> hay <em>Người trong cõi nhớ</em> để nghe tiếng nói trung thực chạm thẳng vào trăn trở đời sống.
+            </p>
+            <ul class="era-list">
+              <li>Tiếp nhận tập thể, trực tiếp tại không gian rạp hát chật kín người.</li>
+              <li>Sức cộng hưởng nằm ở tính phản biện cơ chế cũ và sự thức tỉnh lương tâm.</li>
+              <li>Dấu vết tiếp nhận lưu lại qua báo chí phê bình và hồi ức nghệ sĩ.</li>
+            </ul>
+          </article>
+
+          <article class="era-col" style="border-top-color:rgba(152,194,245,0.4);">
+            <span class="eyebrow-label eyebrow-cool" style="margin-bottom:6px;">Đương đại · Không gian số</span>
+            <h3>Công chúng hôm nay: Tiếp nhận đa phương tiện &amp; phản tư</h3>
+            <p>
+              Không gian tiếp nhận số rút ngắn khoảng cách giữa kịch bản in truyền thống và bạn đọc trẻ bằng trải nghiệm 3D trực quan, đối chiếu song song và diễn đàn đối thoại mở.
+            </p>
+            <ul class="era-list">
+              <li>Tiếp nhận cá nhân hóa, chủ động đối chiếu từng chỉ dẫn sân khấu.</li>
+              <li>Đặt câu hỏi hiện sinh về ký ức, sự lãng quên và bản sắc cá nhân.</li>
+              <li>Độc giả trở thành người đồng kiến tạo ý nghĩa trên môi trường số.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <!-- MODULE 3: SỔ LƯU BÚT CÕI NHỚ (FRAMELESS EDITORIAL ROWS) -->
+      <section class="band-section" style="border-bottom:none;" data-reveal>
+        <span class="eyebrow-label fade-up">03 · Đối thoại cùng công chúng</span>
+        <h2 class="band-title">
+          <span class="mask-line"><span>Sổ lưu bút tiếp nhận — “Góc Cõi Nhớ”</span></span>
+        </h2>
+
+        <div class="guestbook-rows fade-up fade-delay-1" id="guestbook-list">
+          <article class="gb-row">
+            <div class="gb-quote">“Con người chỉ thực sự tan biến khi không còn sống trong lòng người khác nữa.”</div>
+            <p class="gb-comment">Đối chiếu chỉ dẫn sân khấu ba cõi với ánh sáng màn voan giúp mình cảm nhận rõ sự mong manh của ký ức và giá trị của tình thân.</p>
+            <div class="gb-author">Nguyễn Minh Anh<span>Sinh viên Ngữ văn</span></div>
+          </article>
+
+          <article class="gb-row">
+            <div class="gb-quote">“Không thể nhân danh một cái ‘chúng ta’ trừu tượng để bỏ mặc từng con người cụ thể.”</div>
+            <p class="gb-comment">Hơn 40 năm trôi qua nhưng xung đột giữa tư duy cũ và khát vọng đổi mới trong <em>Tôi và chúng ta</em> vẫn còn nguyên tính thời sự.</p>
+            <div class="gb-author">Trần Quốc Bảo<span>Khán giả tại Hà Nội</span></div>
+          </article>
+
+          <article class="gb-row">
+            <div class="gb-quote">“Khi còn sống, đừng tiết kiệm một lời yêu thương dành cho những người xung quanh.”</div>
+            <p class="gb-comment">Chuyển đổi ánh sáng trực tiếp trên câu thoại làm hiện lên rõ rệt chiều sâu của khoảng lặng sân khấu Lưu Quang Vũ.</p>
+            <div class="gb-author">Lê Thu Hà<span>Độc giả yêu văn học</span></div>
+          </article>
+        </div>
+
+        <div class="minimal-form fade-up fade-delay-2">
+          <h3 style="font-family:var(--font-serif); font-size:22px; color:var(--ink-white); margin-bottom:20px;">Ghi lại suy ngẫm của bạn</h3>
+          <div class="form-grid-2">
+            <input type="text" id="gb-name" class="line-input" placeholder="Họ tên của bạn..." />
+            <select id="gb-quote" class="line-select">
+              <option value="Con người chỉ thực sự tan biến khi không còn sống trong lòng người khác nữa.">Người trong cõi nhớ — Về sự tồn tại trong ký ức</option>
+              <option value="Không thể nhân danh một cái ‘chúng ta’ trừu tượng để bỏ mặc từng con người cụ thể.">Tôi và chúng ta — Về cá nhân và tập thể</option>
+              <option value="Những gì cần làm cho cuộc đời và tình yêu thì phải làm ngay khi còn sống.">Người trong cõi nhớ — Lời thức tỉnh lương tâm</option>
+            </select>
+          </div>
+          <textarea id="gb-text" class="line-textarea" placeholder="Viết vài dòng cảm nhận sau khi trải nghiệm không gian kịch Lưu Quang Vũ..."></textarea>
+          <button type="button" class="editorial-link" onclick="themLuuBut()">
+            <span>Gửi vào Sổ lưu bút Cõi Nhớ</span><span class="arrow">→</span>
+          </button>
+        </div>
+      </section>
+
+      <footer class="theatre-footer">
+        <div class="tf-grid">
+          <div>
+            <div class="tf-heading">Không gian Tiếp nhận số · Kịch Lưu Quang Vũ</div>
+            <p>Phòng triển lãm tương tác và lưu trữ tiếng nói tiếp nhận của độc giả đương đại.</p>
+          </div>
+          <div>
+            <div class="tf-heading">Điều hướng</div>
+            <ul class="tf-list">
+              <li><a href="index.html" data-transition-title="Không gian Kịch Lưu Quang Vũ">Trang chủ</a></li>
+              <li><a href="doi-chieu.html" data-transition-title="Từ Văn bản đến Sân khấu">Đối chiếu Văn bản → Sân khấu</a></li>
+              <li><a href="tu-lieu.html" data-transition-title="Chuyên đề & Tư liệu">Chuyên đề &amp; Thư viện Tư liệu</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="tf-heading">Khảo sát</div>
+            <ul class="tf-list">
+              <li><a href="doi-chieu.html?vo=coi-nho" data-transition-title="Người trong cõi nhớ">Người trong cõi nhớ (1982)</a></li>
+              <li><a href="doi-chieu.html?vo=toi-chung-ta" data-transition-title="Tôi và chúng ta">Tôi và chúng ta (1984)</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="tf-bottom">
+          <span>Chuyên trang nghiên cứu khóa luận Ngữ văn &amp; Sân khấu học.</span>
+          <span>Không gian chuyển cảnh liền mạch.</span>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    const MOODS = {
+      'am': {
+        cls: 'mood-am', label: 'Ánh sáng: Ấm áp, hoài niệm',
+        sound: 'Âm thanh nền gợi ý: Tiếng gió nhẹ và tiếng đàn thưa thớt tạo khoảng lặng sâu lắng.',
+        note: '<strong style="color:var(--gold);">Nhận xét tiếp nhận:</strong> Đặt câu thoại dưới luồng sáng vàng ấm dịu làm nổi bật chất thơ, sự bao dung và nỗi khắc khoải về tình người.'
+      },
+      'trang-nghiem': {
+        cls: 'mood-trang-nghiem', label: 'Ánh sáng: Xanh trầm, chiêm nghiệm',
+        sound: 'Âm thanh nền gợi ý: Sự tĩnh lặng tuyệt đối, chỉ còn nhịp đồng hồ chậm rãi.',
+        note: '<strong style="color:var(--cool-moon);">Nhận xét tiếp nhận:</strong> Tông ánh sáng xanh trầm khắc sâu chiều sâu triết lý và tính phản tư, buộc khán giả đối diện trực tiếp với câu hỏi về thời gian.'
+      },
+      'kich-tinh': {
+        cls: 'mood-kich-tinh', label: 'Ánh sáng: Đỏ tương phản, đối đầu',
+        sound: 'Âm thanh nền gợi ý: Tiếng máy xưởng dồn dập và nhịp đối thoại ngắt câu quyết liệt.',
+        note: '<strong style="color:#E37A76;">Nhận xét tiếp nhận:</strong> Sắc đỏ trầm tương phản mạnh đẩy cao nhịp kịch tính, phù hợp với trường đoạn tranh luận nảy lửa trong <em>Tôi và chúng ta</em>.'
+      }
+    };
+
+    function chonCauThoai(vo, btn) {
+      const q = document.getElementById('canvas-quote');
+      const p = document.getElementById('canvas-play');
+      if (vo === 'coi-nho') {
+        p.textContent = 'Người trong cõi nhớ (1982)';
+        q.textContent = '“Con người chỉ thực sự tan biến khi không còn sống trong lòng người khác nữa.”';
+      } else {
+        p.textContent = 'Tôi và chúng ta (1984) — Giám đốc Hoàng Việt';
+        q.textContent = '“Nếu từng người thợ không được sống bằng sức lao động thật của mình thì cái ‘chúng ta’ ấy chỉ là vỏ rỗng!”';
+      }
+      btn.parentElement.querySelectorAll('.ctrl-item').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function chonAnhSang(mode, btn) {
+      const m = MOODS[mode];
+      document.getElementById('stage-canvas').className = 'stage-live-box ' + m.cls;
+      document.getElementById('canvas-mood-label').textContent = m.label;
+      document.getElementById('canvas-sound').textContent = m.sound;
+      document.getElementById('stage-commentary').innerHTML = m.note;
+      btn.parentElement.querySelectorAll('.ctrl-item').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function themLuuBut() {
+      const name = document.getElementById('gb-name').value.trim() || 'Bạn đọc tham quan';
+      const quote = document.getElementById('gb-quote').value;
+      const text = document.getElementById('gb-text').value.trim();
+      if (!text) return;
+      const row = document.createElement('article');
+      row.className = 'gb-row';
+      row.innerHTML = `
+        <div class="gb-quote">“${quote}”</div>
+        <p class="gb-comment">${text}</p>
+        <div class="gb-author">${name}<span>Vừa gửi cảm nhận</span></div>
+      `;
+      document.getElementById('guestbook-list').prepend(row);
+      document.getElementById('gb-text').value = '';
+    }
+  </script>
+  <script src="transitions.js"></script>
+</body>
+</html>

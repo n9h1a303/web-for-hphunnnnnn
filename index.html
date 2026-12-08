@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Không gian Tiếp nhận số — Kịch Lưu Quang Vũ</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    #world-3d-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+    }
+
+    #world-3d-canvas canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .cinema-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(ellipse 80% 74% at 50% 50%, rgba(5, 4, 4, 0) 42%, rgba(4, 3, 3, 0.54) 100%);
+    }
+
+    /* Right-side vertical chapter scrubber */
+    .chapter-rail {
+      position: fixed;
+      right: 28px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .rail-track {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.18);
+      z-index: -1;
+    }
+
+    #scroll-progress-line {
+      width: 100%;
+      height: 0%;
+      background: var(--gold);
+    }
+
+    .chapter-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: #090606;
+      cursor: pointer;
+      padding: 0;
+      transition: all 0.3s var(--ease-expo);
+    }
+
+    .chapter-dot.active {
+      background: var(--gold);
+      border-color: var(--gold);
+      transform: scale(1.45);
+      box-shadow: 0 0 14px rgba(223, 186, 116, 0.75);
+    }
+
+    /* Continuous Frameless Story Flow — ZERO CARDS, ZERO BOXES */
+    .story-flow {
+      position: relative;
+      z-index: 10;
+      pointer-events: none; /* Lets mouse brush directly across the 3D velvet curtain! */
+    }
+
+    .station-section {
+      min-height: 128vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 84px;
+      max-width: 1420px;
+      margin: 0 auto;
+    }
+
+    .station-opening {
+      min-height: 112vh;
+      justify-content: center;
+      text-align: center;
+      flex-direction: column;
+    }
+
+    .station-right { justify-content: flex-end; }
+    .station-left  { justify-content: flex-start; }
+    .station-center {
+      min-height: 112vh;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    /* PURE FRAMELESS EDITORIAL BLOCK (No background box, no border, no card!) */
+    .editorial-block {
+      width: 100%;
+      max-width: 510px;
+      pointer-events: auto;
+    }
+
+    .editorial-title {
+      font-family: var(--font-serif);
+      font-size: clamp(32px, 3.4vw, 48px);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--ink-white);
+      margin-bottom: 22px;
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.85);
+    }
+
+    .editorial-body {
+      font-size: 16.5px;
+      line-height: 1.85;
+      color: var(--ink-body);
+      margin-bottom: 24px;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.9);
+    }
+
+    .editorial-meta {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      padding-top: 16px;
+      border-top: 1px solid var(--hairline);
+      margin-bottom: 22px;
+    }
+
+    /* Opening Hero — Pure Typography Floating Over Touch-Interactive Velvet */
+    .opening-wrap {
+      max-width: 920px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .opening-title {
+      font-family: var(--font-serif);
+      font-size: clamp(36px, 5vw, 64px);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink-white);
+      margin-bottom: 22px;
+      text-shadow: 0 8px 36px rgba(0, 0, 0, 0.9);
+    }
+
+    .opening-lead {
+      font-family: var(--font-literary);
+      font-style: italic;
+      font-size: clamp(16.5px, 1.5vw, 20.5px);
+      max-width: 680px;
+      color: rgba(250, 244, 232, 0.9);
+      line-height: 1.72;
+      margin-bottom: 36px;
+      text-shadow: 0 3px 20px rgba(0, 0, 0, 0.95);
+    }
+
+    .opening-actions {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      flex-wrap: wrap;
+      justify-content: center;
+      pointer-events: auto;
+    }
+
+    .touch-hint {
+      margin-top: 44px;
+      font-size: 12.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(250, 244, 232, 0.62);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
+    }
+
+    /* Finale Editorial Index Rows (NO CARDS — pure hairline magazine index!) */
+    .portal-index-wrap {
+      width: 100%;
+      max-width: 880px;
+      pointer-events: auto;
+    }
+
+    .index-list {
+      margin-top: 34px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .index-row {
+      display: grid;
+      grid-template-columns: 72px 1fr auto;
+      gap: 24px;
+      align-items: baseline;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--hairline);
+      transition: padding-left 0.45s var(--ease-expo), border-color 0.35s ease;
+    }
+
+    .index-row:hover {
+      padding-left: 14px;
+      border-bottom-color: var(--gold);
+    }
+
+    .index-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 15px;
+      color: var(--gold);
+    }
+
+    .index-name {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      color: var(--ink-white);
+      margin-bottom: 6px;
+      transition: color 0.3s ease;
+    }
+
+    .index-row:hover .index-name {
+      color: var(--gold);
+    }
+
+    .index-desc {
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      max-width: 560px;
+      line-height: 1.65;
+    }
+
+    .index-arrow {
+      font-size: 20px;
+      color: var(--ink-muted);
+      transition: transform 0.4s var(--ease-expo), color 0.3s ease;
+    }
+
+    .index-row:hover .index-arrow {
+      transform: translateX(8px);
+      color: var(--gold);
+    }
+
+    @media (max-width: 960px) {
+      .station-section { padding: 96px 24px; justify-content: center; }
+      .chapter-rail { display: none; }
+      .index-row { grid-template-columns: 44px 1fr auto; gap: 14px; }
+      .index-name { font-size: 21px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="page-transition-veil" class="transition-veil is-entering">
+    <div class="veil-inner">
+      <span class="veil-kicker" id="veil-title">Không gian Kịch Lưu Quang Vũ</span>
+      <div class="veil-line"></div>
+    </div>
+  </div>
+  <script>(function(){var s=sessionStorage.getItem('lqv_veil_title');if(s){document.getElementById('veil-title').textContent=s;sessionStorage.removeItem('lqv_veil_title');}})();</script>
+  <!-- ONE CONTINUOUS INTERACTIVE 3D THEATRE WORLD -->
+  <div id="world-3d-canvas" aria-hidden="true"></div>
+  <div class="cinema-vignette" aria-hidden="true"></div>
+
+  <header class="theatre-nav">
+    <a href="index.html" class="tn-brand" data-transition-title="Không gian Kịch Lưu Quang Vũ">
+      <div class="tn-seal">LV</div>
+      <div class="tn-title">Không gian Kịch Lưu Quang Vũ</div>
+    </a>
+    <nav aria-label="Điều hướng chính">
+      <ul class="tn-links">
+        <li><a href="doi-chieu.html" data-transition-title="Từ Văn bản đến Sân khấu">Văn bản → Sân khấu</a></li>
+        <li><a href="trien-lam.html" data-transition-title="Triển lãm Tiếp nhận số">Triển lãm Tiếp nhận</a></li>
+        <li><a href="tu-lieu.html" data-transition-title="Chuyên đề & Thư viện Tư liệu">Chuyên đề &amp; Tư liệu</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <aside class="chapter-rail" aria-label="Tiến trình sân khấu">
+    <div class="rail-track"><div id="scroll-progress-line"></div></div>
+    <button class="chapter-dot active" data-target="tram-0" title="00 · Mở màn rèm nhung"></button>
+    <button class="chapter-dot" data-target="tram-1" title="01 · Văn bản văn học"></button>
+    <button class="chapter-dot" data-target="tram-2" title="02 · Người trong cõi nhớ"></button>
+    <button class="chapter-dot" data-target="tram-3" title="03 · Tôi và chúng ta"></button>
+    <button class="chapter-dot" data-target="tram-4" title="04 · Không gian Tiếp nhận số"></button>
+  </aside>
+
+  <main class="story-flow">
+
+    <!-- TRẠM 0: MỞ MÀN RÈM NHUNG ĐỎ 3D (CHẠM CHUỘT TẠO GỢN SÓNG VẢI THẬT!) -->
+    <section id="tram-0" class="station-section station-opening">
+      <div class="opening-wrap hero-animate">
+        <span class="eyebrow-label fade-up">Khóa luận Nghiên cứu · Lưu Quang Vũ (1948–1988)</span>
+        <h1 class="opening-title">
+          <span class="mask-line"><span>Sự chuyển đổi từ văn bản văn học</span></span>
+          <span class="mask-line mask-delay-1"><span>đến kịch bản sân khấu</span></span>
+        </h1>
+        <p class="opening-lead fade-up fade-delay-2">
+          Di chuyển con trỏ để chạm vào mặt nhung sân khấu, rồi cuộn chậm để vén màn — bước vào hành trình con chữ hóa thành ánh sáng qua <strong>Người trong cõi nhớ</strong> và <strong>Tôi và chúng ta</strong>.
+        </p>
+        <div class="opening-actions fade-up fade-delay-3">
+          <button type="button" id="btn-open-world" class="editorial-link">
+            <span>Vén màn bước vào sân khấu</span>
+            <span class="arrow">↓</span>
+          </button>
+          <a href="doi-chieu.html" class="editorial-link" data-transition-title="Đối chiếu Văn bản → Sân khấu">
+            <span>Mở bảng Đối chiếu Văn bản – Sân khấu</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+        <div class="touch-hint fade-up fade-delay-4">Di chuột chạm rèm · Cuộn xuống để mở màn</div>
+      </div>
+    </section>
+
+    <!-- TRẠM 1: TIỂU CẢNH BÀN VIẾT (TRÁI) · CHỮ EDITORIAL THUẦN (PHẢI) -->
+    <section id="tram-1" class="station-section station-right">
+      <article class="editorial-block" data-reveal>
+        <span class="eyebrow-label fade-up">01 / 04 · Lớp Văn bản văn học (1982–1984)</span>
+        <h2 class="editorial-title">
+          <span class="mask-line"><span>Từ trang bản thảo lặng im</span></span>
+          <span class="mask-line mask-delay-1"><span>đến “mã nguồn” sân khấu</span></span>
+        </h2>
+        <p class="editorial-body fade-up fade-delay-1">
+          Trước khi ánh đèn rạp hát bật sáng, kịch Lưu Quang Vũ khởi đầu trên trang giấy bằng những dòng lời thoại giàu nhạc tính và hệ thống chỉ dẫn sân khấu ngắn gọn nhưng hàm chứa sẵn không gian, độ cao và khoảng lặng diễn xuất.
+        </p>
+        <blockquote class="editorial-quote fade-up fade-delay-2">
+          “Văn bản kịch không phải cấu trúc khép kín trên giấy; nó là bản tổng phổ mở chờ đợi ánh sáng và sự đồng sáng tạo trên sàn diễn.”
+        </blockquote>
+        <div class="editorial-meta fade-up fade-delay-3">
+          Bàn viết kịch thập niên 1980 · Đèn chụp xanh &amp; Trang kịch bản gốc đối chiếu
+        </div>
+        <div class="fade-up fade-delay-3">
+          <a href="tu-lieu.html" class="editorial-link" data-transition-title="Chuyên đề & Cơ sở Lý luận">
+            <span>Đọc cơ sở lý luận chuyên sâu</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <!-- TRẠM 2: TIỂU CẢNH NGƯỜI TRONG CÕI NHỚ (PHẢI) · CHỮ EDITORIAL THUẦN (TRÁI) -->
+    <section id="tram-2" class="station-section station-left">
+      <article class="editorial-block" data-reveal>
+        <span class="eyebrow-label eyebrow-cool fade-up">02 / 04 · Người trong cõi nhớ (1982)</span>
+        <h2 class="editorial-title">
+          <span class="mask-line"><span>Ánh sáng ước lệ và</span></span>
+          <span class="mask-line mask-delay-1"><span>kiến trúc đồng hiện Ba Cõi</span></span>
+        </h2>
+        <p class="editorial-body fade-up fade-delay-1">
+          Ba dòng chỉ dẫn về “không gian mơ hồ” trong nguyên tác được sân khấu hóa thành ba tầng không gian đồng tâm, tấm màn voan lụa gợn khẽ và tương phản ánh trăng lạnh với vệt sáng ký ức hắt qua khe cửa.
+        </p>
+        <blockquote class="editorial-quote fade-up fade-delay-2" style="border-left-color:var(--cool-moon);">
+          “Con người chỉ thực sự tan biến khi không còn sống trong lòng người khác nữa.”
+        </blockquote>
+        <div class="editorial-meta fade-up fade-delay-3">
+          Nhân vật khảo sát: Bích, Nhà văn, Người bà, Ông già trồng cây
+        </div>
+        <div class="fade-up fade-delay-3">
+          <a href="doi-chieu.html?vo=coi-nho" class="editorial-link" data-transition-title="Đối chiếu: Người trong cõi nhớ">
+            <span>Xem đối chiếu Văn bản ↔ Sân khấu</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <!-- TRẠM 3: TIỂU CẢNH TÔI VÀ CHÚNG TA (TRÁI) · CHỮ EDITORIAL THUẦN (PHẢI) -->
+    <section id="tram-3" class="station-section station-right">
+      <article class="editorial-block" data-reveal>
+        <span class="eyebrow-label fade-up">03 / 04 · Tôi và chúng ta (1984)</span>
+        <h2 class="editorial-title">
+          <span class="mask-line"><span>Chiếc bàn họp Xí nghiệp</span></span>
+          <span class="mask-line mask-delay-1"><span>và xung đột Đổi Mới</span></span>
+        </h2>
+        <p class="editorial-body fade-up fade-delay-1">
+          Ánh sáng tương phản mạnh biến chiếc bàn họp Xí nghiệp Thắng Lợi thành chiến tuyến chia đôi hai cơ chế — nơi Giám đốc Hoàng Việt và Kỹ sư Lê Sơn đối chất trực diện với phe bảo thủ Nguyễn Chính, Quản đốc Trương.
+        </p>
+        <blockquote class="editorial-quote fade-up fade-delay-2">
+          “Không thể nhân danh một cái ‘chúng ta’ trừu tượng để bỏ mặc từng con người cụ thể!”
+        </blockquote>
+        <div class="editorial-meta fade-up fade-delay-3">
+          Phòng họp Xí nghiệp Thắng Lợi · Chồng sổ sách bảo thủ ↔ Bản vẽ mở rộng sản xuất
+        </div>
+        <div class="fade-up fade-delay-3">
+          <a href="doi-chieu.html?vo=toi-chung-ta" class="editorial-link" data-transition-title="Đối chiếu: Tôi và chúng ta">
+            <span>Xem đối chiếu Văn bản ↔ Sân khấu</span>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <!-- TRẠM 4: KHÔNG GIAN TIẾP NHẬN SỐ — DANH MỤC ĐƯỜNG KẺ THUẦN (KHÔNG CARD!) -->
+    <section id="tram-4" class="station-section station-center">
+      <div class="portal-index-wrap" data-reveal>
+        <span class="eyebrow-label fade-up">04 / 04 · Bước vào các phòng chuyên môn</span>
+        <h2 class="editorial-title" style="max-width:740px;">
+          <span class="mask-line"><span>Không gian Tiếp nhận số</span></span>
+        </h2>
+
+        <div class="index-list fade-up fade-delay-2">
+          <a href="doi-chieu.html" class="index-row" data-transition-title="Từ Văn bản đến Sân khấu">
+            <span class="index-num">01</span>
+            <div>
+              <div class="index-name">Đối chiếu Văn bản → Sân khấu</div>
+              <p class="index-desc">Đọc song song nguyên tác lời thoại &amp; chỉ dẫn sân khấu với lớp giải mã không gian, ánh sáng và bảng đối chiếu học thuật.</p>
+            </div>
+            <span class="index-arrow">→</span>
+          </a>
+
+          <a href="trien-lam.html" class="index-row" data-transition-title="Triển lãm Tiếp nhận số">
+            <span class="index-num">02</span>
+            <div>
+              <div class="index-name">Triển lãm &amp; Tương tác Tiếp nhận</div>
+              <p class="index-desc">Thử thay đổi sắc thái ánh sáng trên câu thoại kinh điển, đối chiếu khán giả 1980s ↔ hôm nay và ghi Sổ lưu bút Cõi Nhớ.</p>
+            </div>
+            <span class="index-arrow">→</span>
+          </a>
+
+          <a href="tu-lieu.html" class="index-row" data-transition-title="Chuyên đề & Thư viện Tư liệu">
+            <span class="index-num">03</span>
+            <div>
+              <div class="index-name">Chuyên đề Lý luận &amp; Tư liệu</div>
+              <p class="index-desc">Bài chuyên luận dài về tính lưỡng diện kịch bản, danh mục hồ sơ phân loại và thư mục tài liệu tham khảo khóa luận.</p>
+            </div>
+            <span class="index-arrow">→</span>
+          </a>
+        </div>
+
+        <div class="fade-up fade-delay-3" style="margin-top:34px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; font-size:13.5px; color:var(--ink-muted);">
+          <span>Đề tài: <em>Sự chuyển đổi từ văn bản văn học đến kịch bản sân khấu trong kịch Lưu Quang Vũ</em></span>
+          <a href="#tram-0" class="editorial-link" style="font-size:13.5px;"><span>Quay lại đầu màn</span><span class="arrow">↑</span></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+  <script src="theatre-world-3d.js"></script>
+  <script src="transitions.js"></script>
+</body>
+</html>

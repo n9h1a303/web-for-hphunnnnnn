@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Từ Văn bản đến Sân khấu — Không gian Kịch Lưu Quang Vũ</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 55% 42% at 74% 12%, rgba(223, 186, 116, 0.08), transparent 65%),
+        radial-gradient(ellipse 48% 44% at 18% 72%, rgba(184, 46, 46, 0.07), transparent 65%);
+    }
+
+    .page-shell {
+      position: relative;
+      z-index: 5;
+      padding-top: 126px;
+    }
+
+    .page-intro {
+      padding-bottom: 44px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .page-h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(34px, 4.2vw, 54px);
+      font-weight: 600;
+      line-height: 1.16;
+      color: var(--ink-white);
+      margin-bottom: 18px;
+      max-width: 820px;
+    }
+
+    .page-lead {
+      font-size: 16.5px;
+      color: var(--ink-muted);
+      max-width: 680px;
+      line-height: 1.8;
+    }
+
+    /* Hairline Play Selector Bar (NO pill boxes / cards!) */
+    .play-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      padding: 26px 0;
+      border-bottom: 1px solid var(--hairline);
+      margin-bottom: 52px;
+    }
+
+    .play-tab-row,
+    .cue-tab-row {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+    }
+
+    .tab-text-btn {
+      background: none;
+      border: none;
+      font-family: var(--font-serif);
+      font-size: 20px;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 8px 0;
+      position: relative;
+      transition: color 0.3s ease;
+    }
+
+    .tab-text-btn::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s var(--ease-expo);
+    }
+
+    .tab-text-btn:hover,
+    .tab-text-btn.active {
+      color: var(--ink-white);
+    }
+
+    .tab-text-btn.active::after {
+      transform: scaleX(1);
+    }
+
+    .cue-text-btn {
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 6px 0;
+      transition: color 0.25s ease;
+    }
+
+    .cue-text-btn:hover,
+    .cue-text-btn.active {
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* FRAMELESS 2-COLUMN SPLIT (Separated only by 1px hairline — ZERO cards!) */
+    .split-editorial {
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .col-heading-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--hairline-gold);
+      margin-bottom: 32px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .lit-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      color: var(--ink-white);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .lit-context {
+      font-size: 15px;
+      color: var(--ink-muted);
+      margin-bottom: 34px;
+    }
+
+    /* Frameless Interactive Script Passages */
+    .script-entry {
+      padding: 24px 0 24px 24px;
+      border-left: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-bottom: 1px solid var(--hairline);
+      cursor: pointer;
+      transition: border-color 0.35s ease, padding-left 0.4s var(--ease-expo), opacity 0.35s ease;
+      opacity: 0.58;
+    }
+
+    .script-entry:hover {
+      opacity: 0.88;
+      border-left-color: rgba(223, 186, 116, 0.55);
+    }
+
+    .script-entry.active {
+      opacity: 1;
+      border-left-color: var(--gold);
+      padding-left: 30px;
+    }
+
+    .script-speaker-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .speaker-cap {
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .cue-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .dialogue-copy {
+      font-family: var(--font-literary);
+      font-size: 18px;
+      line-height: 1.85;
+      color: var(--ink-white);
+    }
+
+    .direction-copy {
+      font-family: var(--font-literary);
+      font-style: italic;
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: #E5A09A;
+      margin-top: 12px;
+    }
+
+    /* RIGHT COLUMN: Sticky Theatrical Decoding (Animated swap!) */
+    .col-right-sticky {
+      position: sticky;
+      top: 104px;
+      padding-left: 56px;
+      border-left: 1px solid var(--hairline);
+    }
+
+    .stage-photo-wrap {
+      overflow: hidden;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .stage-photo-wrap img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      filter: contrast(1.06) brightness(0.92);
+      transition: transform 0.9s var(--ease-expo), opacity 0.45s ease;
+    }
+
+    .stage-photo-caption {
+      font-size: 13.5px;
+      color: var(--ink-muted);
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .decode-content {
+      transition: opacity 0.35s ease, transform 0.45s var(--ease-expo);
+    }
+
+    .decode-content.is-swapping {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+
+    .decode-title {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      line-height: 1.3;
+      color: var(--ink-white);
+      margin-bottom: 22px;
+    }
+
+    .decode-row {
+      padding: 18px 0;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .decode-row strong {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .decode-row p {
+      font-size: 15.5px;
+      color: var(--ink-body);
+      line-height: 1.75;
+    }
+
+    .dual-compare {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      padding-top: 22px;
+      margin-top: 8px;
+      border-top: 1px solid var(--hairline-gold);
+    }
+
+    .dual-col h4 {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .dual-col p {
+      font-size: 14.5px;
+      color: var(--ink-body);
+      line-height: 1.7;
+    }
+
+    @media (max-width: 1024px) {
+      .split-editorial { grid-template-columns: 1fr; gap: 48px; }
+      .col-right-sticky { position: static; padding-left: 0; border-left: none; border-top: 1px solid var(--hairline); padding-top: 40px; }
+      .dual-compare { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div id="page-transition-veil" class="transition-veil is-entering">
+    <div class="veil-inner">
+      <span class="veil-kicker" id="veil-title">Từ Văn bản đến Sân khấu</span>
+      <div class="veil-line"></div>
+    </div>
+  </div>
+  <script>(function(){var s=sessionStorage.getItem('lqv_veil_title');if(s){document.getElementById('veil-title').textContent=s;sessionStorage.removeItem('lqv_veil_title');}})();</script>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="theatre-nav">
+    <a href="index.html" class="tn-brand" data-transition-title="Không gian Kịch Lưu Quang Vũ">
+      <div class="tn-seal">LV</div>
+      <div class="tn-title">Không gian Kịch Lưu Quang Vũ</div>
+    </a>
+    <nav aria-label="Điều hướng chính">
+      <ul class="tn-links">
+        <li><a href="doi-chieu.html" class="active" data-transition-title="Từ Văn bản đến Sân khấu">Văn bản → Sân khấu</a></li>
+        <li><a href="trien-lam.html" data-transition-title="Triển lãm Tiếp nhận số">Triển lãm Tiếp nhận</a></li>
+        <li><a href="tu-lieu.html" data-transition-title="Chuyên đề & Thư viện Tư liệu">Chuyên đề &amp; Tư liệu</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <div class="container">
+      <section class="page-intro hero-animate">
+        <span class="eyebrow-label fade-up">Khảo sát trọng tâm · Đối chiếu song song</span>
+        <h1 class="page-h1">
+          <span class="mask-line"><span>Từ Văn bản văn học</span></span>
+          <span class="mask-line mask-delay-1"><span>đến Kịch bản sân khấu</span></span>
+        </h1>
+        <p class="page-lead fade-up fade-delay-2">
+          Chọn một tác phẩm và bấm trực tiếp vào từng đoạn thoại hoặc chỉ dẫn sân khấu ở cột bên trái để quan sát quá trình chuyển mã thành không gian, ánh sáng và diễn xuất bên phải.
+        </p>
+      </section>
+
+      <!-- Thanh chọn vở kịch & điểm khảo sát -->
+      <div class="play-bar">
+        <div class="play-tab-row">
+          <button class="tab-text-btn active" id="tab-coi-nho" onclick="chonVo('coi-nho')">01 · Người trong cõi nhớ (1982)</button>
+          <button class="tab-text-btn" id="tab-toi-chung-ta" onclick="chonVo('toi-chung-ta')">02 · Tôi và chúng ta (1984)</button>
+        </div>
+        <div class="cue-tab-row" id="cue-pills"></div>
+      </div>
+
+      <!-- Bố cục 2 cột thuần đường kẻ -->
+      <section class="split-editorial">
+        <div>
+          <div class="col-heading-bar">
+            <span>Lớp I · Văn bản văn học</span>
+            <span style="color:var(--ink-muted);">Bấm vào từng đoạn để đối chiếu</span>
+          </div>
+          <h2 class="lit-title" id="lit-title"></h2>
+          <p class="lit-context" id="lit-note"></p>
+          <div id="passage-list"></div>
+        </div>
+
+        <aside class="col-right-sticky">
+          <div class="col-heading-bar">
+            <span>Lớp II · Chuyển hóa sân khấu</span>
+            <span id="stage-badge" style="color:var(--ink-white);">Điểm 01</span>
+          </div>
+
+          <div class="stage-photo-wrap">
+            <img id="stage-img" src="images/nguoi-trong-coi-nho.jpg" alt="Không gian dàn dựng sân khấu" />
+            <div class="stage-photo-caption">
+              <span id="stage-caption"></span>
+              <button type="button" class="editorial-link" style="font-size:13px; padding:4px 0;" onclick="moPhongNhip(this)">
+                <span>Ghi chú nhịp điệu</span><span class="arrow">▶</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="decode-content" id="decode-content">
+            <h3 class="decode-title" id="decode-title"></h3>
+
+            <div class="decode-row">
+              <strong>Không gian &amp; vị trí nhân vật</strong>
+              <p id="decode-space"></p>
+            </div>
+            <div class="decode-row">
+              <strong>Ánh sáng &amp; âm thanh sân khấu</strong>
+              <p id="decode-light"></p>
+            </div>
+            <div class="decode-row">
+              <strong>Ý nghĩa thẩm mỹ &amp; sự chuyển mã</strong>
+              <p id="decode-meaning"></p>
+            </div>
+
+            <div class="dual-compare">
+              <div class="dual-col">
+                <h4>Khi đọc trên trang giấy</h4>
+                <p id="cmp-paper"></p>
+              </div>
+              <div class="dual-col">
+                <h4>Khi xem trên sân khấu</h4>
+                <p id="cmp-stage"></p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="theatre-footer">
+        <div class="tf-grid">
+          <div>
+            <div class="tf-heading">Không gian Tiếp nhận số · Kịch Lưu Quang Vũ</div>
+            <p>Khảo sát sự chuyển đổi từ văn bản văn học đến kịch bản sân khấu qua <em>Người trong cõi nhớ</em> (1982) và <em>Tôi và chúng ta</em> (1984).</p>
+          </div>
+          <div>
+            <div class="tf-heading">Điều hướng</div>
+            <ul class="tf-list">
+              <li><a href="index.html" data-transition-title="Không gian Kịch Lưu Quang Vũ">Trang chủ</a></li>
+              <li><a href="trien-lam.html" data-transition-title="Triển lãm Tiếp nhận số">Triển lãm Tiếp nhận số</a></li>
+              <li><a href="tu-lieu.html" data-transition-title="Chuyên đề & Tư liệu">Chuyên đề &amp; Thư viện Tư liệu</a></li>
+            </ul>
+          </div>
+          <div>
+            <div class="tf-heading">Tác phẩm</div>
+            <ul class="tf-list">
+              <li><a href="#" onclick="chonVo('coi-nho'); return false;">Người trong cõi nhớ (1982)</a></li>
+              <li><a href="#" onclick="chonVo('toi-chung-ta'); return false;">Tôi và chúng ta (1984)</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="tf-bottom">
+          <span>Chuyên trang nghiên cứu khóa luận Ngữ văn &amp; Sân khấu học.</span>
+          <span>Không gian chuyển cảnh liền mạch.</span>
+        </div>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    const DU_LIEU = {
+      'coi-nho': {
+        img: 'images/nguoi-trong-coi-nho.jpg',
+        litTitle: 'Người trong cõi nhớ — Lớp mở đầu Ba Cõi',
+        litNote: 'Khảo sát cách chỉ dẫn sân khấu ngắn gọn và lời thoại giàu chất thơ kiến tạo cấu trúc đồng hiện giữa cõi dương và cõi nhớ.',
+        pills: ['01 · Không gian ba cõi', '02 · Lời thoại triết lý', '03 · Khoảng lặng ánh sáng'],
+        doan: [
+          {
+            nhanVat: 'Chỉ dẫn sân khấu mở màn', ma: '01', loiThoai: '',
+            chiDan: '(Một khoảng không gian mơ hồ, không rõ ngày hay đêm. Phía trước là nơi đi lại vội vã của người đang sống; phía sau cao hơn một bậc là vùng sáng dịu — nơi những người đã khuất lặng lẽ nhìn về trần thế.)',
+            caption: 'Phân tách hai bình diện sáng – mờ bằng màn voan mỏng',
+            tieuDe: 'Chuyển hóa “không gian mơ hồ” thành kiến trúc hai bình diện',
+            khongGian: 'Đạo diễn nâng nền hậu cảnh cao hơn một bậc để phân định Cõi Nhớ với Cõi Dương. Người sống di chuyển nhanh ở tiền sân khấu, trong khi nhân vật Cõi Nhớ đứng tĩnh tại phía sau.',
+            anhSang: 'Dùng màn voan bán trong suốt kết hợp ánh sáng vàng ấm phía trước và sắc xanh lam mờ phía sau; âm thanh chuyển từ tiếng bước chân ồn ã sang tiếng nhạc nền thưa thớt.',
+            yNghia: 'Chỉ với 3 dòng chỉ dẫn văn bản mang tính gợi mở, sân khấu hóa đã biến khái niệm triết lý trừu tượng về sự song tồn giữa người sống và ký ức thành một hình ảnh thị giác trực tiếp.',
+            giay: 'Người đọc tiếp nhận theo trình tự từng dòng chữ, tự hình dung ranh giới giữa hai thế giới trong trí tưởng tượng cá nhân.',
+            sanKhau: 'Khán giả chứng kiến đồng thời cả sự vội vã vô tâm của người sống lẫn ánh nhìn đau đáu từ Cõi Nhớ trên cùng một mặt sàn.'
+          },
+          {
+            nhanVat: 'Nhà văn (từ Cõi Nhớ)', ma: '02',
+            loiThoai: '“Ta cứ ngỡ chết là hết. Không phải đâu… Con người ta tồn tại ở ba cõi: cõi của người đang sống, cõi lặng im của cát bụi, và cõi thứ ba — nơi ta còn sống mãi trong lòng người ở lại.”',
+            chiDan: '',
+            caption: 'Thu hẹp vùng sáng vào nhân vật Nhà văn hướng về khán đài',
+            tieuDe: 'Lời thoại triết luận trở thành cuộc đối thoại trực tiếp với khán giả',
+            khongGian: 'Các nhân vật cõi trần đóng băng chuyển động, nhường toàn bộ trung tâm sàn diễn cho nhân vật Nhà văn bước tiến nhẹ về mép sân khấu.',
+            anhSang: 'Thu hẹp ánh sáng toàn rạp, giữ luồng sáng dịu rọi trực diện vào gương mặt nhân vật; ngắt toàn bộ tạp âm nền để mỗi tiếng nói vang lên trong tĩnh lặng tuyệt đối.',
+            yNghia: 'Trên trang giấy, câu thoại mang dáng dấp một mệnh đề triết học; lên sân khấu, ánh mắt hướng xuống khán đài và nhịp ngắt nghỉ chậm biến nó thành lời tự sự lay động lương tâm.',
+            giay: 'Độc giả có thể dừng lại đọc đi đọc lại câu văn để suy ngẫm ý nghĩa triết lý của khái niệm “ba cõi”.',
+            sanKhau: 'Sự cộng hưởng giữa giọng nói ấm, khoảng lặng và không khí im phăng phắc trong rạp tạo ra trải nghiệm xúc động tập thể.'
+          },
+          {
+            nhanVat: 'Bích & Người bà', ma: '03',
+            loiThoai: '“Khi còn sống, người ta cứ để thời gian trôi tuột qua kẽ tay cho những điều nhỏ nhen… Đến lúc bước sang bên này rồi, muốn nói một lời yêu thương cũng không còn kịp nữa.”',
+            chiDan: '(Ánh sáng cõi trần thu hẹp dần, chỉ còn vệt sáng ấm rọi thẳng vào khuôn mặt người đang sống lặng im.)',
+            caption: 'Thu hẹp ánh sáng để khoảng lặng kéo dài dư âm cảm xúc',
+            tieuDe: 'Ánh sáng thu hẹp như cơ chế “soi rọi lương tâm” cuối cảnh',
+            khongGian: 'Nhân vật Cõi Nhớ lùi dần vào bóng mờ phía sau màn voan; chỉ còn lại Bích đứng một mình ở tiền sân khấu đối diện với chính nỗi day dứt của mình.',
+            anhSang: 'Giảm dần cường độ đèn hậu cảnh trong 5–6 giây, giữ lại một vệt sáng nhỏ; tiếng đồng hồ tích tắc vang lên chậm rãi rồi tắt hẳn.',
+            yNghia: 'Lưu Quang Vũ viết chỉ dẫn ánh sáng với tư duy thị giác sân khấu rất rõ: khoảng lặng sau lời thoại cuối mang sức nặng nghệ thuật lớn hơn cả lời nói.',
+            giay: 'Kết thúc gọn bằng một câu thoại giàu cảm xúc và dòng ghi chú ngắn đặt trong ngoặc đơn.',
+            sanKhau: 'Chuyển động tắt sáng chậm kéo dài trạng thái lắng đọng, dẫn dắt khán giả tự vấn trước khi màn chuyển sang lớp tiếp theo.'
+          }
+        ]
+      },
+      'toi-chung-ta': {
+        img: 'images/toi-va-chung-ta.jpg',
+        litTitle: 'Tôi và chúng ta — Cuộc đối chất tại Xí nghiệp Thắng Lợi',
+        litNote: 'Khảo sát sự chuyển đổi từ đối thoại chính luận sắc bén trong văn bản sang bố cục đối đầu trực diện và tiết tấu kịch tính trên sân khấu.',
+        pills: ['01 · Chiếc bàn họp', '02 · Tuyên ngôn Đổi Mới', '03 · Kỹ sư Lê Sơn'],
+        doan: [
+          {
+            nhanVat: 'Chỉ dẫn sân khấu — Phòng họp Xí nghiệp Thắng Lợi', ma: '01', loiThoai: '',
+            chiDan: '(Phòng họp Xí nghiệp Thắng Lợi. Một chiếc bàn gỗ dài chia đôi căn phòng. Bên kia bàn là Phó giám đốc Nguyễn Chính và Quản đốc Trương ngồi ngay ngắn bên chồng sổ sách; bên này Giám đốc Hoàng Việt đứng trước bản vẽ phương án sản xuất mới.)',
+            caption: 'Chiếc bàn họp chia đôi không gian thành hai tuyến tư tưởng',
+            tieuDe: 'Đạo cụ phòng họp trở thành “chiến tuyến” giữa hai cơ chế',
+            khongGian: 'Đặt chiếc bàn họp chạy ngang sân khấu như một ranh giới vật lý: phe bảo thủ ngồi cố định sau chồng hồ sơ giấy tờ, trong khi Hoàng Việt đứng tự do trước sơ đồ sản xuất mở.',
+            anhSang: 'Ánh sáng văn phòng sắc nét, tương phản rõ giữa vùng đèn bàn nghiêm nghị phía Nguyễn Chính và vùng sáng rộng, giàu sinh khí hơn phía Hoàng Việt.',
+            yNghia: 'Những đạo cụ tưởng như tả thực (“bàn dài”, “chồng sổ sách”) khi sân khấu hóa lập tức trở thành ẩn dụ thị giác cho bức tường quan liêu thời bao cấp.',
+            giay: 'Người đọc thấy một đoạn mô tả bối cảnh ngắn gọn, khách quan để giới thiệu không gian cuộc họp.',
+            sanKhau: 'Ngay khi mở màn, sự đối lập giữa tư thế ngồi cứng nhắc và tư thế đứng năng động đã báo hiệu một cuộc xung đột gay gắt.'
+          },
+          {
+            nhanVat: 'Hoàng Việt (Giám đốc Xí nghiệp Thắng Lợi)', ma: '02',
+            loiThoai: '“Không thể cứ nhân danh một cái ‘chúng ta’ trừu tượng để bỏ mặc từng con người cụ thể! Nếu từng người thợ không được sống bằng sức lao động thật của mình thì cái ‘chúng ta’ ấy chỉ là vỏ rỗng!”',
+            chiDan: '(Hoàng Việt bước vòng qua mép bàn họp, tiến thẳng ra khoảng trống phía trước.)',
+            caption: 'Hành động vượt qua mép bàn phá vỡ thế trì trệ của phòng họp',
+            tieuDe: 'Bước chân vượt ranh giới biến lập luận thành hành động kịch',
+            khongGian: 'Động tác Hoàng Việt rời vị trí chủ tọa và bước vòng qua mép bàn phá vỡ thế cân bằng tĩnh của phòng họp, kéo cả không gian về phía khán đài.',
+            anhSang: 'Tăng cường độ đèn rọi góc chéo làm nổi khối gương mặt và cử chỉ dứt khoát; nhịp đối đáp dồn dập, ngắt lời liên tiếp giữa Hoàng Việt và Nguyễn Chính.',
+            yNghia: 'Nếu chỉ đọc trên giấy, lời thoại mang sức mạnh của tư tưởng chính luận; lên sân khấu, hành động hình thể kết hợp giọng nói vang dội biến sàn diễn thành diễn đàn xã hội thực thụ.',
+            giay: 'Nổi bật cấu trúc lập luận chặt chẽ với các cặp khái niệm đối lập (“tôi” – “chúng ta”, “cụ thể” – “trừu tượng”).',
+            sanKhau: 'Tạo sức nóng trực tiếp trong khán phòng; ở các buổi diễn thập niên 1980, đây là khoảnh khắc khán giả thường vỗ tay ngay giữa màn.'
+          },
+          {
+            nhanVat: 'Kỹ sư Lê Sơn', ma: '03',
+            loiThoai: '“Trước đây tôi sợ, như một kẻ biết sự thật mà không dám nói ra. Nhưng hôm nay, chúng tôi chọn đứng về phía phương án mở rộng sản xuất — vì tương lai của chính xí nghiệp này!”',
+            chiDan: '(Lê Sơn rời ghế góc phòng, bước sang đứng cạnh Hoàng Việt trước sơ đồ sản xuất.)',
+            caption: 'Chuyển trục đội hình: Sự nhập cuộc của tầng lớp trí thức',
+            tieuDe: 'Đường di chuyển sân khấu cụ thể hóa bước ngoặt tâm lý nhân vật',
+            khongGian: 'Kỹ sư Lê Sơn di chuyển cắt ngang sân khấu từ vùng rìa rụt rè sang đứng song hành cùng Hoàng Việt, để lại Nguyễn Chính và Trương cô lập ở nửa bàn bên kia.',
+            anhSang: 'Vùng sáng mở rộng dần bao trùm khối đổi mới và công nhân; tiếng máy xưởng ở hậu trường vang lên đều đặn, khỏe khoắn hơn ở cuối cảnh.',
+            yNghia: 'Sự chuyển biến nội tâm của trí thức thời kỳ quá độ được “hữu hình hóa” bằng đội hình đứng: khái niệm “chúng ta” mới được định hình bằng sự đồng lòng của những cá nhân dám chịu trách nhiệm.',
+            giay: 'Thể hiện sự thức tỉnh của Lê Sơn qua lời tự thú chân thành và quyết định dứt khoát.',
+            sanKhau: 'Sự dịch chuyển vị trí tạo hiệu ứng thị giác mạnh mẽ: cán cân lực lượng trên sàn diễn đảo chiều rõ rệt trước mắt khán giả.'
+          }
+        ]
+      }
+    };
+
+    let voHienTai = 'coi-nho';
+
+    function renderTrang() {
+      const data = DU_LIEU[voHienTai];
+      document.getElementById('lit-title').textContent = data.litTitle;
+      document.getElementById('lit-note').textContent = data.litNote;
+      document.getElementById('stage-img').src = data.img;
+
+      document.getElementById('tab-coi-nho').classList.toggle('active', voHienTai === 'coi-nho');
+      document.getElementById('tab-toi-chung-ta').classList.toggle('active', voHienTai === 'toi-chung-ta');
+
+      document.getElementById('cue-pills').innerHTML = data.pills.map((label, idx) =>
+        `<button class="cue-text-btn ${idx === 0 ? 'active' : ''}" onclick="chonDoan(${idx})">${label}</button>`
+      ).join('');
+
+      document.getElementById('passage-list').innerHTML = data.doan.map((d, idx) => `
+        <div class="script-entry ${idx === 0 ? 'active' : ''}" onclick="chonDoan(${idx})">
+          <div class="script-speaker-row">
+            <span class="speaker-cap">${d.nhanVat}</span>
+            <span class="cue-num">Điểm ${d.ma}</span>
+          </div>
+          ${d.loiThoai ? `<p class="dialogue-copy">${d.loiThoai}</p>` : ''}
+          ${d.chiDan ? `<p class="direction-copy">${d.chiDan}</p>` : ''}
+        </div>
+      `).join('');
+
+      chonDoan(0, true);
+    }
+
+    function chonDoan(idx, instant) {
+      const d = DU_LIEU[voHienTai].doan[idx];
+      document.querySelectorAll('.script-entry').forEach((el, i) => el.classList.toggle('active', i === idx));
+      document.querySelectorAll('.cue-text-btn').forEach((el, i) => el.classList.toggle('active', i === idx));
+
+      const panel = document.getElementById('decode-content');
+      const applyText = () => {
+        document.getElementById('stage-badge').textContent = 'Điểm ' + d.ma;
+        document.getElementById('stage-caption').textContent = d.caption;
+        document.getElementById('decode-title').textContent = d.tieuDe;
+        document.getElementById('decode-space').textContent = d.khongGian;
+        document.getElementById('decode-light').textContent = d.anhSang;
+        document.getElementById('decode-meaning').textContent = d.yNghia;
+        document.getElementById('cmp-paper').textContent = d.giay;
+        document.getElementById('cmp-stage').textContent = d.sanKhau;
+      };
+
+      if (instant) {
+        applyText();
+      } else {
+        panel.classList.add('is-swapping');
+        setTimeout(() => {
+          applyText();
+          panel.classList.remove('is-swapping');
+        }, 210);
+      }
+    }
+
+    function chonVo(maVo) {
+      voHienTai = maVo;
+      renderTrang();
+    }
+
+    function moPhongNhip(btn) {
+      const span = btn.querySelector('span');
+      if (btn.dataset.on === '1') {
+        btn.dataset.on = '0';
+        span.textContent = 'Ghi chú nhịp điệu';
+      } else {
+        btn.dataset.on = '1';
+        span.textContent = 'Nhịp chậm · Khoảng lặng 3 giây';
+      }
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('vo') === 'toi-chung-ta') voHienTai = 'toi-chung-ta';
+    renderTrang();
+  </script>
+  <script src="transitions.js"></script>
+</body>
+</html>
