@@ -746,32 +746,32 @@
     const minX = Math.min(outerX, innerX);
     const maxX = Math.max(outerX, innerX);
 
-    const kVert = 0.24;     // Strong vertical drape coupling along each hanging pleat
-    const kHoriz = 0.085;   // Soft lateral tug between neighboring pleats
-    const kGravity = 0.032; // Heavy pendulum gravity restoring force
-    const drag = 0.905;     // Heavy plush velvet air damping (weighty, never bouncy water!)
+    const kVert = 0.13;     // Smooth, gentle vertical drape tension along each hanging pleat
+    const kHoriz = 0.05;    // Soft lateral coupling between neighboring pleats
+    const kGravity = 0.016; // Slow, weighty velvet pendulum return under gravity
+    const drag = 0.948;     // High silky air damping — moves smoothly, never snappy or jittery
 
-    // 1. Apply directional hand-brush drag where cursor touches the fabric
+    // 1. Apply gentle directional hand-brush drag where cursor glides over the fabric
     const speed = Math.hypot(cursorVelX, cursorVelY);
     if (hasHit && openAmount < 0.55 && hitPoint.x >= minX - 1.2 && hitPoint.x <= maxX + 1.2) {
       for (let r = 1; r < rows; r++) {
         const v = r / PHYS_Y;
         const wy = THREE.MathUtils.lerp(4.85, -4.15, v);
-        const dy = (wy - hitPoint.y) * 0.55; // Taller vertical influence along the same fold
-        if (Math.abs(dy) > 2.4) continue;
+        const dy = (wy - hitPoint.y) * 0.5;
+        if (Math.abs(dy) > 2.6) continue;
 
         for (let c = 0; c < cols; c++) {
           const u = c / PHYS_X;
           const wx = THREE.MathUtils.lerp(outerX, innerX, u);
           const dx = wx - hitPoint.x;
           const d2 = dx * dx + dy * dy;
-          if (d2 < 2.8) {
-            const falloff = Math.exp(-d2 * 0.85) * smoothstep(0.0, 0.22, v) * (1 - openAmount * 1.5);
+          if (d2 < 3.2) {
+            const falloff = Math.exp(-d2 * 0.72) * smoothstep(0.0, 0.24, v) * (1 - openAmount * 1.5);
             const idx = r * cols + c;
-            // Brush drags the hanging velvet sideways in direction of mouse movement
-            velX[idx] += THREE.MathUtils.clamp(cursorVelX * 0.22, -0.14, 0.14) * falloff;
-            // Gentle inward hand-press into the soft velvet (proportional to motion + slight hover)
-            velZ[idx] -= (0.012 + Math.min(0.065, speed * 0.085)) * falloff;
+            // Subtle, silky sideways brush sway
+            velX[idx] += THREE.MathUtils.clamp(cursorVelX * 0.055, -0.036, 0.036) * falloff;
+            // Very soft inward press when cursor moves over velvet
+            velZ[idx] -= (0.003 + Math.min(0.02, speed * 0.024)) * falloff;
           }
         }
       }
@@ -818,12 +818,12 @@
       }
     }
 
-    // 3. Advance positions (clamped so cloth never tears or clips unrealistically)
+    // 3. Advance positions (subtle, realistic heavy-drape range)
     for (let r = 1; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
         const idx = r * cols + c;
-        offX[idx] = THREE.MathUtils.clamp(offX[idx] + velX[idx], -0.85, 0.85);
-        offZ[idx] = THREE.MathUtils.clamp(offZ[idx] + velZ[idx], -0.95, 0.45);
+        offX[idx] = THREE.MathUtils.clamp(offX[idx] + velX[idx], -0.34, 0.34);
+        offZ[idx] = THREE.MathUtils.clamp(offZ[idx] + velZ[idx], -0.36, 0.16);
       }
     }
   }
@@ -856,8 +856,8 @@
     raycaster.setFromCamera(mouseNDC, camera);
     if (raycaster.ray.intersectPlane(curtainHitPlane, hitPoint)) {
       if (hasHit) {
-        cursorVelX = THREE.MathUtils.lerp(cursorVelX, (hitPoint.x - prevHitPoint.x) * 4.5, 0.45);
-        cursorVelY = THREE.MathUtils.lerp(cursorVelY, (hitPoint.y - prevHitPoint.y) * 4.5, 0.45);
+        cursorVelX = THREE.MathUtils.lerp(cursorVelX, (hitPoint.x - prevHitPoint.x) * 2.2, 0.22);
+        cursorVelY = THREE.MathUtils.lerp(cursorVelY, (hitPoint.y - prevHitPoint.y) * 2.2, 0.22);
       }
       prevHitPoint.copy(hitPoint);
       hasHit = true;
@@ -906,8 +906,8 @@
       const fold01 = THREE.MathUtils.clamp(rawFold * 0.5 + 0.5, 0.0, 1.0);
       const shapedFold = (Math.pow(fold01, 1.38) * 2.0 - 1.0);
 
-      const draft = Math.sin(time * 0.7 + u * 3.4 - v * 1.7) * 0.03 * (0.15 + 0.85 * v);
-      const mom = Math.sin(v * 3.8 - time * 4.5) * vel * 0.38 * u * Math.sin(v * Math.PI);
+      const draft = Math.sin(time * 0.48 + u * 3.0 - v * 1.4) * 0.018 * (0.15 + 0.85 * v);
+      const mom = Math.sin(v * 3.0 - time * 2.4) * vel * 0.12 * u * Math.sin(v * Math.PI);
       const verticalFlare = 0.52 + 0.48 * Math.sin(v * Math.PI * 0.72 + 0.28);
       let z = 0.22 + shapedFold * depth * verticalFlare + draft + mom;
 
@@ -1297,26 +1297,26 @@
     requestAnimationFrame(animate);
     const t = clock.getElapsedTime();
 
-    smoothScroll += (targetScroll - smoothScroll) * 0.068;
+    smoothScroll += (targetScroll - smoothScroll) * 0.048;
     const rawVel = (smoothScroll - prevScroll) * 60;
-    smoothVel += (rawVel - smoothVel) * 0.12;
+    smoothVel += (rawVel - smoothVel) * 0.08;
     prevScroll = smoothScroll;
 
-    smX += (mouseX - smX) * 0.04;
-    smY += (mouseY - smY) * 0.04;
+    smX += (mouseX - smX) * 0.032;
+    smY += (mouseY - smY) * 0.032;
 
     camSpline.getPointAt(smoothScroll, camPos);
     lookSpline.getPointAt(smoothScroll, lookPos);
-    camera.position.set(camPos.x + smX * 0.34, camPos.y - smY * 0.18, camPos.z);
+    camera.position.set(camPos.x + smX * 0.28, camPos.y - smY * 0.15, camPos.z);
     camera.lookAt(lookPos);
 
     // Decay brush velocity smoothly when cursor stops moving
-    cursorVelX *= 0.82;
-    cursorVelY *= 0.82;
+    cursorVelX *= 0.88;
+    cursorVelY *= 0.88;
 
-    // Act 0 Interactive Touch-Responsive Hanging Velvet Curtains (Spring-Mass Cloth!)
-    const curtainOpen = smoothstep(0.01, 0.16, smoothScroll);
-    if (smoothScroll < 0.34) {
+    // Act 0 Interactive Touch-Responsive Hanging Velvet Curtains (Gentle & Smooth)
+    const curtainOpen = smoothstep(0.01, 0.23, smoothScroll);
+    if (smoothScroll < 0.38) {
       updateCurtain(leftCurtain, leftClothSim, curtainOpen, t, smoothVel);
       updateCurtain(rightCurtain, rightClothSim, curtainOpen, t, smoothVel);
       curtainKey.intensity = 6.2 * (1 - curtainOpen * 0.72);
