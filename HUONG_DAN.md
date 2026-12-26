@@ -13,14 +13,14 @@ Làm một lần:
 1. Vào https://dash.cloudflare.com, mở **Workers & Pages**, chọn tạo ứng dụng mới từ kho Git (**Import a repository**).
 2. Chọn kho `web-for-hphunnnnnn`. Tên project để `kichluuquangvu`, nhánh `main`.
 3. **Build command** để trống. **Deploy command** để `npx wrangler deploy`. Bấm deploy.
-4. Trong project vừa tạo, mở **Settings > Variables and Secrets**, thêm một mục loại **Secret**, tên `QUAN_TRI_MAT_KHAU`, giá trị là mật khẩu bạn tự đặt, ít nhất 12 ký tự, khó đoán.
+4. Trong project vừa tạo, mở **Settings > Variables and Secrets**, thêm một mục loại **Secret**, tên `QUAN_TRI_MAT_KHAU`, giá trị là mật khẩu bạn tự đặt, ít nhất 8 ký tự, khó đoán.
 
 Cơ sở dữ liệu tự được tạo ở lần deploy đầu, không phải làm gì thêm.
 Khi xem trên máy, biểu mẫu báo "Chưa gửi được" và giữ bài viết trong trình duyệt. Như vậy là đúng.
 
 ## Vào trang quản lý
 Mở `/quan-tri` trên địa chỉ web rồi nhập mật khẩu ở bước 4. Trang này không có liên kết nào từ web và không cho máy tìm kiếm lập chỉ mục.
-Quên mật khẩu, hoặc muốn đăng xuất mọi máy: đổi giá trị `QUAN_TRI_MAT_KHAU` trên Cloudflare.
+Quên mật khẩu, muốn đổi, hoặc muốn đăng xuất mọi máy: bấm đúp `DOI-MAT-KHAU.bat` rồi gõ mật khẩu mới.
 
 ## Dùng trang quản lý
 - **Phản hồi:** lọc, đánh dấu đã đọc, ghi chú riêng, xóa, xuất Excel. Chỉ trích trong khóa luận những phiếu ghi "người viết đồng ý".
