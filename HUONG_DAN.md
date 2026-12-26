@@ -1,14 +1,29 @@
-# Không gian Tiếp nhận số — Kịch Lưu Quang Vũ
+# Hướng dẫn sử dụng web Kịch Lưu Quang Vũ
 
-Phiên bản giao diện **nền sáng, 100% thuần Việt, trang nhã và dễ đọc** (lấy cảm hứng từ **Literary Hub**, **Google Arts & Culture**, **Bảo tàng Mỹ thuật Việt Nam — VNFAM** và **Chuyên trang Đặc biệt Báo Nhân Dân**), tối ưu cho việc đọc văn bản kịch, trình chiếu bảo vệ khóa luận trước hội đồng thầy cô U40–U50 và mở xem trên cả máy tính lẫn điện thoại.
+## Xem trên máy (không cần mạng)
+Bấm đúp **`MO-WEB.bat`**. Trình duyệt tự mở trang. Đóng cửa sổ đen là tắt.
 
-## Cấu trúc 4 trang chính
-1. `index.html` — **Trang chủ (có Mở màn Rèm nhung 3D WebGL)**: Đầu trang là sân khấu rèm nhung đỏ 3D chân thực (Three.js PBR velvet sheen, đổ bóng mềm thời gian thực, ánh đèn spotlight và hạt bụi ánh sáng); cuộn chuột từ từ (hoặc bấm nút *"Mở màn sân khấu"*) rèm sẽ vén sang hai bên để mở vào trang chủ nền sáng chuẩn khóa luận.
-2. `doi-chieu.html` — **Từ Văn bản đến Sân khấu**: Bố cục 2 cột nền sáng song song (Trái: nguyên tác văn bản văn học; Phải: giải mã dàn dựng sân khấu, không gian, ánh sáng, âm thanh và bảng so sánh đọc giấy ↔ xem sân khấu).
-3. `trien-lam.html` — **Triển lãm Tiếp nhận số**: Trải nghiệm đổi sắc thái ánh sáng sân khấu, so sánh tiếp nhận giữa khán giả 1980s và công chúng số hôm nay, cùng Sổ lưu bút tiếp nhận (*Góc Cõi Nhớ*).
-4. `tu-lieu.html` — **Chuyên đề & Thư viện Tư liệu**: Bài đọc chuyên đề dạng Longform, kho hồ sơ có bộ lọc theo chủ đề và danh mục tài liệu tham khảo.
+Đừng bấm đúp thẳng vào `index.html`: trình duyệt chặn việc tải mô hình 3D theo cách đó.
+Khi mang sang máy khác, chép **cả thư mục**.
 
-## Cách mở xem & Publish cho mọi người xem
-* **Xem ngay trên máy:** Mở trực tiếp file `index.html` bằng Chrome/Edge, hoặc chạy `python3 -m http.server 8080` trong thư mục này rồi vào `http://localhost:8080`.
-* **Publish lên mạng miễn phí (30 giây):** Vào `https://app.netlify.com/drop`, kéo thả **nguyên thư mục `khong-gian-luu-quang-vu`** vào khung thả là có link web công khai ngay.
-* **Import vào Figma (nếu cần):** Sau khi có link Netlify, mở Figma → chạy plugin **`html.to.design`** → dán từng link (`index.html`, `doi-chieu.html`, `trien-lam.html`, `tu-lieu.html`) ở chế độ Desktop 1440px để chuyển thành layer Figma chỉnh sửa được.
+## Đưa lên mạng (Netlify)
+1. Kéo cả thư mục vào Netlify, hoặc nối với kho Git.
+2. Vào **Forms**, bật **form detection**, rồi deploy lại một lần. Biểu mẫu tên là `phan-hoi-doc-gia`.
+3. Gửi thử một phản hồi trên trang đã deploy. Phản hồi nằm trong mục **Forms** của Netlify, tải về được dạng CSV.
+
+Khi xem trên máy, biểu mẫu báo "Chưa gửi được" và giữ bài viết trong trình duyệt. Như vậy là đúng.
+
+## Năm trang
+| Tệp | Nội dung |
+|---|---|
+| `index.html` | Buổi diễn 3D: mở màn, bàn viết, cánh cửa, xưởng máy, khép màn, chương trình |
+| `doi-chieu.html` | Kịch bản bên trái, sơ đồ sàn diễn chuyển động bên phải |
+| `trien-lam.html` | Đổi ánh sáng trên câu thoại, so sánh hai thế hệ khán giả |
+| `tu-lieu.html` | Chuyên luận, kho hồ sơ, tài liệu tham khảo |
+| `phan-hoi.html` | Chọn ghế và gửi phản hồi |
+
+## Sửa chữ
+Mở tệp `.html` tương ứng, tìm câu cần sửa rồi thay. Riêng hai câu thoại ở trang triển lãm nằm trong `trien-lam.js`, dòng `CAU`.
+
+## Nguồn
+Đồ nội thất và phần lớn chất liệu bề mặt: Poly Haven (giấy phép CC0). Phông chữ: Google Fonts (giấy phép mở). Thư viện: Three.js, GSAP; tất cả đã nằm sẵn trong thư mục.

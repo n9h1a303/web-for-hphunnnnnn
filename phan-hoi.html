@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phản hồi độc giả | Kịch Lưu Quang Vũ</title>
+<meta name="description" content="Chọn một chỗ ngồi và để lại phản hồi của bạn về Người trong cõi nhớ, Tôi và chúng ta.">
+<link rel="icon" href="images/bieu-tuong.svg" type="image/svg+xml">
+<link rel="stylesheet" href="kieu.css"><link rel="stylesheet" href="trang-con.css">
+</head>
+<body class="ph">
+<a class="bo-qua" href="#noi-dung">Đến nội dung chính</a>
+<header class="dau">
+  <a href="index.html">Kịch Lưu Quang Vũ</a><button type="button" aria-expanded="false">Mục lục</button>
+  <nav aria-label="Các trang"><a href="doi-chieu.html">Văn bản và sân khấu</a><a href="trien-lam.html">Triển lãm</a><a href="tu-lieu.html">Tư liệu</a><a href="phan-hoi.html" aria-current=page>Phản hồi độc giả</a></nav>
+</header>
+<main id="noi-dung">
+<section class="ph-dau"><h1>Mời bạn chọn một chỗ ngồi</h1><p>Vở kịch chỉ trọn vẹn khi có người tiếp nhận. Chọn ghế, rồi viết cho chúng tôi biết bạn đã đọc, đã xem và đã nghĩ gì.</p></section>
+<form name="phan-hoi-doc-gia" method="POST" data-netlify="true" netlify-honeypot="dung-dien" id="phieu"><input type="hidden" name="form-name" value="phan-hoi-doc-gia"><p class="an" aria-hidden="true"><label>Bỏ trống ô này <input name="dung-dien" tabindex="-1" autocomplete="off"></label></p>
+<fieldset class="phong"><legend class="an">Chỗ ngồi của bạn (không bắt buộc)</legend><div class="man-nho" aria-hidden="true"></div><div id="ghe"></div><p id="cho" aria-live="polite">Bạn chưa chọn ghế. Có thể bỏ qua bước này.</p></fieldset>
+<div class="phieu"><h2>Phiếu phản hồi</h2>
+<fieldset><legend>Bạn muốn nói về vở nào?</legend><div class="chon"><label><input type="radio" name="vo-kich" value="Người trong cõi nhớ" required><span>Người trong cõi nhớ</span></label><label><input type="radio" name="vo-kich" value="Tôi và chúng ta"><span>Tôi và chúng ta</span></label><label><input type="radio" name="vo-kich" value="Cả hai vở"><span>Cả hai vở</span></label></div></fieldset>
+<fieldset><legend>Bạn đã gặp vở kịch theo cách nào?</legend><div class="chon"><label><input type="radio" name="cach-gap" value="Đọc kịch bản"><span>Đọc kịch bản</span></label><label><input type="radio" name="cach-gap" value="Xem trên sân khấu"><span>Xem trên sân khấu</span></label><label><input type="radio" name="cach-gap" value="Xem bản ghi hình"><span>Xem bản ghi hình</span></label><label><input type="radio" name="cach-gap" value="Mới biết qua trang này"><span>Mới biết qua trang này</span></label></div></fieldset>
+<fieldset><legend>Cảm xúc còn lại trong bạn</legend><div class="chon"><label><input type="checkbox" name="cam-xuc" value="Day dứt"><span>Day dứt</span></label><label><input type="checkbox" name="cam-xuc" value="Ấm áp"><span>Ấm áp</span></label><label><input type="checkbox" name="cam-xuc" value="Phẫn nộ"><span>Phẫn nộ</span></label><label><input type="checkbox" name="cam-xuc" value="Hy vọng"><span>Hy vọng</span></label><label><input type="checkbox" name="cam-xuc" value="Tiếc nuối"><span>Tiếc nuối</span></label><label><input type="checkbox" name="cam-xuc" value="Bình thản"><span>Bình thản</span></label><label><input type="checkbox" name="cam-xuc" value="Băn khoăn"><span>Băn khoăn</span></label></div></fieldset>
+<label class="o">Câu thoại bạn nhớ nhất <select name="cau-thoai"><option value="">Chưa chọn</option><option>Con người chỉ thực sự tan biến khi không còn sống trong lòng người khác nữa.</option><option>Không thể nhân danh một cái ‘chúng ta’ trừu tượng để bỏ mặc từng con người cụ thể.</option><option>Những gì cần làm cho cuộc đời và tình yêu thì phải làm ngay khi còn sống.</option></select></label>
+<label class="o">Phản hồi của bạn <textarea name="phan-hoi" rows="7" required maxlength="3000" aria-describedby="goi"></textarea></label><p class="goi" id="goi">Gợi ý: đọc trên giấy và xem trên sân khấu khác nhau ở đâu với bạn? Điều gì trong vở vẫn đúng với hôm nay?</p>
+<div class="doi"><label class="o">Tên hoặc bút danh <small>(không bắt buộc)</small><input name="ten" autocomplete="name" maxlength="80"></label><label class="o">Bạn là <select name="vai"><option value="">Không nêu</option><option>Học sinh, sinh viên</option><option>Giáo viên, giảng viên</option><option>Người làm sân khấu</option><option>Khán giả, độc giả</option></select></label></div>
+<label class="dong-y"><input type="checkbox" name="dong-y-trich-dan" value="Có"> <span>Tôi đồng ý cho khóa luận trích dẫn phản hồi này, kèm tên hoặc bút danh nếu tôi có ghi.</span></label>
+<button class="gui" type="submit">Gửi phản hồi</button><p id="tin" role="status"></p></div></form>
+<section class="cua-ban" id="cua-ban" hidden><h2>Phản hồi bạn đã viết trên máy này</h2><p>Chỉ mình bạn thấy phần này. Nó được lưu trong trình duyệt của bạn.</p><ul></ul><button type="button" id="xoa">Xóa khỏi máy này</button></section>
+</main>
+<footer class="cuoi"><div><h2>Kịch Lưu Quang Vũ</h2><p>Khóa luận: Sự chuyển đổi từ văn bản văn học đến kịch sân khấu trong kịch Lưu Quang Vũ và ứng dụng xây dựng không gian tiếp nhận số (khảo sát qua Người trong cõi nhớ, Tôi và chúng ta).</p></div>
+<ul><li><a href="index.html">Trang chủ</a></li><li><a href="doi-chieu.html">Văn bản và sân khấu</a></li><li><a href="trien-lam.html">Triển lãm</a></li><li><a href="tu-lieu.html">Tư liệu</a></li><li><a href="phan-hoi.html">Phản hồi độc giả</a></li></ul>
+<ul><li><a href="doi-chieu.html?vo=coi-nho">Người trong cõi nhớ</a></li><li><a href="doi-chieu.html?vo=toi-chung-ta">Tôi và chúng ta</a></li></ul></footer>
+<script type="module" src="chung.js"></script><script type="module" src="phan-hoi.js"></script>
+</body></html>

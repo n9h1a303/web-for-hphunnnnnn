@@ -1,0 +1,68 @@
+/* Home page. Each act has its own voice: gilded lettering, typescript, memory, factory lettering, playbill. */
+#san { position: fixed; inset: 0; width: 100%; height: 100%; height: 100lvh; }
+.khong-3d #san { display: none; }
+main { position: relative; z-index: 2; pointer-events: none; } main a, main button { pointer-events: auto; }
+.man { position: relative; } .dinh { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; }
+#mo-man { height: 190vh; } #van-ban { height: 440vh; } #coi-nho { height: 500vh; } #chung-ta { height: 500vh; } #ket { height: 210vh; }
+.nhip { position: absolute; opacity: 0; visibility: hidden; }
+.khong-3d .dinh { background: #000 var(--anh) center / cover; } .khong-3d .dinh::before { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / .45); }
+#mo-man { --anh: url(images/canh-rem.webp); } #van-ban { --anh: url(images/canh-ban.webp); } #coi-nho { --anh: url(images/canh-cua.webp); } #chung-ta { --anh: url(images/canh-hop.webp); }
+
+/* 0. the gilded title, the only place it appears */
+.toi-rem { position: absolute; inset: 0; background: radial-gradient(80% 70% at 50% 46%, rgb(22 0 3 / .74), rgb(18 0 3 / .5) 65%, rgb(10 0 2 / .55)), linear-gradient(to top, rgb(10 0 2 / .85), transparent 36%); }
+#chu { position: absolute; inset: 0; display: grid; place-items: center; padding: 74px 24px 140px; } #chu svg { width: min(86vw, 1280px); height: 100%; max-height: 640px; overflow: visible; }
+.g { clip-path: inset(-6% 106% -6% -6%); animation: viet .95s cubic-bezier(.45,.05,.2,1) forwards; animation-delay: calc(var(--i) * 85ms + .3s); } @keyframes viet { to { clip-path: inset(-6%); } }
+.net { stroke-dasharray: 1; stroke-dashoffset: 1; animation: net 1.5s cubic-bezier(.5,0,.15,1) forwards; animation-delay: calc(var(--i) * 230ms + 1.5s); } @keyframes net { to { stroke-dashoffset: 0; } }
+.sao { transform-box: fill-box; transform-origin: center; opacity: 0; animation: sao var(--t) calc(var(--w) + 2.6s) ease-in-out infinite; } @keyframes sao { 0%, 34%, 100% { opacity: 0; transform: scale(.2) rotate(-18deg); } 14% { opacity: 1; transform: scale(1) rotate(0); } 20% { opacity: .9; transform: scale(.86) rotate(5deg); } }
+.chan { position: absolute; left: var(--le); right: var(--le); bottom: 30px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 48px; font-weight: 500; line-height: 1.5; color: #f7e4bd; }
+.chan p:first-child { max-width: 48ch; text-wrap: pretty; } .chan p:last-child { justify-self: end; } .chan em { font: 400 1.35em/1.35 var(--hoa); white-space: nowrap; }
+.chan button { background: none; border: 0; border-bottom: 2px solid var(--dong); padding: 10px 2px; min-height: 44px; font-weight: 600; cursor: pointer; }
+@media (max-width: 760px) { #chu { padding: 60px 8px 220px; } #chu svg { width: 94vw; } .chan { grid-template-columns: 1fr; gap: 10px; bottom: 20px; } .chan p:last-child { justify-self: start; } .chan button { order: 3; justify-self: start; } }
+
+/* 1. typescript */
+#van-ban { font-family: var(--may); color: #efe4cb; }
+#van-ban .nhip::before { content: ""; position: absolute; inset: -28vh -14vw; z-index: -1; background: radial-gradient(closest-side, rgb(5 3 3 / .9), rgb(5 3 3 / .72) 55%, transparent); }
+#vb1 { right: max(var(--le), 5vw); top: 25%; width: min(43vw, 660px); } #vb1 p { margin-bottom: 1.6em; color: #c9bda4; }
+#van-ban h2 { font: 700 clamp(1.7rem, 3.1vw, 3.1rem)/1.42 var(--may); letter-spacing: -.02em; text-wrap: balance; }
+#vb2 { left: max(var(--le), 5vw); top: 29%; width: min(38vw, 560px); } #vb2 p { font-size: clamp(1.02rem, 1.3vw, 1.28rem); line-height: 1.85; }
+#vb3 { left: 50%; translate: -50%; bottom: 8vh; width: min(88vw, 940px); text-align: center; } #vb3 blockquote { font-size: clamp(1.1rem, 1.75vw, 1.7rem); line-height: 1.65; font-weight: 700; text-wrap: balance; } #vb3 p { margin-top: 1.1em; }
+.go { opacity: 0; } .go.co { opacity: 1; } .con-tro { position: absolute; width: .58em; height: 1.15em; background: #efe4cb; opacity: 0; mix-blend-mode: difference; }
+
+/* 2. memory */
+#coi-nho { font-family: var(--nho); font-optical-sizing: auto; }
+#cn1 { left: max(var(--le), 6vw); top: 20%; width: min(48vw, 780px); } #cn1 h2 { font: 260 clamp(3.2rem, 7.6vw, 7.8rem)/.98 var(--nho); letter-spacing: -.012em; color: #f3ead9; }
+#cn1 h2 span { display: block; } #cn1 h2 span:nth-child(2) { margin-left: 1.05em; } #cn1 h2 span:nth-child(3) { margin-left: .32em; color: #f0c98a; }
+#cn1 p { margin: 2.2rem 0 0 .4rem; max-width: 44ch; font: 400 1.12rem/1.7 var(--than); color: #d8d0c2; text-wrap: pretty; }
+#cn2 { inset: auto 0 0; padding: 15vh var(--le) 5vh; text-align: center; background: linear-gradient(to top, rgb(18 10 4 / .92) 35%, rgb(18 10 4 / .6) 70%, transparent); } #cn2 blockquote { font: 320 clamp(2.1rem, 4.3vw, 4.6rem)/1.08 var(--nho); color: #fff3dc; text-wrap: balance; max-width: 40ch; margin: auto; }
+#cn2 .ten { margin: 1rem auto 0; font: 400 1.08rem/1.6 var(--than); color: #ead9ba; } #cn2 .di { font-family: var(--than); }
+
+/* 3. factory lettering */
+#chung-ta h2, #chung-ta blockquote { font-family: var(--bang); font-weight: 400; text-transform: uppercase; }
+#ct1 { inset: 0; } #ct1 h2 { position: absolute; inset: auto 0 9vh; display: flex; justify-content: center; gap: .32em; font-size: clamp(4rem, 15.6vw, 17rem); line-height: 1.24; white-space: nowrap; } #ct1 .toi { color: #f1e7d2; } #ct1 .ta { color: #e2382c; } #ct1 .va { font-size: .26em; align-self: center; color: #f1e7d2; }
+#ct1::before { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(to top, rgb(6 7 8 / .88), transparent); }
+#ct2 { inset: 0; } #ct2 .ben { position: absolute; bottom: 24vh; width: min(30vw, 420px); padding: 20px 24px; background: rgb(10 14 17 / .86); } #ct2 .cu { left: 0; padding-left: var(--le); } #ct2 .moi { right: 0; padding-right: var(--le); background: rgb(126 24 18 / .92); }
+#ct2 h3 { font: 400 clamp(1.4rem, 2.3vw, 2.3rem)/1.3 var(--bang); text-transform: uppercase; margin-bottom: .3em; } #ct2 dl { display: grid; gap: .3em; } #ct2 dt { font-weight: 600; } #ct2 dd { color: #d9dcd8; margin-top: -.25em; } #ct2 .moi dd { color: #ffe2d2; }
+#ct2 > p { position: absolute; left: 0; right: 0; bottom: 0; padding: 3vh var(--le) 4vh; background: rgb(6 7 8 / .88); font-weight: 500; } #ct2 > p span { display: block; max-width: 92ch; margin: auto; text-wrap: pretty; }
+#ct3 { left: max(var(--le), 4vw); top: 50%; translate: 0 -50%; width: min(47vw, 760px); } #ct3::before { content: ""; position: absolute; inset: -40vh -10vw -40vh -10vw; z-index: -1; background: linear-gradient(90deg, rgb(8 6 5 / .86) 55%, transparent); }
+#ct3 blockquote { font-size: clamp(2rem, 4.5vw, 4.7rem); line-height: 1.24; } #ct3 blockquote span { display: block; white-space: nowrap; } #ct3 b { font-weight: 400; color: #f0513f; } #ct3 p { margin-top: 1.4rem; color: #e4dccb; }
+
+/* 5. the playbill */
+/* the house light fades over the closed curtain, then the playbill: no hard edge; the footer must sit above the fixed 3D canvas */
+.cuoi { position: relative; z-index: 2; margin-top: -2px; background: linear-gradient(#160406, #0c0606 60%); }
+#chuong-trinh { pointer-events: auto; background: linear-gradient(rgb(22 4 6 / 0), rgb(22 4 6 / .13) 9vh, rgb(22 4 6 / .5) 22vh, rgb(22 4 6 / .87) 35vh, #160406 44vh); color: #f3e3c6; padding: 50vh var(--le) clamp(56px, 9vh, 96px); font-family: var(--doc); }
+#chuong-trinh > div { max-width: 1120px; margin: auto; } #chuong-trinh h2 { font: 400 clamp(2.4rem, 5vw, 4.6rem)/1.1 var(--doc); text-align: center; letter-spacing: -.02em; } #chuong-trinh h2 + p { text-align: center; max-width: 56ch; margin: 1.1rem auto 4rem; color: #d9c3a4; text-wrap: balance; }
+.tiet { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; column-gap: 16px; text-decoration: none; padding: 26px 0; position: relative; } .tiet strong { font: 500 clamp(1.35rem, 2.6vw, 2.2rem)/1.25 var(--doc); transition: color .25s; } .tiet i { border-bottom: 3px dotted #8d6a45; translate: 0 -.3em; min-width: 24px; } .tiet em { font: italic 400 1.15rem/1.4 var(--doc); color: #e8c48e; } .tiet span { grid-column: 1 / -1; max-width: 68ch; color: #cbb394; margin-top: 6px; font-size: 1.02rem; }
+.tiet::before { content: ""; position: absolute; inset: 0 -28px; z-index: -1; background: linear-gradient(90deg, #4a0c10, #6a141a 50%, #4a0c10); scale: 0 1; transition: scale .5s cubic-bezier(.2,.8,.2,1); } #chuong-trinh, .tiet { isolation: isolate; } .tiet:hover::before, .tiet:focus-visible::before { scale: 1 1; } .tiet:hover strong { color: #fff; } .tiet:hover span { color: #ecd9bd; }
+.lai { text-align: center; margin-top: 3.4rem; }
+
+@media (max-width: 860px), (max-aspect-ratio: 85/100) {
+  #vb1, #vb2, #vb3, #cn1, #ct3 { left: 0; right: 0; top: auto; bottom: 0; translate: 0; width: auto; padding: 14vh var(--le) 7vh; }
+  #van-ban .nhip::before, #ct3::before { inset: 0; background: linear-gradient(to top, rgb(5 3 3 / .95) 62%, transparent); } #vb1 p { margin-bottom: 1em; } #van-ban h2 { font-size: clamp(1.45rem, 6.4vw, 2.3rem); } #vb2 p { line-height: 1.7; }
+  #cn1 { background: linear-gradient(to top, rgb(6 5 7 / .94) 60%, transparent); } #cn2 { background: linear-gradient(to top, rgb(18 10 4 / .94) 45%, rgb(18 10 4 / .62) 76%, transparent); } #cn1 h2 { font-size: clamp(3rem, 14.5vw, 6rem); } #cn1 p { margin: 1.3rem 0 0; } #cn2 blockquote { font-size: clamp(2rem, 9.4vw, 4rem); }
+  #ct1 h2 { flex-direction: column; align-items: center; gap: 0; font-size: 27vw; line-height: 1.16; bottom: 5vh; } #ct1 .va { font-size: .3em; }
+  #ct2 .ben { width: 50%; bottom: auto; top: 50%; padding: 14px 14px 16px; min-height: 13.5em; } #ct2 .cu { padding-left: var(--le); } #ct2 .moi { padding-right: 14px; } #ct2 > p { padding-block: 20px 26px; font-size: 1rem; }
+  #ct3 blockquote { font-size: clamp(1.7rem, 8.6vw, 3.4rem); }
+  .tiet { grid-template-columns: 1fr; } .tiet i { display: none; } .tiet em { order: -1; }
+}
+@media (max-height: 560px) and (min-width: 700px) { #cn1 { top: 14%; } #cn1 h2 { font-size: 3.4rem; } #ct2 .ben { bottom: 30vh; padding-block: 8px; } #ct2 > p { font-size: .95rem; padding-block: 10px; } #vb1 { top: 18%; } #vb2 { top: 16%; } }
+.tinh .g, .tinh .net { animation: none; clip-path: none; stroke-dashoffset: 0; } .tinh .sao { animation: none; } .tinh .go { opacity: 1; }
