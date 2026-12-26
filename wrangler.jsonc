@@ -4,8 +4,8 @@
   "compatibility_date": "2026-10-06",
   "keep_vars": true,
   "assets": { "directory": ".", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
-  // No id on purpose: Cloudflare creates the database on the first deploy.
-  "d1_databases": [{ "binding": "DB" }],
+  // The id only names the database; reaching it still needs the Cloudflare account.
+  "d1_databases": [{ "binding": "DB", "database_name": "kichluuquangvu-db", "database_id": "2fbc1553-0b67-4e02-bcb4-beb05144d7fa" }],
   "ratelimits": [
     { "name": "HAN_VAO", "namespace_id": "4101", "simple": { "limit": 5, "period": 60 } },
     { "name": "HAN_GUI", "namespace_id": "4102", "simple": { "limit": 5, "period": 60 } }
