@@ -11,7 +11,7 @@ Web chạy trên Cloudflare Workers, nối với kho Git: mỗi lần nhánh `ma
 
 Làm một lần:
 1. Vào https://dash.cloudflare.com, mở **Workers & Pages**, chọn tạo ứng dụng mới từ kho Git (**Import a repository**).
-2. Chọn kho `web-for-hphunnnnnn`. Tên project để `kich-luu-quang-vu`, nhánh `main`.
+2. Chọn kho `web-for-hphunnnnnn`. Tên project để `kichluuquangvu`, nhánh `main`.
 3. **Build command** để trống. **Deploy command** để `npx wrangler deploy`. Bấm deploy.
 4. Trong project vừa tạo, mở **Settings > Variables and Secrets**, thêm một mục loại **Secret**, tên `QUAN_TRI_MAT_KHAU`, giá trị là mật khẩu bạn tự đặt, ít nhất 12 ký tự, khó đoán.
 
