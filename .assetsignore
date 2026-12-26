@@ -1,0 +1,17 @@
+.git
+.gitignore
+.gitattributes
+.assetsignore
+.f5
+.claude
+.wrangler
+.dev.vars*
+.env*
+node_modules
+may-chu
+may-chu.ps1
+netlify.toml
+wrangler.jsonc
+*.md
+*.bat
+*.ps1
