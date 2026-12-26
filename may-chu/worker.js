@@ -11,7 +11,7 @@ async function api(req, env) {
   if (req.method !== 'POST') return loi(405, 'Không đọc được theo cách này.'); if (!cungNoi(req)) return loi(403, 'Yêu cầu không hợp lệ.');
   if (d === '/api/ra') return J({ xong: true }, 200, { 'Set-Cookie': xoaPhien });
   if (d === '/api/vao') {
-    if (!duMat(mk)) return loi(503, 'Chưa đặt mật khẩu quản lý trên Cloudflare (QUAN_TRI_MAT_KHAU, ít nhất 12 ký tự).'); if (!await han(env.HAN_VAO, req)) return loi(429, 'Bạn thử quá nhiều lần. Chờ một phút rồi thử lại.');
+    if (!duMat(mk)) return loi(503, mk ? 'Đã nhận được mật khẩu trên Cloudflare, nhưng nó ngắn hơn 12 ký tự. Hãy đặt mật khẩu dài hơn.' : 'Web chưa nhận được secret QUAN_TRI_MAT_KHAU từ Cloudflare.'); if (!await han(env.HAN_VAO, req)) return loi(429, 'Bạn thử quá nhiều lần. Chờ một phút rồi thử lại.');
     const t = await req.text(); let thu = ''; try { if (t.length < 2000) thu = String(JSON.parse(t).mk ?? ''); } catch { } return await dungMat(mk, thu) ? J({ vao: true }, 200, { 'Set-Cookie': await moPhien(mk) }) : loi(401, 'Mật khẩu chưa đúng.');
   }
   if (d === '/api/phan-hoi') {
