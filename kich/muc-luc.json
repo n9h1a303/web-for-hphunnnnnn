@@ -1,0 +1,20 @@
+[
+ {
+  "id": "coi-nho",
+  "ten": "Người trong cõi nhớ",
+  "nam": 1982,
+  "tomTat": "Ba dòng chỉ dẫn về “không gian mơ hồ” mở ra ba cõi cùng hiện diện: người đang sống vội vã đi lại, người đã khuất lặng lẽ nhìn về, và ký ức nối hai bên qua một tấm màn voan.",
+  "cau": "Con người chỉ thực sự tan biến khi không còn sống trong lòng người khác nữa.",
+  "thuTu": 1,
+  "doiChieu": true
+ },
+ {
+  "id": "toi-chung-ta",
+  "ten": "Tôi và chúng ta",
+  "nam": 1984,
+  "tomTat": "Một chiếc bàn họp ở Xí nghiệp Thắng Lợi chia căn phòng thành hai phía: sổ sách và bản vẽ, nếp cũ và cách làm mới. Giám đốc Hoàng Việt bước vòng qua mép bàn ấy.",
+  "cau": "Không thể nhân danh một cái ‘chúng ta’ trừu tượng để bỏ mặc từng con người cụ thể!",
+  "thuTu": 2,
+  "doiChieu": true
+ }
+]

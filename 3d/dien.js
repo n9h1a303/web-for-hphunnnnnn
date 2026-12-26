@@ -1,0 +1,137 @@
+// The acting engine. A scene is plain data (see kich/*.json): who stands where, which movement, which lamp, at what second.
+// Everything is a function of time, so a scene can be played, paused and dragged back and forth.
+import { T, Kho, DuongAnh, MUC, doMay, kep, taoKhoi, taoBui } from './chung.js';
+const GOC = new URL('.', import.meta.url).href, V3 = T.Vector3, Q4 = T.Quaternion, DO = Math.PI / 180, Y1 = new V3(0, 1, 0), X1 = new V3(1, 0, 0);
+const em = x => x * x * (3 - 2 * x);
+/** value of a key track [[second, number | array], ...] at t */
+export function noi(K, t, macDinh = 0) {
+  if (typeof K === 'number') return K; if (!K || !K.length) return macDinh; if (typeof K[0] === 'number') return K; let i = 0; while (i < K.length && K[i][0] <= t) i++;
+  if (!i) return K[0][1]; if (i === K.length) return K[i - 1][1]; const [a, u] = K[i - 1], [b, v] = K[i], x = em((t - a) / Math.max(1e-3, b - a)); return Array.isArray(u) ? u.map((p, k) => p + (v[k] - p) * x) : u + (v - u) * x;
+}
+/* ---------- motion store ---------- */
+class DongTac {
+  async tai() { const [j, b] = await Promise.all([fetch(GOC + 'model/nguoi/dong-tac.json').then(r => r.json()), fetch(GOC + 'model/nguoi/dong-tac.bin').then(r => r.arrayBuffer())]); Object.assign(this, j); this.n = j.xuong.length; for (const c of Object.values(this.clip)) { c.q = new Int16Array(b, c.o, c.n * this.n * 4); c.t = new Int16Array(b, c.o + c.n * this.n * 8, c.n * 3); c.dai = (c.n - 1) / 30; } return this; }
+  /** joint offsets at second s of a clip -> q (n*4), p (3) */
+  lay(ten, s, q, p) {
+    const c = this.clip[ten] || this.clip.dung; let f = c.loai === 'mot' ? kep(s / c.dai) * (c.n - 1) : ((s / c.dai) % 1 + 1) % 1 * (c.n - 1); const i = Math.min(c.n - 2, f | 0), x = f - i, N = this.n * 4, a = i * N, b = a + N;
+    for (let k = 0; k < N; k++) q[k] = (c.q[a + k] * (1 - x) + c.q[b + k] * x) / 32767; for (let k = 0; k < 3; k++) p[k] = (c.t[i * 3 + k] * (1 - x) + c.t[i * 3 + 3 + k] * x) / 8000;
+  }
+}
+/* ---------- one actor ---------- */
+class Nguoi {
+  constructor(g, dt, kho) {
+    this.dt = dt; this.goc = new T.Group(); this.goc.add(g.scene); let nv; g.scene.traverse(o => { if (o.userData.nv) { nv = JSON.parse(o.userData.nv); this.khung = o; } });
+    this.nv = nv; this.k = nv.chan / dt.chan; const id = new Map(dt.xuong.map((n, i) => [n, i])); this.x = []; const di = (o, cha) => { if (o.isBone) { this.x.push({ o, cha, i: id.has(o.name) ? id.get(o.name) : -1, T0: nv.T0[o.name] && new Q4(...nv.T0[o.name]), nghi: nv.cong[o.name] ? new Q4(...nv.cong[o.name]) : o.quaternion.clone(), w: new Q4() }); cha = this.x.length - 1; } o.children.forEach(c => di(c, cha)); }; di(this.khung, -1);
+    this.hong = this.x[0].o; this.dau = this.x.find(b => b.o.name === 'Head').o; const N = dt.n * 4; this.qa = new Float32Array(N); this.qb = new Float32Array(N); this.pa = [0, 0, 0]; this.pb = [0, 0, 0];
+    g.scene.traverse(o => { if (!o.isMesh) return; o.frustumCulled = false; o.castShadow = o.receiveShadow = true; const m = o.material, n = m.name.slice(0, 3); m.envMapIntensity = .5; m.metalness = 0; if (m.map) m.map.anisotropy = kho.aniso;
+      if (n === 'toc' || m.name === 'mi') { m.transparent = false; m.depthWrite = true; m.alphaTest = .42; m.side = T.DoubleSide; m.roughness = .62; if (m.name === 'mi') o.castShadow = false; }
+
+      if (m.name === 'da') { m.roughness = .56; m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n reflectedLight.directDiffuse *= vec3(1.08, 1., .95); reflectedLight.directDiffuse += diffuseColor.rgb * vec3(.10, .028, .014) * dot(reflectedLight.directDiffuse, vec3(.5));'); }; } });
+  }
+  /** turn the written steps into timed segments: stand/sit clips and walks along a path */
+  soan(buoc, cao) {
+    this.cao = cao; let x = 0, z = 0, h = 0; this.doan = []; const c0 = this.dt.clip;
+    for (const b of buoc) {
+      if (b.o) { [x, z] = b.o; if (b.o.length > 2) h = b.o[2] * DO; } const s = { t: b.t, lam: b.lam || 'dung', nhip: b.nhip ?? 1, lech: b.lech || 0, x, z, h, nhin: b.nhin, dong: b.dong, cui: b.cui || 0, nang: b.nang || 0, cat: !!b.cat };
+      if (b.di) {
+        const P = [[x, z], ...b.di], D = []; for (let i = 0; i < P.length - 1; i++) for (let j = 0; j < 14; j++) { const u = j / 14, p0 = P[Math.max(0, i - 1)], p1 = P[i], p2 = P[i + 1], p3 = P[Math.min(P.length - 1, i + 2)]; D.push([0, 1].map(k => .5 * (2 * p1[k] + (p2[k] - p0[k]) * u + (2 * p0[k] - 5 * p1[k] + 4 * p2[k] - p3[k]) * u * u + (3 * p1[k] - p0[k] - 3 * p2[k] + p3[k]) * u ** 3))); } D.push(P.at(-1));
+        let L = 0; const cd = [0]; for (let i = 1; i < D.length; i++) cd.push(L += Math.hypot(D[i][0] - D[i - 1][0], D[i][1] - D[i - 1][1])); const lam = b.lam || 'di', c = c0[lam], v = b.toc || c.toc * this.k; Object.assign(s, { lam, D, cd, L, v, buoc: c.toc * c.dai * this.k, het: b.t + L / v }); this.doan.push(s);
+        [x, z] = P.at(-1); h = Math.atan2(D.at(-1)[0] - D.at(-3)[0], D.at(-1)[1] - D.at(-3)[1]); if (b.huong != null) h = b.huong * DO; this.doan.push({ t: s.het, lam: b.roi || 'dung', nhip: b.roiNhip ?? 1, lech: b.lech || 0, x, z, h, nhin: b.nhin, cui: s.cui, nang: 0 }); continue;
+      }
+      const c = c0[s.lam]; if (c && c.loai === 'mot') { this.dt.lay(s.lam, 0, this.qa, this.pa); const [a, , e] = this.pa, sn = Math.sin(h), cs = Math.cos(h); x -= (a * cs + e * sn) * this.k; z -= (-a * sn + e * cs) * this.k; s.x = x; s.z = z; } this.doan.push(s);
+    }
+  }
+  viTri(s, t, r) {
+    if (!s.D) { r[0] = s.x; r[1] = s.z; r[2] = s.h; return; } const d = kep((t - s.t) * s.v, 0, s.L); let i = 1; while (i < s.cd.length - 1 && s.cd[i] < d) i++; const a = s.D[i - 1], b = s.D[i], u = (d - s.cd[i - 1]) / Math.max(1e-4, s.cd[i] - s.cd[i - 1]), n = s.D[Math.min(s.D.length - 1, i + 1)], l = s.D[Math.max(0, i - 2)];
+    r[0] = a[0] + (b[0] - a[0]) * u; r[1] = a[1] + (b[1] - a[1]) * u; r[2] = Math.atan2((b[0] - l[0]) * (1 - u) + (n[0] - a[0]) * u, (b[1] - l[1]) * (1 - u) + (n[1] - a[1]) * u);
+  }
+  dang(s, t, q, p) { const w = s.D ? kep((t - s.t) * s.v, 0, s.L) / s.buoc * this.dt.clip[s.lam].dai : (s.dong ? 0 : Math.max(0, t - s.t)) * s.nhip; this.dt.lay(s.lam, w + s.lech, q, p); }
+  dat(t) {
+    const D = this.doan; let i = 0; while (i < D.length - 1 && D[i + 1].t <= t) i++; const s = D[i], tr = D[i - 1], qa = this.qa, qb = this.qb, pa = this.pa, pb = this.pb, r = this.r || (this.r = [0, 0, 0]), r2 = this.r2 || (this.r2 = [0, 0, 0]); this.dang(s, t, qa, pa); this.viTri(s, t, r); let nh = s.nhin, cui = s.cui;
+    const mo = tr && !s.cat ? (this.dt.clip[s.lam]?.loai === 'mot' ? .5 : .6) : 0, f = mo ? kep((t - s.t) / mo) : 1;
+    if (f < 1) { const e = em(f); this.dang(tr, t, qb, pb); this.viTri(tr, t, r2); for (let k = 0; k < qa.length; k += 4) { const g = qa[k] * qb[k] + qa[k + 1] * qb[k + 1] + qa[k + 2] * qb[k + 2] + qa[k + 3] * qb[k + 3] < 0 ? -1 : 1; for (let j = 0; j < 4; j++) qa[k + j] = qa[k + j] * e + qb[k + j] * g * (1 - e); }
+      const o = (p, h, k) => k ? p[2] * Math.cos(h) - p[0] * Math.sin(h) : p[0] * Math.cos(h) + p[2] * Math.sin(h), hx = r[0] + o(pa, r[2], 0) * this.k, hz = r[1] + o(pa, r[2], 1) * this.k, gx = r2[0] + o(pb, r2[2], 0) * this.k, gz = r2[1] + o(pb, r2[2], 1) * this.k; let dh = r2[2] - r[2]; dh = Math.atan2(Math.sin(dh), Math.cos(dh)); const h = r[2] + dh * (1 - e); pa[1] = pa[1] * e + pb[1] * (1 - e); const X = hx * e + gx * (1 - e), Z = hz * e + gz * (1 - e); r[2] = h; pa[0] = pa[2] = 0; r[0] = X; r[1] = Z; cui = cui * e + tr.cui * (1 - e); }
+    const g = this.goc; g.position.set(r[0], this.cao(r[0], r[1]) + s.nang, r[1]); g.rotation.y = r[2]; this.hong.position.set(pa[0] * this.k, pa[1] * this.k, pa[2] * this.k);
+    /* where to look: the head follows a point, softly */
+    let ng = 0, lk = 0; if (nh) { const dx = nh[0] - r[0], dz = nh[1] - r[1]; let a = Math.atan2(dx, dz) - r[2]; a = Math.atan2(Math.sin(a), Math.cos(a)); ng = kep(a, -1.05, 1.05) * em(kep((t - s.t) / .9)); lk = kep(-Math.atan2((nh[2] ?? 1.5) - 1.5, Math.hypot(dx, dz)), -.4, .4); }
+    const tho = Math.sin(t * 1.55 + this.k * 40) * .010, A = this.A || (this.A = new Q4()), B = this.B || (this.B = new Q4());
+    for (const b of this.x) {
+      const cw = b.cha < 0 ? null : this.x[b.cha].w;
+      if (b.i < 0) { b.o.quaternion.copy(b.nghi); b.w.copy(b.nghi); if (cw) b.w.premultiply(cw); continue; }
+      const k = b.i * 4; b.w.set(qa[k], qa[k + 1], qa[k + 2], qa[k + 3]).normalize(); const n = b.o.name; if (cui) { const m = /^(Spine|Spine1|Left(Shoulder|Arm|ForeArm|Hand)|Right(Shoulder|Arm|ForeArm|Hand)|Neck)$/.test(n) ? cui : n === 'LowerBack' ? cui * .5 : n === 'Neck1' ? cui * .4 : 0; if (m) b.w.premultiply(A.setFromAxisAngle(X1, m)); } if (n === 'Spine1') b.w.premultiply(A.setFromAxisAngle(X1, tho));
+      const y = n === 'Head' ? 1 : n === 'Neck1' ? .7 : n === 'Neck' ? .4 : n === 'Spine1' ? .18 : 0; if (y && nh) b.w.premultiply(A.setFromAxisAngle(X1, lk * y)).premultiply(A.setFromAxisAngle(Y1, ng * y));
+      b.w.multiply(b.T0); b.o.quaternion.copy(b.w); if (cw) b.o.quaternion.premultiply(B.copy(cw).invert());
+    }
+  }
+}
+/* ---------- the stage ---------- */
+const DEN = 5, CONE = `uniform vec4 uDP[${DEN}], uDH[${DEN}]; uniform vec3 uDM[${DEN}];
+  float nang(vec3 p){ return 0.; }
+  vec3 mauSang(vec3 p){ vec3 s = vec3(0.); for (int i = 0; i < ${DEN}; i++) { vec3 d = p - uDP[i].xyz; float l = length(d); float c = dot(d / l, uDH[i].xyz); float k = smoothstep(uDH[i].w, mix(uDH[i].w, 1., .55), c); s += uDM[i] * k * uDP[i].w / (1. + l * l * .035); } return s; }`;
+const SAN = { hop: { model: 'san_hop', cao: () => 0 }, coi: { model: 'san_coi', voan: true, cao: (x, z) => { const b = kep((-.72 - z) / .34); return Math.abs(x) < 1.45 ? .18 * em(kep((-.36 - z) / .3)) + .18 * em(b) : .36 * em(b); } } };
+/** the front curtain: two lit velvet halves that gather to the sides; mo = 0 closed, 1 open */
+async function rem(kho) {
+  const o = { lap: true, max: kho.muc.anh }, [map, nor, ro] = await Promise.all([kho.tai('tex/velour_velvet_Diffuse.webp', { ...o, mau: true }), kho.tai('tex/velour_velvet_nor_gl.webp', o), kho.tai('tex/velour_velvet_Rough.webp', o)]), G = new T.Group(), mo = { value: 0 }, giay = { value: 0 };
+  for (const b of [-1, 1]) {
+    const M = new T.MeshStandardMaterial({ map: map.clone(), normalMap: nor.clone(), roughnessMap: ro.clone(), color: new T.Color(.62, .035, .05), side: T.DoubleSide }); for (const t of [M.map, M.normalMap, M.roughnessMap]) { t.repeat.set(5, 4); t.needsUpdate = true; }
+    M.onBeforeCompile = s => { s.uniforms.uMo = mo; s.uniforms.uGiay = giay; s.vertexShader = `uniform float uMo, uGiay;
+      vec3 vai(vec2 q){ float y = q.y, tre = uMo - .16 * sin(3.1416 * uMo) * (1. - y), a = 6.4 * tre * .86, x = a + q.x * (6.4 - a) - .12 * (1. - uMo); float A = mix(.085, .2, uMo) * (1.15 - .35 * y); float f = q.x * 52. + .9 * sin(q.x * 9. + 1.) ; float z = A * (sin(f) + .28 * sin(f * 2.1 + 1.7)) + .02 * sin(uGiay * .7 + q.x * 7.) * (1. - y); return vec3(${b}. * x, y * 5.6, z); }
+` + s.vertexShader.replace('#include <beginnormal_vertex>', `vec3 p0 = vai(uv), p1 = vai(uv + vec2(.002, 0.)), p2 = vai(uv + vec2(0., .01)); vec3 objectNormal = normalize(cross(p1 - p0, p2 - p0));
+#ifdef USE_TANGENT
+ vec3 objectTangent = vec3(tangent.xyz);
+#endif`).replace('#include <begin_vertex>', 'vec3 transformed = p0;'); }; M.customProgramCacheKey = () => 'rem' + b;
+    const m = new T.Mesh(new T.PlaneGeometry(1, 1, 420, 24), M); m.frustumCulled = false; m.receiveShadow = true; G.add(m);
+  }
+  G.position.z = 3.05; G.dat = (x, g) => { mo.value = x; giay.value = g; G.visible = x < .995; }; return G;
+}
+export class SanDien {
+  constructor(canvas) {
+    this.cv = canvas; this.muc = MUC[doMay()] || MUC.vua; const r = this.r = new T.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' }); r.toneMapping = T.NoToneMapping; r.info.autoReset = false; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.setClearColor(0, 1);
+    this.da = new DuongAnh(r, this.muc); this.kho = new Kho(r, this.muc); this.cam = new T.PerspectiveCamera(36, 16 / 9, .05, 60); this.ty = 1; this.ng = new Map(); this.bo = new Map(); this.giay = 0; this.goc = 'may'; this.t = 0; this.tin = null;
+    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); this.hong = true; });
+  }
+  kichCo() { const w = this.cv.clientWidth, h = this.cv.clientHeight; if (!w || !h) return; const d = Math.min(devicePixelRatio || 1, this.muc.dpr) * this.ty; this.w = w; this.h = h; this.r.setPixelRatio(d); this.r.setSize(w, h, false); this.H = h * d; this.da.co(Math.max(2, Math.round(w * d)), Math.max(2, Math.round(h * d))); this.cam.aspect = w / h; }
+  nguoi(ten) { if (!this.ng.has(ten)) this.ng.set(ten, Promise.all([this.kho.model('nguoi/' + ten), this.dt || (this.dt = new DongTac().tai())]).then(([g, d]) => new Nguoi(g, d, this.kho))); return this.ng.get(ten); }
+  async boi(ten) {
+    if (this.bo.has(ten)) return this.bo.get(ten); const p = (async () => {
+      const C = SAN[ten], c = new T.Scene(), [m, b] = await Promise.all([this.kho.model(C.model), this.kho.sang(C.model)]), nen = { value: new T.Color() }, L = []; c.C = C; c.nen = nen; const V = await this.kho.thay(m.scene, { ...b, env: .35 });
+      for (const o of V) { o.castShadow = o.receiveShadow = true; const M = o.material; if (/nhung/.test(M.name)) { o.castShadow = false; M.lightMap = null; M.onBeforeCompile = () => {}; M.customProgramCacheKey = () => 'nhung'; M.side = T.DoubleSide; M.roughness = 1; } else { M.onBeforeCompile = s => { s.uniforms.uNen = nen; s.fragmentShader = 'uniform vec3 uNen;\n' + s.fragmentShader.replace('#include <lights_fragment_begin>', T.ShaderChunk.lights_fragment_begin.replace(/irradiance \+= getHemisphereLightIrradiance\([^;]*;/, '')).replace('#include <lights_fragment_maps>', T.ShaderChunk.lights_fragment_maps.replace(/(vec3 lightMapIrradiance = [^;]*;)/, '$1\n lightMapIrradiance *= uNen;')); }; M.customProgramCacheKey = () => 'san'; } if (/bong_den|flame/i.test(M.name)) L.push(M); }
+      c.bong = L; c.add(m.scene); c.hemi = new T.HemisphereLight(0xffffff, 0x5a4c42, 0); c.add(c.hemi);
+      c.den = Array.from({ length: DEN }, (_, i) => { const s = new T.SpotLight(0xffffff, 0, 0, .5, .6, 1.6); c.add(s, s.target); if (i < (this.muc === MUC.cao ? 3 : this.muc === MUC.vua ? 2 : 1)) { s.castShadow = true; s.shadow.mapSize.setScalar(this.muc === MUC.cao ? 1536 : this.muc === MUC.vua ? 1024 : 512); s.shadow.camera.near = 1; s.shadow.camera.far = 18; s.shadow.bias = -.0006; s.shadow.normalBias = .02; s.shadow.radius = 3.5; } return s; });
+      const u = c.u = { uDP: { value: c.den.map(() => new T.Vector4()) }, uDH: { value: c.den.map(() => new T.Vector4(0, -1, 0, .9)) }, uDM: { value: c.den.map(() => new V3()) } }; const k = c.khoi = taoKhoi(this.muc, CONE, u, { lo: [-6, .02, -4.7], hi: [6, 6, 4.5], huong: [0, 0, 1], mau: [1, 1, 1], day: .012, pha: [1, 1] });
+      k.fragmentShader = k.fragmentShader.replace(', s = 0.;', '; vec3 s = vec3(0.);').replace('s += nang(p) *', 's += mauSang(p) *'); c.bui = taoBui(this.muc.bui, CONE.replace('float nang(vec3 p){ return 0.; }', '') + 'float nang(vec3 p){ return min(1.2, dot(mauSang(p), vec3(.33)) * .5); }', u, { lo: [-4.6, .1, -4], hi: [4.6, 4, 3.4], mau: [1, .86, .7], sang: 1.6 }); c.add(c.bui);
+      if (C.voan) { const g = new T.PlaneGeometry(9.2, 5.2, 90, 8), M = c.voan = new T.ShaderMaterial({ transparent: true, depthWrite: false, side: T.DoubleSide, uniforms: { giay: { value: 0 }, mo: { value: .2 }, mau: { value: new T.Color() } }, vertexShader: 'varying vec2 vUv; varying vec3 n; uniform float giay; float f(vec2 p){ return .05 * sin(p.x * 5.3 + sin(p.x * 1.7) * 1.2 + giay * .22) + .022 * sin(p.x * 13. + p.y * .5 - giay * .3) + .03 * sin(p.x * .9 + giay * .4) * (1. - uv.y); } void main(){ vUv = uv; vec3 p = position; p.z += f(p.xy); float d = (f(p.xy + vec2(.02, 0.)) - f(p.xy)) / .02; n = normalize(vec3(-d, 0., 1.)); gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.); }',
+        fragmentShader: 'varying vec2 vUv; varying vec3 n; uniform float mo; uniform vec3 mau; void main(){ float g = .55 + .45 * abs(n.x) * 2.2; vec2 w = fract(vUv * vec2(1500., 850.)); float s = .9 + .1 * step(.5, w.x) * step(.5, w.y); float a = mo * (.55 + .9 * abs(n.x)) * s; gl_FragColor = vec4(mau * g, a); }' }); const v = new T.Mesh(g, M); v.position.set(0, 2.94, -1.12); v.renderOrder = 4; c.add(v); }
+      return c;
+    })(); this.bo.set(ten, p); return p;
+  }
+  /** load a scene and get it ready to play */
+  async mo(K, boi) {
+    const ma = this.ma = Symbol(), [c, ...N] = await Promise.all([this.boi(K.boi || boi), ...K.nguoi.map(n => this.nguoi(n.ai))]); if (ma !== this.ma) return false; if (this.canh) for (const n of this.dv || []) n.goc.removeFromParent();
+    if (K.man && !c.rem) { c.rem = await rem(this.kho); if (ma !== this.ma) return false; c.add(c.rem); } if (c.rem) c.rem.visible = false;
+    this.canh = c; this.K = K; this.dv = N; N.forEach((n, i) => { n.ten = K.nguoi[i].ten; n.soan(K.nguoi[i].buoc, c.C.cao); c.add(n.goc); n.goc.visible = true; }); this.kichCo(); this.ve(this.t = 0); return true;
+  }
+  tam(d) { const n = d.theo && this.dv[this.K.nguoi.findIndex(x => x.ai === d.theo)]; return n ? [n.goc.position.x, n.goc.position.y + (d.cao ?? 1.1), n.goc.position.z] : noi(d.toi, this.t); }
+  may(t) {
+    const c = this.cam, doc = c.aspect < .95, K = this.K; let p, l, f;
+    if (this.goc === 'ghe') { p = [0, 1.75, 10.2]; l = [0, 1.45, -.6]; f = 2 * Math.atan(4.7 / 10.6 / Math.max(c.aspect, .62)) / DO; f = Math.min(f, 52); }
+    else if (this.goc === 'tren') { p = [0, 9.6, 3.4]; l = [0, 0, -.75]; f = doc ? 62 : 40; }
+    else { const M = K.may; let i = M.length - 1; while (i && M[i].t > t) i--; const s = M[i], x = em(kep((t - s.t) / Math.max(.1, s.dai ?? ((M[i + 1]?.t ?? K.giay) - s.t)))), g = (a, b) => b ? a.map((v, k) => v + (b[k] - v) * x) : a; p = g(s.tu, s.den); l = s.theo ? (() => { const q = this.tam({ theo: s.theo, cao: s.cao ?? 1.35 }); return [q[0] + (s.lech?.[0] || 0), q[1] + (s.lech?.[1] || 0), q[2]]; })() : g(s.nhin, s.nhin2); f = s.f + ((s.f2 ?? s.f) - s.f) * x;
+      if (c.aspect < 1.5) f = Math.min(66, 2 * Math.atan(Math.tan(f * DO / 2) * Math.min(1.9, (1.62 / c.aspect) ** .8)) / DO); p = [p[0] + Math.sin(this.giay * .5) * .012, p[1] + Math.sin(this.giay * .37) * .01, p[2]]; }
+    if (this.lia) { const a = this.lia[0], e = this.lia[1], d = new V3(p[0] - l[0], p[1] - l[1], p[2] - l[2]).applyAxisAngle(Y1, a); d.y += e * d.length(); p = [l[0] + d.x, Math.max(.4, l[1] + d.y), l[2] + d.z]; }
+    c.position.set(...p); c.lookAt(...l); c.fov = f; c.updateProjectionMatrix(); c.updateMatrixWorld();
+  }
+  ve(t, dt = 0) {
+    if (!this.canh || this.hong) return; const c = this.canh, K = this.K; this.t = t; this.giay += dt; for (const n of this.dv) n.dat(t);
+    const nen = noi(K.nen, t, [.05, .05, .06]); c.nen.value.setRGB(...nen).multiplyScalar(1.6); c.hemi.color.setRGB(...nen); c.hemi.intensity = 2.4;
+    c.den.forEach((s, i) => { const d = K.den[i], v = d ? noi(d.luc, t, 0) : 0, u = c.u; s.intensity = v * 30; u.uDM.value[i].set(0, 0, 0); if (!d) return; const m = noi(d.mau, t, [1, 1, 1]), p = noi(d.tu, t), q = this.tam(d), a = noi(d.goc, t, 20) * DO; s.color.setRGB(...m); s.position.set(...p); s.target.position.set(...q); s.target.updateMatrixWorld(); s.angle = a; s.penumbra = d.mem ?? .7; if (s.castShadow && Math.abs(s.shadow.camera.fov - a * 2 / DO) > .5) s.shadow.needsUpdate = true;
+      const h = new V3(q[0] - p[0], q[1] - p[1], q[2] - p[2]).normalize(); u.uDP.value[i].set(...p, d.khoi ?? 1); u.uDH.value[i].set(h.x, h.y, h.z, Math.cos(a)); u.uDM.value[i].set(...m).multiplyScalar(v); });
+    const db = noi(K.denBan, t, .6); for (const m of c.bong) { m.emissive.setRGB(1, .62, .28); m.emissiveIntensity = db * 6; }
+    if (c.rem && K.man) c.rem.dat(noi(K.man, t, 1), this.giay);
+    if (c.voan) { const v = noi(K.voan, t, .22), u = c.voan.uniforms; u.mo.value = v; u.giay.value = this.giay; u.mau.value.setRGB(...noi(K.voanMau, t, [.10, .11, .15])); }
+    c.bui.u.giay.value = this.giay; c.bui.u.cao.value = this.H; c.khoi.uniforms.luong.value = noi(K.suong, t, 1) * .11; c.bui.u.luong.value = 1; this.may(t); this.da.phim.uniforms.toi.value = noi(K.toi, t, 1); this.r.info.reset(); this.da.dung(c, this.cam, c.khoi, this.giay); if (dt) this.thich(dt);
+  }
+  thich(dt) { if (dt > .2) return; this.cham = (this.cham || 0) + ((dt > .026 ? 1 : 0) - (this.cham || 0)) * .025; if (this.cham > .55 && this.ty > .45) { this.ty *= .8; this.cham = 0; this.kichCo(); } }
+  /** head positions on screen, for name tags */
+  nhan() { return this.dv.map(n => { const v = n.dau.getWorldPosition(new V3()); v.y += .32; v.project(this.cam); return { ten: n.ten, x: (v.x * .5 + .5) * 100, y: (.5 - v.y * .5) * 100, hien: v.z < 1 && Math.abs(v.x) < 1 && Math.abs(v.y) < 1 }; }); }
+}

@@ -1,0 +1,34 @@
+// Turns the simple form of the admin page (who, where, when) into a full scene for the acting engine.
+export const BOI = {
+  hop: { ten: 'Phòng họp xí nghiệp', ghe: [['Ghế sau bàn, bên trái', -1.55, -1.36, 4], ['Ghế sau bàn, ở giữa', -.45, -1.36, -4], ['Ghế góc phòng', -3.42, .57, 62]], can: [[-2.6, -1.05, 1.7, 0], [2.1, -2, 3.7, -1.15], [-3.75, .2, -3.1, .9]], ve: [['ban', -2.45, -.98, 4, .88, 'bàn họp'], ['ve', 2.2, -1.75, 1.5, .3, 'bản vẽ'], ['tu', -4.2, -3.2, 1.3, .5, 'tủ'], ['ghe', -3.65, .35, .45, .45, ''], ['ghe', -1.77, -1.65, .45, .45, ''], ['ghe', -.67, -1.65, .45, .45, ''], ['ghe', .5, -1.85, .45, .45, '']] },
+  coi: { ten: 'Không gian Ba Cõi (bục cao và màn voan)', ghe: [], can: [[-3.75, .2, -1.8, 1.55], [2.7, .1, 3.45, .95]], ve: [['buc', -4.3, -4.2, 8.6, 3.25, 'bục cao: Cõi Nhớ'], ['ban', -3.5, .35, 1.1, .7, 'bàn, đèn dầu'], ['ghe', -2.45, .9, .5, .5, ''], ['ghe', 2.8, .25, .5, .5, '']] }
+};
+export const VAI = [['HoangViet', 'Nam trung niên, sơ mi sáng'], ['NhaVan', 'Nam đeo kính, sơ mi be'], ['Chinh', 'Nam lớn tuổi, tóc bạc, áo cán bộ'], ['Truong', 'Nam trung niên, áo khoác xanh rêu'], ['LeSon', 'Nam thanh niên, quần yếm công nhân'], ['NguoiMat', 'Nam, quân phục xanh'], ['Bich', 'Nữ trẻ, sơ mi trắng, tóc đuôi ngựa'], ['Ba', 'Bà cụ, áo nâu, tóc búi']];
+export const DONG = [['dung', 'Đứng yên'], ['dung2', 'Đứng, hơi chuyển mình'], ['noi', 'Nói, có cử chỉ tay'], ['noi2', 'Nói chậm, trầm'], ['tuyen', 'Nói hùng hồn'], ['tranh', 'Tranh cãi'], ['chi', 'Chỉ tay'], ['cui', 'Cúi người'], ['ngoi2', 'Ngồi'], ['ngoinoi', 'Ngồi nói']];
+export const HUONG = [['0', 'Khán giả'], ['90', 'Bên phải'], ['-90', 'Bên trái'], ['180', 'Vào trong']], SANG = [['am', 'Vàng ấm'], ['lanh', 'Trắng lạnh'], ['xanh', 'Xanh cõi nhớ'], ['mot', 'Tối, một vệt sáng theo nhân vật']], MAY = [['toan', 'Toàn cảnh'], ['tien', 'Tiến chậm vào giữa'], ['gan', 'Gần một nhân vật'], ['trai', 'Từ bên trái'], ['phai', 'Từ bên phải']];
+export const TIENG = [['', 'Không có'], ['nhac', 'Tiếng đàn thưa'], ['dongho', 'Đồng hồ'], ['may', 'Máy xưởng'], ['buocchan', 'Bước chân']];
+const cat = ([a, b], [c, d], [x0, z0, x1, z1]) => { let u = 0, v = 1; const dx = c - a, dz = d - b; for (const [p, q] of [[-dx, a - x0], [dx, x1 - a], [-dz, b - z0], [dz, z1 - b]]) { if (Math.abs(p) < 1e-9) { if (q <= 0) return false; } else { const r = q / p; if (p < 0) u = Math.max(u, r); else v = Math.min(v, r); } } return u < v - 1e-6; };
+/** shortest way round the furniture */
+export function duongDi(a, b, can) {
+  const P = [a, b], thong = (p, q) => !can.some(r => cat(p, q, r)); if (thong(a, b)) return [b]; for (const [x0, z0, x1, z1] of can) for (const x of [x0 - .32, x1 + .32]) for (const z of [z0 - .32, z1 + .32]) if (Math.abs(x) < 5 && z < 3.1 && !can.some(r => x > r[0] && x < r[2] && z > r[1] && z < r[3])) P.push([x, z]);
+  const D = P.map(() => 1e9), T = [], X = new Set(); D[0] = 0; for (;;) { let i = -1; P.forEach((_, k) => { if (!X.has(k) && D[k] < 1e9 && (i < 0 || D[k] < D[i])) i = k; }); if (i < 0) return [b]; if (i === 1) break; X.add(i); P.forEach((p, k) => { if (!X.has(k) && (thong(P[i], p))) { const l = D[i] + Math.hypot(P[i][0] - p[0], P[i][1] - p[1]); if (l < D[k]) { D[k] = l; T[k] = i; } } }); }
+  const R = []; for (let k = 1; k !== 0; k = T[k]) R.unshift(P[k]); return R;
+}
+const ngoi = l => l === 'ngoi2' || l === 'ngoinoi', TOC = .9;
+/** S: { id, ten, giay, nguoi, sang, may, loi, ghi, am } -> [scene, warnings] */
+export function ghep(S, boi) {
+  const B = BOI[boi], bao = [], G = S.giay, nguoi = S.nguoi.map(n => {
+    const R = [], b = [...n.buoc].sort((x, y) => x.t - y.t); let p, het = 0, dangNgoi = false; b.forEach((s, i) => {
+      const q = [+s.x, +s.z], h = +s.huong || 0; if (!i) { R.push({ t: 0, o: [...q, h], lam: s.lam }); p = q; dangNgoi = ngoi(s.lam); return; }
+      let t = Math.max(+s.t, het + .05); if (t > +s.t + .3) bao.push(`${n.ten || n.ai}: bước ở giây ${s.t} bị lùi đến giây ${t.toFixed(1)} vì chưa đi xong bước trước.`); if (dangNgoi && !ngoi(s.lam)) { R.push({ t, lam: 'dungday' }); t += 3.7; dangNgoi = false; }
+      const xa = Math.hypot(q[0] - p[0], q[1] - p[1]); if (ngoi(s.lam) && !dangNgoi) { bao.push(`${n.ten || n.ai}: chỉ có thể ngồi từ đầu cảnh; giây ${s.t} chuyển thành đứng.`); s = { ...s, lam: 'dung2' }; }
+      if (xa > .15 && !dangNgoi) { const di = duongDi(p, q, B.can); let L = 0, a = p; for (const d of di) { L += Math.hypot(d[0] - a[0], d[1] - a[1]); a = d; } R.push({ t, di, lam: 'di', toc: TOC, roi: s.lam, huong: h }); het = t + L * 1.04 / TOC; p = q; } else { R.push(dangNgoi ? { t, o: [...p, b[0].huong || 0], lam: s.lam } : { t, lam: s.lam, ...(R.at(-1).lam === 'dungday' ? {} : { o: [...p, h] }) }); het = t; }
+      if (het > G) bao.push(`${n.ten || n.ai}: chưa tới nơi khi cảnh kết thúc.`); }); return { ai: n.ai, ten: n.ten, buoc: R };
+  });
+  const AM = [1, .70, .40], LANH = [.72, .86, 1], XANH = [.42, .62, 1], M = { am: [[AM, 3.4], [AM, 2.6], [[1, .76, .48], 2.4], .3, .07], lanh: [[LANH, 3.4], [LANH, 2.4], [LANH, 2], .3, .07], xanh: [[XANH, 1.4], [XANH, .8], [XANH, 4.6], .4, .045], mot: [[AM, .12], [AM, 0], [XANH, .5], 4.8, .012] };
+  const sg = (S.sang?.length ? [...S.sang] : [{ t: 0, kieu: 'am' }]).sort((a, b) => a.t - b.t), theo = sg.find(x => x.ai)?.ai || S.nguoi[0]?.ai, vet = f => { const K = []; sg.forEach((s, i) => { const v = f(M[s.kieu] || M.am); if (i) { K.push([+s.t, K.at(-1)[1]]); K.push([+s.t + 2.2, v]); } else K.push([0, v]); }); return K.sort((a, b) => a[0] - b[0]); }, lop = (tu, toi, goc, i, khoi) => ({ tu, toi, goc, khoi, mau: vet(m => m[i][0]), luc: vet(m => m[i][1]) });
+  const den = [lop([-3.6, 5.4, 5.2], [-.6, .6, .2], 35, 0, .5), lop([3.8, 5.2, 4.8], [.8, .6, .1], 34, 1, .5), lop([2.6, 5.2, -4.3], [0, .7, -.8], 38, 2, 1.3), { tu: [.8, 5.5, 5.6], theo, cao: 1.2, goc: 10, khoi: 1.3, mau: [1, .88, .70], luc: vet(m => m[3]) }];
+  const nen = vet(m => [m[4], m[4], m[4] * 1.12]), mk = (S.may?.length ? [...S.may] : [{ t: 0, kieu: 'toan' }]).sort((a, b) => a.t - b.t); mk[0] = { ...mk[0], t: 0 };
+  const may = mk.map(m => ({ t: +m.t, ...(m.kieu === 'gan' ? { tu: [-.7, 1.5, 4.5], den: [-.2, 1.5, 4.1], theo: m.ai || theo, cao: 1.25, f: 28, f2: 26 } : m.kieu === 'tien' ? { tu: [0, 1.7, 8.4], den: [0, 1.55, 5.4], nhin: [0, 1.3, -.6], f: 36 } : m.kieu === 'trai' ? { tu: [-3.3, 1.5, 4.2], den: [-2.8, 1.5, 4], nhin: [.5, 1.15, -.7], f: 40 } : m.kieu === 'phai' ? { tu: [3.4, 1.5, 4.2], den: [2.9, 1.5, 4], nhin: [-.5, 1.15, -.7], f: 40 } : { tu: [0, 1.7, 8.6], den: [0, 1.65, 8], nhin: [0, 1.3, -.6], f: 38 }) }));
+  return [{ id: S.id, ten: S.ten, giay: G, nguoi, den, nen, may, voan: .22, toi: [[0, 0], [1, 1], [G - 1.4, 1], [G, 0]], denBan: .7, loi: (S.loi || []).filter(l => l[3]).sort((a, b) => a[0] - b[0]), ghi: (S.ghi || []).filter(g => g[1]).sort((a, b) => a[0] - b[0]), tieng: S.am ? [[1, S.am, G - 2]] : [], trich: S.trich, yNghia: S.yNghia, soan: S }, bao];
+}

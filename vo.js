@@ -1,0 +1,11 @@
+// One play: its trailer first, then each passage beside its staging.
+import { taiVo, mucLuc, trailer, dungMan } from './man-dien.js';
+const goc = document.getElementById('vo'), id = new URLSearchParams(location.search).get('id') || 'coi-nho', e = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; }, man = k => { const f = e('figure'); f.dataset.vo = id; f.dataset.canh = k; return f; };
+try {
+  if (!/^[a-z0-9-]{2,60}$/.test(id)) throw 0; const V = await taiVo(id), M = await mucLuc().catch(() => []), dc = M.find(x => x.id === id)?.doiChieu; document.title = `${V.ten} | Kịch Lưu Quang Vũ`;
+  const d = e('header', 'vo-ten'), h = e('h1', '', V.ten), F = []; if (V.nam) h.append(' ', e('small', '', V.nam)); d.append(h, e('p', '', V.tomTat || '')); if (trailer(V)) { const f = man('trailer'); f.classList.add('vo-trailer'); F.push(f); goc.append(f); } goc.append(d);
+  if (V.cau) goc.append(e('blockquote', 'vo-cau', `“${V.cau}”`));
+  for (const K of V.canh || []) { const s = e('section', 'vo-canh'), t = e('div', 'vo-trang'), T = K.trich || {}, f = man(K.id); F.push(f); t.append(e('h2', '', K.ten)); if (T.nguoi) t.append(e('p', 'nguoi', T.nguoi)); if (T.thoai) t.append(e('p', 'thoai', T.thoai)); if (T.chi) t.append(e('p', 'chi', T.chi)); if (K.yNghia) t.append(e('p', 'y', K.yNghia)); s.append(t, f); goc.append(s); }
+  const c = e('p', 'vo-di'); if (dc) { const a = e('a', 'di', 'Đọc phần đối chiếu văn bản và sân khấu'); a.href = 'doi-chieu.html?vo=' + id; c.append(a); } const b = e('a', 'di', 'Để lại phản hồi về vở này'), k = e('a', 'di', 'Về tủ kịch bản'); b.href = 'phan-hoi.html?vo=' + encodeURIComponent(id); k.href = 'tu-kich.html'; c.append(b, k);
+  goc.append(c, e('p', 'vo-ghi', 'Các cảnh 3D là bản dựng minh họa theo kịch bản, không phải hình ảnh vở diễn của đoàn kịch. Nhân vật tạo bằng MakeHuman (CC0), đạo cụ từ Poly Haven (CC0). Chuyển động lấy từ mocap.cs.cmu.edu; cơ sở dữ liệu này được lập với tài trợ của NSF EIA-0196217.')); await dungMan(F);
+} catch (x) { if (x) console.error(x); const p = e('p', 'trong', 'Không tìm thấy vở này. '), a = e('a', 'di', 'Mở tủ kịch bản'); a.href = 'tu-kich.html'; p.append(a); goc.replaceChildren(p); }
