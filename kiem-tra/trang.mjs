@@ -15,6 +15,7 @@ bai('[YC-01] the programme leads to every public page', async p => { await p.got
 /* a phone short of graphics memory restarts its graphics: every canvas on the page comes back empty */
 bai('[YC-01][YC-02] the gilded title outlives the graphics', async p => {
   await p.goto(U + '?muc=phim'); await p.waitForSelector('.vang img', { state: 'attached', timeout: 20000 }); assert.equal(await p.locator('.vang > canvas').count(), 1, 'only the moving light may stay a canvas');
+  assert.ok(await p.locator('.sao').evaluateAll(a => a.length >= 5 && a.every(e => parseFloat(getComputedStyle(e).width) > 10)), 'the stars must have a size');
   const s = await b.newBrowserCDPSession(); await s.send('Browser.crashGpuProcess').catch(() => {}); await p.waitForTimeout(800);
   assert.ok(await p.evaluate(() => { const k = document.createElement('canvas'); k.width = k.height = 64; const g = k.getContext('2d', { willReadFrequently: true }); g.drawImage(document.querySelector('.vang img'), 0, 0, 64, 64); return g.getImageData(0, 0, 64, 64).data.filter((v, i) => i % 4 === 3 && v > 60).length; }) > 200);
 });

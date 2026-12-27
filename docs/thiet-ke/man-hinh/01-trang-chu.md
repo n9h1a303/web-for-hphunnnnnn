@@ -27,7 +27,7 @@ Tiến trình của một màn bằng 0 khi mép trên của nó tới giữa m�
 - Lớp `.toi-rem` làm rèm tối bớt để chữ nổi. Chữ nằm ở lớp `#chu` phía trước, nét căng, **không in vào vải**.
 - Hình chữ lấy từ `3d/chu.json`: bản `a` cho màn ngang, bản `m` cho màn dọc (rộng/cao dưới 0,98). Dòng “Từ văn bản văn học đến kịch sân khấu” là một phần của hình.
 - Tô vàng theo bảy mốc: 0 `#fff6dc`, 0,3 `#f7dda2`, 0,46 `#d9a552`, 0,56 `#ffeec4`, 0,78 `#e9bd70`, 0,9 `#cf9647`, 1 `#f3d190`.
-- Khi mở trang, từng chữ được viết ra, cách nhau 85 ms, mỗi chữ 950 ms. Nét lượn mất 1,5 giây. Từ giây thứ ba, cứ 7 giây có một vệt sáng quét qua trong 2 giây. Các đốm `.sao` nhấp nháy ở vài đầu nét. Rê chuột thì vệt sáng đi theo.
+- Khi mở trang, từng chữ được viết ra, cách nhau 85 ms, mỗi chữ 950 ms. Nét lượn mất 1,5 giây. Từ giây thứ ba, cứ 7 giây có một vệt sáng quét qua trong 2 giây. Các đốm `.sao` nhấp nháy ở vài đầu nét, phải thấy được trên cả Chrome lẫn Safari. Rê chuột thì vệt sáng đi theo.
 - Viết xong thì chữ thành một ảnh thường (`img` trong `.vang`), chỉ vệt sáng còn là canvas. Trước đây chữ nằm trên canvas và mất hẳn khi iPhone khởi động lại phần đồ họa.
 - Chữ chiếm phần còn trống giữa thanh trên và `.chan`: rộng tối đa 86% (dọc 94%), không quá 1280 × 640 px (dọc 720 × 900).
 - `.chan` có ba cột: đề tài, nút `#mo`, hai vở. Dưới 760 px và màn dọc thì xếp dọc, nút xuống cuối.
