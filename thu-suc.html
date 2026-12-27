@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tự đối chiếu và thử sức | Kịch Lưu Quang Vũ</title>
+<meta name="description" content="Mở sổ nhắc vở, tìm chỗ sân khấu đã giữ, đổi, cắt hay thêm so với kịch bản, rồi trả lời năm câu hỏi về Lưu Quang Vũ.">
+<link rel="icon" href="images/bieu-tuong.svg" type="image/svg+xml">
+<link rel="stylesheet" href="kieu.css"><link rel="stylesheet" href="thu-suc.css">
+</head>
+<body class="ts">
+<a class="bo-qua" href="#noi-dung">Đến nội dung chính</a>
+<header class="dau">
+  <a href="index.html">Kịch Lưu Quang Vũ</a><button type="button" aria-expanded="false">Mục lục</button>
+  <nav aria-label="Các trang"><a href="tu-kich.html">Tủ kịch bản</a><a href="doi-chieu.html">Văn bản và sân khấu</a><a href="trien-lam.html">Triển lãm</a><a href="tu-lieu.html">Tư liệu</a><a href="thu-suc.html" aria-current=page>Thử sức</a><a href="phan-hoi.html">Phản hồi độc giả</a></nav>
+</header>
+<main id="noi-dung">
+<section class="ts-dau"><div><h1>Tự đối chiếu và thử sức</h1><p>Mở sổ nhắc vở của người dựng kịch: trang trái là lời trên giấy, trang phải là điều diễn ra trên sàn. Bạn thử tìm xem sân khấu đã giữ, đổi, cắt hay thêm những gì.</p></div></section>
+
+<section class="so" id="so" aria-label="Sổ nhắc vở">
+  <div class="so-muc" id="so-muc" role="group" aria-label="Chọn đoạn kịch"></div>
+  <div class="so-che" role="group" aria-label="Cách xem"><button type="button" data-che="tim" aria-pressed="true">Tự tìm khác biệt</button><button type="button" data-che="xem" aria-pressed="false">Xem đáp án đối chiếu</button></div>
+  <div class="so-mo" id="so-mo"></div>
+  <div class="so-chan" id="so-chan"><p id="so-tin" role="status"></p><div id="so-nut"></div></div>
+</section>
+
+<section class="chep" id="chep"><div class="chep-dau"><h2>Chép trang của bạn</h2><p>Bạn có kịch bản hoặc vừa xem một bản diễn khác? Ghi từng chi tiết vào đây, sổ sẽ có thêm trang mới để đối chiếu và thử tìm khác biệt. Phần này chỉ lưu trong trình duyệt của bạn.</p></div>
+  <div class="chep-khung"><form id="chep-dong">
+    <label class="o">Tên đoạn<input id="c-ten" maxlength="120" placeholder="Ví dụ: Cảnh ba, phòng họp" required></label>
+    <fieldset><legend>So với kịch bản, sân khấu đã</legend><div class="loai"><label><input type="radio" name="loai" value="giu" checked><span>Giữ</span></label><label><input type="radio" name="loai" value="doi"><span>Đổi</span></label><label><input type="radio" name="loai" value="cat"><span>Cắt</span></label><label><input type="radio" name="loai" value="them"><span>Thêm</span></label></div></fieldset>
+    <div class="hai"><label class="o" id="o-kich">Trong kịch bản<textarea id="c-kich" rows="3" maxlength="2000"></textarea></label><label class="o" id="o-dien">Trên sân khấu<textarea id="c-dien" rows="3" maxlength="2000"></textarea></label></div>
+    <label class="o">Ghi chú <small>(không bắt buộc)</small><input id="c-ghi" maxlength="300" placeholder="Số trang, phút diễn hoặc tên nguồn"></label>
+    <button class="chinh" type="submit">Ghi vào sổ</button>
+  </form>
+  <details class="dan"><summary>Dán cả bảng một lần</summary><form id="chep-bang"><label class="o" for="c-bang">Bảng đối chiếu</label><p id="cach">Dòng bắt đầu bằng <code>#</code> là tên đoạn. Mỗi dòng sau có dạng <code>loại | kịch bản | sân khấu | ghi chú</code>, với loại là giữ, đổi, cắt hoặc thêm.</p><textarea id="c-bang" rows="7" maxlength="100000" spellcheck="false" aria-describedby="cach" placeholder="# Tên đoạn&#10;đổi | Lời trong kịch bản | Điều thấy trên sân khấu | trang 12"></textarea><div class="hang-nut"><button class="chinh" type="submit">Cập nhật sổ</button><button class="phu" type="button" id="xoa-so">Xóa trang của tôi</button></div></form></details>
+  <p id="c-tin" role="status"></p></div>
+</section>
+
+<section class="hoi" id="trac-nghiem"><h2>Năm câu trước giờ mở màn</h2><p>Trả lời đúng, một ngọn đèn chân sân khấu sáng lên. Đáp án đều có trong <a href="tu-lieu.html#ho-so">hồ sơ tác giả và bản dựng</a>.</p>
+  <div id="cau" aria-live="polite"></div><ol class="den" id="den" aria-label="Kết quả từng câu"></ol></section>
+
+<section class="hc" id="ho-chieu"><div class="hc-bia"><h2>Hộ chiếu sân khấu</h2><p id="hc-dem"></p></div><ul class="hc-trang" id="hc-trang"></ul></section>
+<noscript><p class="khong-js">Trang này cần bật JavaScript.</p></noscript>
+</main>
+<p class="bao" id="bao" role="status"></p>
+<footer class="cuoi"><div><h2>Kịch Lưu Quang Vũ</h2><p>Khóa luận: Sự chuyển đổi từ văn bản văn học đến kịch sân khấu trong kịch Lưu Quang Vũ và ứng dụng xây dựng không gian tiếp nhận số (khảo sát qua Người trong cõi nhớ, Tôi và chúng ta).</p></div>
+<ul><li><a href="index.html">Trang chủ</a></li><li><a href="tu-kich.html">Tủ kịch bản</a></li><li><a href="doi-chieu.html">Văn bản và sân khấu</a></li><li><a href="trien-lam.html">Triển lãm</a></li><li><a href="tu-lieu.html">Tư liệu</a></li><li><a href="thu-suc.html">Thử sức</a></li><li><a href="phan-hoi.html">Phản hồi độc giả</a></li></ul>
+<ul><li><a href="vo.html?id=coi-nho">Người trong cõi nhớ</a></li><li><a href="vo.html?id=toi-chung-ta">Tôi và chúng ta</a></li></ul></footer>
+<script type="module" src="chung.js"></script><script type="module" src="thu-suc.js"></script>
+</body></html>

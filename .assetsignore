@@ -15,3 +15,5 @@ wrangler.jsonc
 *.md
 *.bat
 *.ps1
+*.docx
+~$*
