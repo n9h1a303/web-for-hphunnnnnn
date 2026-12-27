@@ -12,6 +12,15 @@ bai('[YC-01] each act shows its own words, and scrolling back shows the same', a
   await den('van-ban', .3, 'vb1'); await den('coi-nho', .82, 'cn2'); await den('chung-ta', .5, 'ct2'); await den('van-ban', .3, 'vb1');
 });
 bai('[YC-01] the programme leads to every public page', async p => { await p.goto(U + '?muc=phim'); const H = await p.locator('#chuong-trinh .tiet').evaluateAll(a => a.map(x => x.getAttribute('href'))); assert.deepEqual([...H].sort(), CON.filter(x => x !== 'index.html').sort()); });
+/* the address bar folds away: the 3D grows, the pinned frame does not, and the ground of the text must reach the bottom */
+bai('[YC-01][PC-01] no bright strip under the words when the screen grows', async p => {
+  await p.setViewportSize({ width: 390, height: 760 }); await p.route('**/trang-chu.css', async r => { const a = await r.fetch(); r.fulfill({ response: a, body: (await a.text()).replaceAll('100svh', '720px') }); });
+  await p.goto(U + '?muc=phim'); await p.waitForTimeout(1200);
+  for (const [id, q, e] of [['van-ban', .3, 'vb1'], ['coi-nho', .82, 'cn2'], ['chung-ta', .22, 'ct1'], ['chung-ta', .5, 'ct2']]) {
+    await p.evaluate(([id, q]) => { const m = document.getElementById(id); scrollTo(0, m.offsetTop + m.offsetHeight * q - 360); }, [id, q]);
+    await p.waitForFunction(e => { const d = document.querySelector('#day'), c = getComputedStyle(d), r = d.getBoundingClientRect(); return +getComputedStyle(document.getElementById(e)).opacity > .9 && +c.opacity > .9 && c.backgroundColor !== 'rgba(0, 0, 0, 0)' && Math.abs(r.top - 720) < 2 && r.bottom >= innerHeight; }, e, { timeout: 9000 });
+  }
+});
 /* a phone short of graphics memory restarts its graphics: every canvas on the page comes back empty */
 bai('[YC-01][YC-02] the gilded title outlives the graphics', async p => {
   await p.goto(U + '?muc=phim'); await p.waitForSelector('.vang img', { state: 'attached', timeout: 20000 }); assert.equal(await p.locator('.vang > canvas').count(), 1, 'only the moving light may stay a canvas');

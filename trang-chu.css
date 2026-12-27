@@ -4,8 +4,9 @@
 .khong-3d #san { display: none; } #che { position: fixed; inset: 0; height: 100lvh; background: center / cover; transition: opacity .5s; pointer-events: none; }
 main { position: relative; z-index: 2; pointer-events: none; } main a, main button { pointer-events: auto; }
 .man { position: relative; } .dinh { position: sticky; top: 0; height: 100vh; height: 100svh; overflow-x: clip; }
-/* when the phone's address bar folds away the screen grows: carry the ground of the text down with it */
-.day::after, #cn1::after, #cn2::after, #ct2 > p::after, #ct3::after, #van-ban .nhip::after { content: none; position: absolute; left: 0; right: 0; top: 100%; height: calc(100lvh - 100svh + 1px); background: rgb(6 5 6 / .95); }
+/* when the phone's address bar folds away the screen grows past the pinned frame: this layer, fixed like the 3D, carries the ground of the text (--day of each beat) to the very bottom. trang-chu.js places it by measuring, because phones do not agree on svh and lvh */
+#day { position: fixed; left: 0; right: 0; top: 100%; height: 60vh; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.toi-rem { --day: rgb(10 0 2 / .93); } #cn2 { --day: rgb(18 10 4 / .92); } #ct1, #ct2 { --day: rgb(6 7 8 / .88); }
 #mo-man { height: 190vh; } #van-ban { height: 440vh; } #coi-nho { height: 500vh; } #chung-ta { height: 500vh; } #ket { height: 210vh; }
 .nhip { position: absolute; opacity: 0; visibility: hidden; }
 .khong-3d .dinh { background: #000 var(--anh) center / cover; } .khong-3d .dinh::before { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / .45); }
@@ -58,9 +59,9 @@ main { position: relative; z-index: 2; pointer-events: none; } main a, main butt
 .lai { text-align: center; margin-top: 3.4rem; }
 
 @media (max-aspect-ratio: 98/100) {
-  #vb1, #vb2, #vb3, #cn1, #ct3 { left: 0; right: 0; top: auto; bottom: 0; translate: 0; width: auto; padding: 14vh var(--le) 6vh; } #cn1::after, #cn2::after, #ct2 > p::after, #ct3::after, #van-ban .nhip::after { content: ""; }
+  #vb1, #vb2, #vb3, #cn1, #ct3 { left: 0; right: 0; top: auto; bottom: 0; translate: 0; width: auto; padding: 14vh var(--le) 6vh; } #van-ban .nhip, #ct3 { --day: rgb(5 3 3 / .95); } #cn1 { --day: rgb(6 5 7 / .94); } #cn2 { --day: rgb(18 10 4 / .94); }
   #van-ban .nhip::before, #ct3::before { inset: 0; background: linear-gradient(to top, rgb(5 3 3 / .95) 62%, transparent); } #vb1 p { margin-bottom: 1em; } #van-ban h2 { font-size: clamp(1.45rem, 6.4vw, 2.6rem); } #vb2 p { line-height: 1.7; }
-  #cn1 { background: linear-gradient(to top, rgb(6 5 7 / .94) 60%, transparent); } #cn2 { background: linear-gradient(to top, rgb(18 10 4 / .94) 45%, rgb(18 10 4 / .62) 76%, transparent); } #cn2::after { background: rgb(18 10 4 / .94); } #cn1 h2 { font-size: clamp(3rem, 14.5vw, 7rem); } #cn1 p { margin: 1.3rem 0 0; } #cn2 blockquote { font-size: clamp(2rem, 9.4vw, 4.6rem); }
+  #cn1 { background: linear-gradient(to top, rgb(6 5 7 / .94) 60%, transparent); } #cn2 { background: linear-gradient(to top, rgb(18 10 4 / .94) 45%, rgb(18 10 4 / .62) 76%, transparent); } #cn1 h2 { font-size: clamp(3rem, 14.5vw, 7rem); } #cn1 p { margin: 1.3rem 0 0; } #cn2 blockquote { font-size: clamp(2rem, 9.4vw, 4.6rem); }
   #ct1 h2 { flex-direction: column; align-items: center; gap: 0; font-size: min(27vw, 19vh); line-height: 1.16; bottom: 5vh; } #ct1 .va { font-size: .3em; }
   #ct2 { display: grid; grid-template: 1fr auto auto / 1fr 1fr; } #ct2 .ben { position: relative; grid-row: 2; width: auto; bottom: auto; padding: 14px 14px 16px; } #ct2 .cu { padding-left: var(--le); } #ct2 .moi { padding-right: 14px; } #ct2 > p { position: relative; grid-area: 3 / 1 / 4 / 3; padding-block: 20px 26px; font-size: 1rem; }
   #ct3 blockquote { font-size: clamp(1.6rem, 8.6vw, 4rem); }

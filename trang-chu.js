@@ -32,7 +32,14 @@ const NHIP = []; let dongY = false; /* true while the page is moving: only then 
 /* reduced motion drops the hard slides; writing, fading and light stay, they do not make anyone dizzy */
 function nhip(t, el, a, b, vao, ra) { const tinh = giam && /^#ct[13]$/.test(el); NHIP.push({ e: $(el), t, a, b, m: tinh ? .02 : el === '#cn2' ? .03 : 0, tat: tinh || !ra }); if (tinh) return; vao?.(a); ra?.(b - .035); }
 /* whether a beat is visible depends only on the position, so scrolling back shows exactly what scrolling down did */
-function hienNhip() { for (const n of NHIP) { const p = n.t.progress(); let o = p < n.a || p >= n.b ? 0 : 1; if (o && n.m) o = Math.min(o, (p - n.a) / n.m); if (o && n.tat) o = Math.min(o, (n.b - p) / .03); o = Math.max(0, o); if (o !== n.o) { n.o = o; n.e.style.opacity = o; n.e.style.visibility = o > 0 ? 'visible' : 'hidden'; } n.e.classList.toggle('chuyen', o > 0 && dongY); } }
+function hienNhip() { for (const n of NHIP) { const p = n.t.progress(); let o = p < n.a || p >= n.b ? 0 : 1; if (o && n.m) o = Math.min(o, (p - n.a) / n.m); if (o && n.tat) o = Math.min(o, (n.b - p) / .03); o = Math.max(0, o); if (o !== n.o) { n.o = o; n.e.style.opacity = o; n.e.style.visibility = o > 0 ? 'visible' : 'hidden'; } n.e.classList.toggle('chuyen', o > 0 && dongY); } hienDay(); }
+/* the strip that a folded address bar uncovers, in the colour of the words on stage */
+const day = document.createElement('div'), remToi = $('.toi-rem'); day.id = 'day'; $('main').before(day); let dayCua = null;
+function hienDay() {
+  const n = NHIP.find(n => n.o > 0), e = n?.e || (TL['mo-man']?.progress() < .5 ? remToi : null); let o = n ? n.o : e ? +getComputedStyle(e).opacity : 0; if (e && e !== dayCua) { const m = getComputedStyle(e).getPropertyValue('--day'); day.dataset.co = m ? 1 : ''; if (m) day.style.background = m; } dayCua = e; if (!day.dataset.co) o = 0; if (day.o !== o) day.style.opacity = day.o = o;
+  /* measured only while the frame is really pinned */
+  if (e && (day.y === undefined || !dongY)) { const d = e.closest('.dinh').getBoundingClientRect(), m = e.closest('.man').getBoundingClientRect(), y = m.top <= 1 && m.bottom >= d.bottom - 1 ? d.bottom : caoMay; if (day.y !== y) { day.y = y; day.style.top = y + 'px'; } }
+}
 /* out of a blur: two still copies, one sharp and one soft, trade places. Fading is free for a phone, blurring anew in every frame is not */
 const DA = new Map(); function nhoe(els) { return (typeof els === 'string' ? $$(els) : els).map(e => { if (!DA.has(e)) { const ro = document.createElement('span'), m = document.createElement('span'); ro.className = 'ro'; ro.append(...e.childNodes); m.className = 'mo-nhoe'; m.setAttribute('aria-hidden', true); m.append(...[...ro.childNodes].map(c => c.cloneNode(true))); e.classList.add('nhoe'); e.append(ro, m); DA.set(e, { e, ro, mo: m }); } return DA.get(e); }); }
 /* typing: characters appear one by one with the scroll, the caret stands at the last one */
@@ -70,7 +77,7 @@ function khung(t) {
   if (che) san.phim || !san.lai && (san.du || v.i === 0) ? dongChe() : doiChe(v);
   if (san) { const k = kichBan(v); k.y = v; k.nghi = muotY > moc[4][0] + moc[4][1] + caoMay * .46; const s = v.i + '|' + v.p + k.nghi; if (s !== cuS) { cuS = s; san.dat(k); } }
 }
-let cuW = 0, cuH = 0; function lai() { const W = root.clientWidth, H = $('.dinh').offsetHeight; if (W === cuW && H === cuH) return; cuW = W; cuH = H; do_(); cu = -1; cuS = ''; xepChu(); GO.forEach(o => { o.cu = -1; goVe(o); }); }
+let cuW = 0, cuH = 0; function lai() { const W = root.clientWidth, H = $('.dinh').offsetHeight; if (W === cuW && H === cuH) return; cuW = W; cuH = H; do_(); cu = -1; cuS = ''; dayCua = null; day.y = undefined; xepChu(); GO.forEach(o => { o.cu = -1; goVe(o); }); }
 addEventListener('resize', lai); addEventListener('orientationchange', () => setTimeout(lai, 300));
 $('#mo').addEventListener('click', () => scrollTo({ top: moc[1][0] + moc[1][1] * .16, behavior: tinh ? 'auto' : 'smooth' }));
 const taiChu = fetch('3d/chu.json').then(r => r.json()); await document.fonts.ready; do_(); dungChu(); requestAnimationFrame(khung);

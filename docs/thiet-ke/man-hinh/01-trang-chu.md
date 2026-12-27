@@ -69,6 +69,8 @@ Sáu mục theo thứ tự: Tủ kịch bản, Văn bản và sân khấu, Tự 
 
 Số nhịp, thứ tự và khoảng hiện giống nhau ở mọi máy.
 
+Khi điện thoại thu thanh địa chỉ, màn hình cao thêm một đoạn: cảnh 3D giãn theo, còn `.dinh` thì không. Lớp `#day` ghim ở đáy lấp đoạn ấy bằng đúng màu nền của nhịp đang hiện, lấy từ biến `--day` khai trong `trang-chu.css`. Vị trí của nó do `trang-chu.js` đo, vì các máy tính `svh` và `lvh` không giống nhau. **Thêm nhịp có nền tối sát đáy thì phải khai `--day`**, nếu không sẽ lộ một dải sáng dưới chữ.
+
 ## Trạng thái khác
 
 - **Đang tải 3D:** canvas hiện ảnh rèm chụp cùng góc (`images/man-ngang.webp`, `images/man-doc.webp`), nên không thấy nháy.
