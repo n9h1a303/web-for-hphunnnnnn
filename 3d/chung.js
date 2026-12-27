@@ -1,9 +1,9 @@
 // Shared 3D pieces: texture and model loading, baked-light materials, the render pipeline and its device tiers.
-import * as T from './vendor/three.js?v=7';
+import * as T from './vendor/three.js?v=8';
 const GOC = new URL('.', import.meta.url).href;
 
 /* ---------- device tier ---------- */
-export { doMay } from './muc.js?v=7';
+export { doMay } from './muc.js?v=8';
 /* anh: colour textures, phu: relief and roughness, nen: baked light. A phone draws about 500 px wide, and has little graphics memory: too much at once and it restarts its graphics, wiping the page's canvases */
 export const MUC = {
   cao: { ra: 1.5, msaa: 4, buoc: 36, anh: 1024, bui: 900, vai: [168, 26], phu: 1024, nen: 2048 },
@@ -72,7 +72,7 @@ export class Kho {
   }
   /** an empty reflection of the right size, so that shaders are only built once */
   get rong() { return this._rong || (this._rong = moiTruong(this.r, new T.Scene(), new T.Vector3())); }
-  model(ten) { return this.gltf.loadAsync(GOC + `model/${ten}.glb?v=7`); }
+  model(ten) { return this.gltf.loadAsync(GOC + `model/${ten}.glb?v=8`); }
   /** Turn a Blender material into the web one: tiled PBR maps by name, plus the baked light. */
   async vatLieu(m, bake) {
     const u = m.userData, n = new T.MeshStandardMaterial({ name: m.name });

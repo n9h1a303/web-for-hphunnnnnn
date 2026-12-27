@@ -1,6 +1,6 @@
 // The director: one canvas, one scene lit at a time, blackouts between scenes, quality that follows the device.
-import { T, Kho, DuongAnh, DieuTiet, MUC, nghi, kep, muot, duongMay } from './chung.js?v=7';
-import Rem from './rem.js?v=7'; import BanViet from './ban-viet.js?v=7'; import CanhCua from './canh-cua.js?v=7'; import PhongHop from './phong-hop.js?v=7';
+import { T, Kho, DuongAnh, DieuTiet, MUC, nghi, kep, muot, duongMay } from './chung.js?v=8';
+import Rem from './rem.js?v=8'; import BanViet from './ban-viet.js?v=8'; import CanhCua from './canh-cua.js?v=8'; import PhongHop from './phong-hop.js?v=8';
 
 const Z_REM = 5.2;
 /* [progress, camera, look-at, frame shift x/y (+x puts the subject on the right), fov] : landscape, then portrait */
@@ -38,9 +38,9 @@ export default class SanKhau {
   /** the curtain first; the scenes follow while the visitor reads */
   async tai() {
     const { kho, r, chi } = this, buoc = { ban: async () => { const b = new BanViet(); await b.tai(kho, r); return b; }, cua: async () => { const c = new CanhCua(); await c.tai(kho); c.canh = new T.Scene(); c.canh.add(c.nhom); await c.phanChieu(r, c.canh, kho); return c; }, hop: async () => { const h = new PhongHop(); await h.tai(kho, r); return h; } };
-    const lam = async k => { const s = await buoc[k](); await this.am(k, s); this.co[k] = s; }, sau = [...chi];
+    const lam = async k => { const s = await buoc[k](); await this.am(k, s); this.co[k] = s; this.bao?.(k); }, sau = [...chi];
     if (chi.includes('ban')) { const m = new Rem(); await m.tai(kho, r); m.nhom.position.set(0, 0, Z_REM); await kho.san([m.canh]); this.co.rem = m; this.thu(() => { this.coRem = true; this.dat('ban', 0); this.da.phim.uniforms.toi.value = 1; this.ve('ban', null, true); }); } else { await lam(sau.shift()); this.thu(() => { this.dat(chi[0], .5); this.ve(chi[0]); }); }
-    this.con = (async () => { for (const k of sau) { await nghi(); await lam(k); } this.xongHet = true; this.dt.moi(); })(); return this;
+    this.con = (async () => { /* whoever scrolls ahead gets the scene they are standing in first */ while (sau.length) { await nghi(); const c = this.k2?.canh; await lam(sau.splice(Math.max(0, sau.indexOf(c === 'ket' ? 'ban' : c)), 1)[0]); } this.xongHet = true; this.dt.moi(); })(); return this;
   }
   /** measure this device on the real picture, out of sight */
   thu(ve) { const g = this.r.getContext(), px = new Uint8Array(4), ra = this.nhap; this.ms = this.dt.do(() => { this.ngam = true; ve(); this.ngam = false; this.r.setRenderTarget(ra); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); this.r.setRenderTarget(null); }); if (this.dt.ty < .7) { this.da.phim.uniforms.nhanh.value = 1; this.it = true; } }

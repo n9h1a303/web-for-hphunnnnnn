@@ -17,6 +17,16 @@ bai('[YC-01] reloading starts from the curtain, coming back keeps the place', as
   await p.reload(); await p.waitForTimeout(700); assert.equal(await y(), 0);
   await p.evaluate(() => scrollTo(0, 5000)); await p.waitForTimeout(300); await p.goto(U + 'tu-lieu.html'); await p.goBack(); await p.waitForFunction(() => scrollY > 4900, null, { timeout: 6000 });
 });
+/* scrolling ahead of the 3D: the reel must follow the hand, never stay on one picture */
+bai('[YC-01] scrolling before the 3D is built turns the reel', async p => {
+  await p.setViewportSize({ width: 390, height: 760 }); await p.route(/\.glb/, () => {}); await p.goto(U); await p.waitForTimeout(2500); const A = new Set();
+  for (const [id, q] of [['mo-man', .7], ['van-ban', .3], ['coi-nho', .3], ['coi-nho', .8], ['chung-ta', .5]]) {
+    await p.evaluate(([id, q]) => { const m = document.getElementById(id); scrollTo(0, m.offsetTop + m.offsetHeight * q - 380); }, [id, q]); await p.waitForTimeout(1500);
+    const r = await p.evaluate(() => { const c = document.querySelector('#che'), s = window.san?.phim ? document.querySelector('#san') : c, k = document.createElement('canvas'); k.width = k.height = 16; const g = k.getContext('2d'); g.drawImage(s, 0, 0, 16, 16); const d = [...g.getImageData(0, 0, 16, 16).data]; return { hien: !!window.san?.phim || c.classList.contains('hien'), sang: d.reduce((a, b, i) => i % 4 < 3 ? a + b : a, 0) / 768, dau: d.join() }; });
+    assert.ok(r.hien, id + ' ' + q + ': no stand-in'); assert.ok(r.sang > 2, id + ' ' + q + ': dark'); A.add(r.dau);
+  }
+  assert.equal(A.size, 5, 'the picture did not follow the scroll');
+});
 /* the address bar folds away: the 3D grows, the pinned frame does not, and the ground of the text must reach the bottom */
 bai('[YC-01][PC-01] no bright strip under the words when the screen grows', async p => {
   await p.setViewportSize({ width: 390, height: 760 }); await p.route('**/trang-chu.css', async r => { const a = await r.fetch(); r.fulfill({ response: a, body: (await a.text()).replaceAll('100svh', '720px') }); });

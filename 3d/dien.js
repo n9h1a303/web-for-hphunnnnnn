@@ -1,7 +1,7 @@
 // The acting engine. A scene is plain data (see kich/*.json): who stands where, which movement, which lamp, at what second.
 // Everything is a function of time, so a scene can be played, paused and dragged back and forth.
-import { T, Kho, DuongAnh, DieuTiet, MUC, doMay, nghi, neuLau, kep, taoKhoi, taoBui } from './chung.js?v=7';
-import { Chan } from './chan.js?v=7';
+import { T, Kho, DuongAnh, DieuTiet, MUC, doMay, nghi, neuLau, kep, taoKhoi, taoBui } from './chung.js?v=8';
+import { Chan } from './chan.js?v=8';
 const GOC = new URL('.', import.meta.url).href, V3 = T.Vector3, Q4 = T.Quaternion, DO = Math.PI / 180, Y1 = new V3(0, 1, 0), X1 = new V3(1, 0, 0);
 const em = x => x * x * (3 - 2 * x);
 /** value of a key track [[second, number | array], ...] at t */
@@ -11,7 +11,7 @@ export function noi(K, t, macDinh = 0) {
 }
 /* ---------- motion store ---------- */
 class DongTac {
-  async tai() { const [j, b] = await Promise.all([fetch(GOC + 'model/nguoi/dong-tac.json?v=7').then(r => r.json()), fetch(GOC + 'model/nguoi/dong-tac.bin?v=7').then(r => r.arrayBuffer())]); Object.assign(this, j); this.n = j.xuong.length; for (const c of Object.values(this.clip)) { c.q = new Int16Array(b, c.o, c.n * this.n * 4); c.t = new Int16Array(b, c.o + c.n * this.n * 8, c.n * 3); c.dai = (c.n - 1) / 30; } return this; }
+  async tai() { const [j, b] = await Promise.all([fetch(GOC + 'model/nguoi/dong-tac.json?v=8').then(r => r.json()), fetch(GOC + 'model/nguoi/dong-tac.bin?v=8').then(r => r.arrayBuffer())]); Object.assign(this, j); this.n = j.xuong.length; for (const c of Object.values(this.clip)) { c.q = new Int16Array(b, c.o, c.n * this.n * 4); c.t = new Int16Array(b, c.o + c.n * this.n * 8, c.n * 3); c.dai = (c.n - 1) / 30; } return this; }
   /** joint offsets at second s of a clip -> q (n*4), p (3) */
   lay(ten, s, q, p) {
     const c = this.clip[ten] || this.clip.dung; let f = c.loai === 'mot' ? kep(s / c.dai) * (c.n - 1) : ((s / c.dai) % 1 + 1) % 1 * (c.n - 1); const i = Math.min(c.n - 2, f | 0), x = f - i, N = this.n * 4, a = i * N, b = a + N;

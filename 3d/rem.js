@@ -1,6 +1,6 @@
 // Stage curtain: two velvet panels simulated as cloth (Verlet), hung from carriers on a track.
 // The track only moves the top edge. Folds, lag, swing and settling come from mass, gravity and fabric length.
-import { T, neuLau, LoXo, kep } from './chung.js?v=7';
+import { T, neuLau, LoXo, kep } from './chung.js?v=8';
 const TAU = Math.PI * 2;
 /* slope amplitude of a sine pleat whose arc length is `ratio` times its width */
 const BANG = (() => { const b = []; for (let i = 0; i <= 400; i++) { const m = i * .05; let l = 0; for (let k = 0; k < 64; k++) l += Math.hypot(1, m * Math.cos((k + .5) / 64 * TAU)); b.push(l / 64); } return b; })();

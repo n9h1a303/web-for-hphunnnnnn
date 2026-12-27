@@ -1,6 +1,6 @@
 // "Người trong cõi nhớ": a shuttered Hanoi door that opens on approach, and the remembered room behind it.
 // Units are metres. Door plane z = 0, room towards -z, camera arrives from +z.
-import { T, nghi, LoXo, kep, muot, moiTruong, truc } from './chung.js?v=7';
+import { T, nghi, LoXo, kep, muot, moiTruong, truc } from './chung.js?v=8';
 const SUN = 'vec3(-.10, -.36, 1.)', GOC_MO = [0, 25, 60, 102];
 /* How much sun reaches a point: trace back to the window, through its bars and past the two leaves. */
 const NANG = `
