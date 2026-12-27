@@ -1,6 +1,6 @@
 // Admin page: feedback, plays (with the scene composer) and simple statistics. The server checks the role on every call.
 import { ManDien, trailer } from './man-dien.js';
-import { BOI, VAI, DONG, HUONG, SANG, MAY, TIENG, ghep } from './3d/ghep.js?v=4';
+import { BOI, VAI, DONG, HUONG, SANG, MAY, TIENG, ghep } from './3d/ghep.js?v=5';
 import { taoXlsx } from './thu-vien/xlsx.js';
 const $ = s => document.querySelector(s), khung = $('#khung'), bao = $('#bao'); let henBao;
 /** e('div.a', {onclick}, ...children) ; text children are always text, never markup */

@@ -1,5 +1,5 @@
 // Home page: scroll position drives one show. Text timelines and camera read the same progress, so they stay in step.
-import { gsap, ScrollTrigger, SplitText } from './3d/vendor/gsap.js?v=4';
+import { gsap, ScrollTrigger, SplitText } from './3d/vendor/gsap.js?v=5';
 gsap.registerPlugin(ScrollTrigger, SplitText);
 const $ = (s, g = document) => g.querySelector(s), $$ = (s, g = document) => [...g.querySelectorAll(s)], root = document.documentElement;
 const giam = matchMedia('(prefers-reduced-motion: reduce)').matches, tinh = giam; if (tinh) root.classList.add('tinh');
@@ -69,9 +69,9 @@ $('#mo').addEventListener('click', () => scrollTo({ top: moc[1][0] + moc[1][1] *
 const taiChu = fetch('3d/chu.json').then(r => r.json()); await document.fonts.ready; do_(); dungChu(); requestAnimationFrame(khung);
 taiChu.then(async d => { const { ChuVang } = await import('./chu-vang.js'); vang = new ChuVang(chu, d, false); do_(); xepChu(); lai(); });
 /* 3D in its own worker; a device that cannot carry it plays the same show from pictures */
-const phim = async l => { console.warn('chieu bang khung hinh:', l); const loi = [...(san?.loi || []), String(l)]; san?.tat?.(); const { moPhim } = await import('./3d/phim.js?v=4'); san = window.san = await moPhim($('#san'), doc()); san.loi = loi; cuS = ''; root.classList.add('co-3d'); };
+const phim = async l => { console.warn('chieu bang khung hinh:', l); const loi = [...(san?.loi || []), String(l)]; san?.tat?.(); const { moPhim } = await import('./3d/phim.js?v=5'); san = window.san = await moPhim($('#san'), doc()); san.loi = loi; cuS = ''; root.classList.add('co-3d'); };
 try {
-  const { doGL } = await import('./3d/muc.js?v=4'), gl = doGL(); if (/muc=phim/.test(location.search) || gl !== 'co') throw Error('khong co chip do hoa: ' + gl); const { moSan } = await import('./3d/cau.js?v=4'); const s = await moSan($('#san'), { tinh, k: { ...kichBan(viTri(scrollY)), y: null } }, l => phim(l).catch(() => root.classList.add('khong-3d')));
+  const { doGL } = await import('./3d/muc.js?v=5'), gl = doGL(); if (/muc=phim/.test(location.search) || gl !== 'co') throw Error('khong co chip do hoa: ' + gl); const { moSan } = await import('./3d/cau.js?v=5'); const s = await moSan($('#san'), { tinh, k: { ...kichBan(viTri(scrollY)), y: null } }, l => phim(l).catch(() => root.classList.add('khong-3d')));
   /* a real graphics chip always plays the real show, only with fewer pixels */ san = window.san = s; cuS = ''; root.classList.add('co-3d');
 } catch (e) { await phim(e.message).catch(() => root.classList.add('khong-3d')); }
 /* ?do=1 : a small read-out for checking a real phone */

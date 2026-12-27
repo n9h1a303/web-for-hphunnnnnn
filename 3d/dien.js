@@ -1,6 +1,7 @@
 // The acting engine. A scene is plain data (see kich/*.json): who stands where, which movement, which lamp, at what second.
 // Everything is a function of time, so a scene can be played, paused and dragged back and forth.
-import { T, Kho, DuongAnh, DieuTiet, MUC, doMay, nghi, neuLau, kep, taoKhoi, taoBui } from './chung.js?v=4';
+import { T, Kho, DuongAnh, DieuTiet, MUC, doMay, nghi, neuLau, kep, taoKhoi, taoBui } from './chung.js?v=5';
+import { Chan } from './chan.js?v=5';
 const GOC = new URL('.', import.meta.url).href, V3 = T.Vector3, Q4 = T.Quaternion, DO = Math.PI / 180, Y1 = new V3(0, 1, 0), X1 = new V3(1, 0, 0);
 const em = x => x * x * (3 - 2 * x);
 /** value of a key track [[second, number | array], ...] at t */
@@ -10,13 +11,15 @@ export function noi(K, t, macDinh = 0) {
 }
 /* ---------- motion store ---------- */
 class DongTac {
-  async tai() { const [j, b] = await Promise.all([fetch(GOC + 'model/nguoi/dong-tac.json?v=4').then(r => r.json()), fetch(GOC + 'model/nguoi/dong-tac.bin?v=4').then(r => r.arrayBuffer())]); Object.assign(this, j); this.n = j.xuong.length; for (const c of Object.values(this.clip)) { c.q = new Int16Array(b, c.o, c.n * this.n * 4); c.t = new Int16Array(b, c.o + c.n * this.n * 8, c.n * 3); c.dai = (c.n - 1) / 30; } return this; }
+  async tai() { const [j, b] = await Promise.all([fetch(GOC + 'model/nguoi/dong-tac.json?v=5').then(r => r.json()), fetch(GOC + 'model/nguoi/dong-tac.bin?v=5').then(r => r.arrayBuffer())]); Object.assign(this, j); this.n = j.xuong.length; for (const c of Object.values(this.clip)) { c.q = new Int16Array(b, c.o, c.n * this.n * 4); c.t = new Int16Array(b, c.o + c.n * this.n * 8, c.n * 3); c.dai = (c.n - 1) / 30; } return this; }
   /** joint offsets at second s of a clip -> q (n*4), p (3) */
   lay(ten, s, q, p) {
     const c = this.clip[ten] || this.clip.dung; let f = c.loai === 'mot' ? kep(s / c.dai) * (c.n - 1) : ((s / c.dai) % 1 + 1) % 1 * (c.n - 1); const i = Math.min(c.n - 2, f | 0), x = f - i, N = this.n * 4, a = i * N, b = a + N;
     for (let k = 0; k < N; k++) q[k] = (c.q[a + k] * (1 - x) + c.q[b + k] * x) / 32767; for (let k = 0; k < 3; k++) p[k] = (c.t[i * 3 + k] * (1 - x) + c.t[i * 3 + 3 + k] * x) / 8000;
   }
 }
+/* hand shapes: how far thumb, index, middle, ring and little finger are closed */
+const NGHI = [[.22, .20, .27, .34, .40], [.30, .34, .42, .48, .50], [.16, .12, .20, .28, .34], [.36, .46, .52, .54, .54], [.20, .28, .24, .32, .44]], NOI = [[.06, .03, .05, .08, .12], [.42, .36, .22, .18, .16], [.40, .04, .46, .58, .62], [.12, .10, .20, .32, .42], [.46, .62, .68, .70, .70], [.02, .10, .04, .06, .02], [.24, .22, .32, .40, .46]];
 /* ---------- the living face ---------- */
 const bam = (a, b) => { const x = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return x - Math.floor(x); }, luot = (t, a, b) => em(kep((t - a) / Math.max(1e-3, b - a)));
 const NET = ['nham', 'ha', 'cuoi', 'chum', 'be', 'meu', 'cau', 'lo', 'nhuong'], bo = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
@@ -39,8 +42,8 @@ class Nguoi {
       if (m.name === 'da') { m.roughness = .56; m.color.setRGB(.92, .85, .79); m.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\n reflectedLight.directDiffuse *= vec3(1.08, 1., .95); reflectedLight.directDiffuse += diffuseColor.rgb * vec3(.10, .028, .014) * dot(reflectedLight.directDiffuse, vec3(.5));'); }; } });
   }
   /** turn the written steps into timed segments: stand/sit clips and walks along a path */
-  soan(buoc, cao) {
-    this.cao = cao; let x = 0, z = 0, h = 0; this.doan = []; const c0 = this.dt.clip;
+  soan(buoc, cao, giay = 30, bac = null) {
+    this.cao = cao; this.bac = bac; let x = 0, z = 0, h = 0; this.doan = []; const c0 = this.dt.clip;
     for (const b of buoc) {
       if (b.o) { [x, z] = b.o; if (b.o.length > 2) h = b.o[2] * DO; } const s = { t: b.t, lam: b.lam || 'dung', nhip: b.nhip ?? 1, lech: b.lech || 0, x, z, h, nhin: b.nhin, dong: b.dong, cui: b.cui || 0, nang: b.nang || 0, cat: !!b.cat, net: b.net };
       if (b.di) {
@@ -50,7 +53,12 @@ class Nguoi {
       }
       const c = c0[s.lam]; if (c && c.loai === 'mot') { this.dt.lay(s.lam, 0, this.qa, this.pa); const [a, , e] = this.pa, sn = Math.sin(h), cs = Math.cos(h); x -= (a * cs + e * sn) * this.k; z -= (-a * sn + e * cs) * this.k; s.x = x; s.z = z; } this.doan.push(s);
     }
+    /* turns: how far, from when to when. Nobody spins on the spot faster than the feet can follow, and a turn into a walk begins before the walk */
+    const D = this.doan, r = [0, 0, 0]; for (let i = 1; i < D.length; i++) { const s = D[i], tr = D[i - 1]; if (s.cat) continue; this.viTri(tr, s.t, r); const a = r[2]; this.viTri(s, s.t + (s.D ? .12 : 0), r); const g = Math.atan2(Math.sin(r[2] - a), Math.cos(r[2] - a)), dai = Math.max(.6, Math.abs(g) / 2.3 + .2), t0 = Math.max(tr.t + (i > 1 && !tr.cat ? .3 : 0), s.t - (s.D && !tr.D ? dai * .72 : tr.D ? .25 : .1)); s.xoay = { g, t0, t1: t0 + dai }; }
+    (this.chan || (this.chan = new Chan(this))).lap(giay);
   }
+  /** heading at t: the written one, with every jump spread over its turn */
+  huong(i, t, h) { const D = this.doan, s = D[i], x = s.xoay, y = D[i + 1]?.xoay; if (x) h -= x.g * (1 - em(kep((t - x.t0) / (x.t1 - x.t0)))); if (y) h += y.g * em(kep((t - y.t0) / (y.t1 - y.t0))); return h; }
   /** metres walked t seconds into a path: speeds up, keeps going, slows down */
   quang(s, t) { const x = kep(t - s.t, 0, s.L / s.v + s.g), T1 = s.L / s.v + s.g, g = s.g; return x < g ? s.v * x * x / (2 * g) : x > T1 - g ? s.L - s.v * (T1 - x) ** 2 / (2 * g) : s.v * (x - g / 2); }
   viTri(s, t, r) {
@@ -59,10 +67,23 @@ class Nguoi {
   }
   /** axes of the head bone that turn the eyes sideways and up-down */
   trucMat(b) { const h = this.x[b.cha].T0.clone().invert(); this.TN = X1.clone().applyQuaternion(h); return Y1.clone().applyQuaternion(h); }
-  /** fingers: half closed at rest, opening as the forearm rises, each with its own small drift */
+  /** how much this person is talking at t, 0..1, easing in and out */
+  noiT(t) { let m = 0; for (const K of this.loi || []) m = Math.max(m, Math.min(luot(t, K.t0 - .35, K.t0 + .15), 1 - luot(t, K.t1, K.t1 + .8))); return this.dn = m; }
+  /** one finger's place in a chain of hand shapes: a new shape every o seconds, the fingers arriving one after another */
+  hinh(t, o, i, f, D) { const tre = (5 - f) * .045, x = t / o + bam(i, 3), c = Math.floor(x), a = bam(c, i + 7) * .4, e = luot(t, (c - bam(i, 3) + a) * o + tre, (c - bam(i, 3) + a) * o + tre + Math.min(.55, o * .5)); return D[Math.floor(bam(c - 1, i) * D.length)][f - 1] * (1 - e) + D[Math.floor(bam(c, i) * D.length)][f - 1] * e; }
+  /** fingers: loose shapes at rest, clear ones while talking, and they trail behind when the arm swings */
   ngon(b, t) {
-    const g = b.ng, d = this.v || (this.v = new V3()), tay = this.tay[g.s], y = d.set(g.s ? -1 : 1, 0, 0).applyQuaternion(this.Z || (this.Z = new Q4()).copy(tay.w)); this.Z.copy(tay.w).multiply(this.Y || (this.Y = new Q4())); d.set(0, 1, 0).applyQuaternion(tay.w); const nang = em(kep((d.y + .8) / .9)), i = this.so * 50 + g.s * 17 + g.f * 3.7, troi = Math.sin(t * .7 + i) * .035 + Math.sin(t * 1.63 + i * 2.1) * .025;
-    const c = g.f === 1 ? .30 - .14 * nang : (.20 + .055 * (g.f - 2)) * (1 - .38 * nang) + (g.f === 2 ? -.05 * nang : 0) + troi * (.7 + nang); b.o.quaternion.copy(g.a).slerp(g.b, kep(c * (g.k === 1 ? .85 : g.k === 2 ? 1.12 : .9)));
+    const g = b.ng, nho = this.cN || (this.cN = new Float32Array(12)), o = g.s * 6 + g.f; if (g.k === 1) nho[o] = this.khepNgon(g, t); b.o.quaternion.copy(g.a).slerp(g.b, kep(nho[o] * (g.k === 1 ? .9 : g.k === 2 ? 1.12 : .85), 0, .95));
+  }
+  /** how far one finger is closed at t, shared by its three joints */
+  khepNgon(g, t) {
+    const C = this.chan, i = this.so * 50 + g.s * 17, E = C.E[g.s], tre = .05 + (5 - g.f) * .022, e = C.tri(E, t - tre), v = (e - C.tri(E, t - tre - .12)) / .12, nang = em(kep((e + .8) / .9)), n = this.dn * (.35 + .65 * nang);
+    return (n < .999 ? this.hinh(t, 2.3, i, g.f, NGHI) * (1 - n) : 0) + (n > .001 ? this.hinh(t, .95, i + 5, g.f, NOI) * n : 0) + kep(v * .13, -.16, .2) + Math.sin(t * 1.1 + i + g.f * .8) * .03;
+  }
+  /** the wrist gives way to the arm's swing and marks the beat of the words */
+  coTay(b, s, t) {
+    const C = this.chan, E = C.E[s], v = (C.tri(E, t - .03) - C.tri(E, t - .16)) / .13, i = this.so * 40 + s * 11; if (!b.truc) { const g = this.x.find(x => x.ng && x.ng.s === s && x.ng.f === 3 && x.ng.k === 1).ng, q = g.b.clone().multiply(g.a.clone().invert()); b.truc = new V3(q.x, q.y, q.z).multiplyScalar(q.w < 0 ? -1 : 1).normalize(); }
+    const o = .8, k = Math.floor(t / o + i), u = t / o + i - k, nhip = (bam(k, i) - .35) * Math.sin(Math.PI * u) ** 2; b.w.multiply((this.Z || (this.Z = new Q4())).setFromAxisAngle(b.truc, kep(v * .16, -.3, .3) + Math.sin(t * .8 + i) * .05 + nhip * .38 * this.dn));
   }
   /** blinks, eye jumps, mouth and mood at second t; returns how hard a word is being said */
   mat(t, s, lx) {
@@ -74,31 +95,38 @@ class Nguoi {
       if ((w.moi && u < .12) || (w.dong && u > .82)) { W[1] *= .15; } noi = Math.max(noi, m * mo); if (bam(i, 2) > .72) { W[8] += m * .45; } }
     for (const [I, D] of this.moi) for (let k = 0; k < NET.length; k++) if (D[k] >= 0) I[D[k]] = kep(W[k]); return noi;
   }
-  dang(s, t, q, p) { const w = s.D ? this.quang(s, t) / s.buoc * this.dt.clip[s.lam].dai : (s.dong ? 0 : Math.max(0, t - s.t)) * s.nhip; this.dt.lay(s.lam, w + s.lech, q, p); }
-  dat(t) {
-    const D = this.doan; let i = 0; while (i < D.length - 1 && D[i + 1].t <= t) i++; const s = D[i], tr = D[i - 1], qa = this.qa, qb = this.qb, pa = this.pa, pb = this.pb, r = this.r || (this.r = [0, 0, 0]), r2 = this.r2 || (this.r2 = [0, 0, 0]); this.dang(s, t, qa, pa); this.viTri(s, t, r); let nh = s.nhin, cui = s.cui;
-    const mo = tr && !s.cat ? (this.dt.clip[s.lam]?.loai === 'mot' ? .7 : .85) : 0, f = mo ? kep((t - s.t) / mo) : 1;
+  dang(s, t, q, p) { const w = s.D ? this.quang(s, t) / s.buoc * this.dt.clip[s.lam].dai : (s.dong ? 0 : Math.max(0, t - s.t)) * s.nhip; this.dt.lay(s.lam, w + s.lech, q, p); /* walks were recorded half a metre behind their own centre */ if (s.D) p[2] -= this.dt.clip[s.lam].t[2] / 8000; }
+  /** where the body is and how every joint is turned, before the feet are set down */
+  than(t) {
+    const D = this.doan; let i = 0; while (i < D.length - 1 && D[i + 1].t <= t) i++; const s = D[i], tr = D[i - 1], qa = this.qa, qb = this.qb, pa = this.pa, pb = this.pb, r = this.r || (this.r = [0, 0, 0]), r2 = this.r2 || (this.r2 = [0, 0, 0]); this.dang(s, t, qa, pa); this.viTri(s, t, r); let cui = s.cui; const hd = this.huong(i, t, r[2]); this.dangDi = !!s.D;
+    const mo = tr && !s.cat ? (this.dt.clip[s.lam]?.loai === 'mot' ? .7 : .85) : 0, f = mo ? kep((t - s.t) / mo) : 1; 
     if (f < 1) { const e = em(f); this.dang(tr, t, qb, pb); this.viTri(tr, t, r2); for (let k = 0; k < qa.length; k += 4) { const g = qa[k] * qb[k] + qa[k + 1] * qb[k + 1] + qa[k + 2] * qb[k + 2] + qa[k + 3] * qb[k + 3] < 0 ? -1 : 1; for (let j = 0; j < 4; j++) qa[k + j] = qa[k + j] * e + qb[k + j] * g * (1 - e); }
-      const o = (p, h, k) => k ? p[2] * Math.cos(h) - p[0] * Math.sin(h) : p[0] * Math.cos(h) + p[2] * Math.sin(h), hx = r[0] + o(pa, r[2], 0) * this.k, hz = r[1] + o(pa, r[2], 1) * this.k, gx = r2[0] + o(pb, r2[2], 0) * this.k, gz = r2[1] + o(pb, r2[2], 1) * this.k; let dh = r2[2] - r[2]; dh = Math.atan2(Math.sin(dh), Math.cos(dh)); const h = r[2] + dh * (1 - e); pa[1] = pa[1] * e + pb[1] * (1 - e); const X = hx * e + gx * (1 - e), Z = hz * e + gz * (1 - e); r[2] = h; pa[0] = pa[2] = 0; r[0] = X; r[1] = Z; cui = cui * e + tr.cui * (1 - e); }
-    const g = this.goc; g.position.set(r[0], this.cao(r[0], r[1]) + s.nang, r[1]); g.rotation.y = r[2]; this.hong.position.set(pa[0] * this.k, pa[1] * this.k, pa[2] * this.k);
+      const o = (p, h, k) => k ? p[2] * Math.cos(h) - p[0] * Math.sin(h) : p[0] * Math.cos(h) + p[2] * Math.sin(h), hx = r[0] + o(pa, hd, 0) * this.k, hz = r[1] + o(pa, hd, 1) * this.k, gx = r2[0] + o(pb, hd, 0) * this.k, gz = r2[1] + o(pb, hd, 1) * this.k; pa[1] = pa[1] * e + pb[1] * (1 - e); const X = hx * e + gx * (1 - e), Z = hz * e + gz * (1 - e); pa[0] = pa[2] = 0; r[0] = X; r[1] = Z; cui = cui * e + tr.cui * (1 - e); }
+    r[2] = hd; this.cuiT = cui; this.iD = i; return s;
+  }
+  dat(t) {
+    const s = this.than(t), r = this.r, qa = this.qa, pa = this.pa, cui = this.cuiT, C = this.chan, dung = s.dong || s.nang; let nh = s.nhin; if (!dung) { r[0] += C.tri(C.lx, t); r[1] += C.tri(C.lz, t); } const cao = this.cao(r[0], r[1]) + s.nang - (dung ? 0 : C.tri(C.ha, t));
+    const g = this.goc; g.position.set(r[0], cao, r[1]); g.rotation.y = r[2]; this.hong.position.set(pa[0] * this.k, pa[1] * this.k, pa[2] * this.k);
     /* where to look: the head follows a point, softly */
     let ng = 0, lk = 0; if (nh) { const dx = nh[0] - r[0], dz = nh[1] - r[1]; let a = Math.atan2(dx, dz) - r[2]; a = Math.atan2(Math.sin(a), Math.cos(a)); this.mx = kep(a, -1.3, 1.3); ng = kep(a * .82, -.95, .95) * em(kep((t - s.t) / 1.1)); lk = kep(-Math.atan2((nh[2] ?? 1.5) - 1.5, Math.hypot(dx, dz)), -.4, .4); }
-    const tho = Math.sin(t * 1.55 + this.so * 9) * .010, noi = this.mat(t, s, nh ? kep(this.mx - ng, -.5, .5) : 0), gat = noi * .045 + Math.sin(t * .53 + this.so * 20) * .012; lk += gat; if (!nh) nh = this.kh || (this.kh = [0, 0]);
+    { const D = this.doan, truoc = Math.max(-.6, Math.min(.6, this.huong(this.iD, t + .28, 0) - this.huong(this.iD, t, 0))); if (Math.abs(truoc) > .002) { ng = kep(ng + truoc * .9, -1.1, 1.1); nh = nh || [0, 0]; } }
+    this.noiT(t); const tho = Math.sin(t * 1.55 + this.so * 9) * .010, noi = this.mat(t, s, nh ? kep(this.mx - ng, -.5, .5) : 0), gat = noi * .045 + Math.sin(t * .53 + this.so * 20) * .012; lk += gat; if (!nh) nh = this.kh || (this.kh = [0, 0]);
     const A = this.A || (this.A = new Q4()), B = this.B || (this.B = new Q4());
     for (const b of this.x) {
       const cw = b.cha < 0 ? null : this.x[b.cha].w;
       if (b.i < 0) { if (b.ng) this.ngon(b, t); else if (b.o.name === 'matL' || b.o.name === 'matR') b.o.quaternion.copy(b.nghi).premultiply(A.setFromAxisAngle(this.TM || (this.TM = this.trucMat(b)), this.lx || 0)).premultiply(B.setFromAxisAngle(this.TN, this.ly || 0)); else b.o.quaternion.copy(b.nghi); b.w.copy(b.o.quaternion); if (cw) b.w.premultiply(cw); continue; }
       const k = b.i * 4; b.w.set(qa[k], qa[k + 1], qa[k + 2], qa[k + 3]).normalize(); const n = b.o.name; if (cui) { const m = /^(Spine|Spine1|Left(Shoulder|Arm|ForeArm|Hand)|Right(Shoulder|Arm|ForeArm|Hand)|Neck)$/.test(n) ? cui : n === 'LowerBack' ? cui * .5 : n === 'Neck1' ? cui * .4 : 0; if (m) b.w.premultiply(A.setFromAxisAngle(X1, m)); } if (n === 'Spine1') b.w.premultiply(A.setFromAxisAngle(X1, tho));
       const y = n === 'Head' ? 1 : n === 'Neck1' ? .7 : n === 'Neck' ? .4 : n === 'Spine1' ? .18 : 0; if (y && nh) b.w.premultiply(A.setFromAxisAngle(X1, lk * y)).premultiply(A.setFromAxisAngle(Y1, ng * y));
-      b.w.multiply(b.T0); b.o.quaternion.copy(b.w); if (cw) b.o.quaternion.premultiply(B.copy(cw).invert());
+      b.w.multiply(b.T0); if (n === 'LeftHand' || n === 'RightHand') this.coTay(b, n === 'LeftHand' ? 0 : 1, t); b.o.quaternion.copy(b.w); if (cw) b.o.quaternion.premultiply(B.copy(cw).invert());
     }
+    if (!dung) { C.dat(0, t, r, cao); C.dat(1, t, r, cao); }
   }
 }
 /* ---------- the stage ---------- */
 const DEN = 5, CONE = `uniform vec4 uDP[${DEN}], uDH[${DEN}]; uniform vec3 uDM[${DEN}];
   float nang(vec3 p){ return 0.; }
   vec3 mauSang(vec3 p){ vec3 s = vec3(0.); for (int i = 0; i < ${DEN}; i++) { vec3 d = p - uDP[i].xyz; float l = length(d); float c = dot(d / l, uDH[i].xyz); float k = smoothstep(uDH[i].w, mix(uDH[i].w, 1., .55), c); s += uDM[i] * k * uDP[i].w / (1. + l * l * .035); } return s; }`;
-const SAN = { hop: { model: 'san_hop', cao: () => 0 }, coi: { model: 'san_coi', voan: true, cao: (x, z) => { const b = kep((-.72 - z) / .34); return Math.abs(x) < 1.45 ? .18 * em(kep((-.36 - z) / .3)) + .18 * em(b) : .36 * em(b); } } };
+const SAN = { hop: { model: 'san_hop', cao: () => 0 }, coi: { model: 'san_coi', voan: true, /* front edges of the real steps: [z, height, half width] */ bac: [[-.63, .18, 1.22], [-.93, .36, 99]], cao: (x, z) => { const b = kep((-.72 - z) / .34); return Math.abs(x) < 1.45 ? .18 * em(kep((-.36 - z) / .3)) + .18 * em(b) : .36 * em(b); } } };
 /** the front curtain: two lit velvet halves that gather to the sides; mo = 0 closed, 1 open */
 async function rem(kho) {
   const o = { lap: true, max: kho.muc.anh }, [map, nor, ro] = await Promise.all([kho.tai('tex/velour_velvet_Diffuse.webp', { ...o, mau: true }), kho.tai('tex/velour_velvet_nor_gl.webp', o), kho.tai('tex/velour_velvet_Rough.webp', o)]), G = new T.Group(), mo = { value: 0 }, giay = { value: 0 };
@@ -142,7 +170,7 @@ export class SanDien {
   async mo(K, boi) {
     const ma = this.ma = Symbol(), [c, ...N] = await Promise.all([this.boi(K.boi || boi), ...K.nguoi.map(n => this.nguoi(n.ai))]); if (ma !== this.ma) return false; if (this.canh) for (const n of this.dv || []) n.goc.removeFromParent();
     if (K.man && !c.rem) { c.rem = await rem(this.kho); if (ma !== this.ma) return false; c.add(c.rem); } if (c.rem) c.rem.visible = false;
-    this.canh = null; this.K = K; this.dv = N; for (let i = 0; i < N.length; i++) { const n = N[i]; n.ten = K.nguoi[i].ten; n.soan(K.nguoi[i].buoc, c.C.cao); n.net = K.nguoi[i].net; n.loi = (K.loi || []).filter(l => l[2] === n.ten || l[2] === K.nguoi[i].ai).map(l => khau(l[0], l[1], l[3])); c.add(n.goc); n.goc.visible = true; await neuLau(); if (ma !== this.ma) return false; } this.kichCo();
+    this.canh = null; this.K = K; this.dv = N; for (let i = 0; i < N.length; i++) { const n = N[i]; n.ten = K.nguoi[i].ten; n.soan(K.nguoi[i].buoc, c.C.cao, K.giay, c.C.bac); n.net = K.nguoi[i].net; n.loi = (K.loi || []).filter(l => l[2] === n.ten || l[2] === K.nguoi[i].ai).map(l => khau(l[0], l[1], l[3])); c.add(n.goc); n.goc.visible = true; await neuLau(); if (ma !== this.ma) return false; } this.kichCo();
     /* shaders and pictures go to the GPU in small pieces, then the first frames are drawn out of sight */
     if (c.rem) c.rem.visible = true; await this.kho.san([c]); if (c.rem) c.rem.visible = false; if (ma !== this.ma) return false; const x = new T.Scene(); x.add(new T.Mesh(this.da.tam.geometry, c.khoi)); await this.kho.san([x]); if (ma !== this.ma) return false; this.canh = c;
     const g = this.r.getContext(), px = new Uint8Array(4), giua = K.giay * .4, ve = () => { this.ngam = true; this.ve(giua); this.ngam = false; this.r.setRenderTarget(this.nhap); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); this.r.setRenderTarget(null); };

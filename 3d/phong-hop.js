@@ -1,6 +1,6 @@
 // "Tôi và chúng ta": the meeting room of the factory. Cold window light on the ledgers, then the sun comes in on the
 // side of the drawings and the gear train behind them starts to turn.
-import { T, LoXo, kep, moiTruong, truc, taoKhoi, taoBui } from './chung.js?v=4';
+import { T, LoXo, kep, moiTruong, truc, taoKhoi, taoBui } from './chung.js?v=5';
 /* trace back along the sun to the right-hand window, through its steel panes */
 const MASK = `float khe(float x, float a, float b, float s){ return smoothstep(a - s, a + s, x) * smoothstep(b + s, b - s, x); }
 float nang(vec3 p){ float t = 4.3 - p.x; if (t < 0.) return 0.; vec2 q = p.yz + vec2(.52, .30) * t; float s = .012 + .009 * t; float w = khe(q.x, 1.35, 3.55, s) * khe(q.y, -2.6, 1.4, s); if (w < .001) return 0.;
