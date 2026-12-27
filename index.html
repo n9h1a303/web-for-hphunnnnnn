@@ -4,9 +4,12 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Kịch Lưu Quang Vũ: từ văn bản văn học đến kịch sân khấu</title>
 <meta name="description" content="Không gian tiếp nhận số về sự chuyển đổi từ văn bản văn học đến kịch sân khấu trong kịch Lưu Quang Vũ, khảo sát qua Người trong cõi nhớ và Tôi và chúng ta.">
+<script>/* reloading starts the show again from the closed curtain; coming back from another page keeps the place */
+if ((performance.getEntriesByType('navigation')[0] || {}).type === 'reload' && !location.hash) { let cham = false; for (const e of ['touchstart', 'wheel', 'keydown', 'pointerdown']) addEventListener(e, () => cham = true, { once: true, passive: true }); history.scrollRestoration = 'manual'; const ve = () => cham || scrollTo({ top: 0, behavior: 'instant' }); ve(); addEventListener('DOMContentLoaded', ve); addEventListener('load', () => { ve(); requestAnimationFrame(ve); }); }
+addEventListener('pagehide', () => history.scrollRestoration = 'auto');</script>
 <meta name="theme-color" content="#080505"><link rel="icon" href="images/bieu-tuong.svg" type="image/svg+xml">
 <link rel="stylesheet" href="kieu.css"><link rel="stylesheet" href="trang-chu.css">
-<link rel="modulepreload" href="3d/vendor/gsap.js?v=6"><link rel="preload" href="3d/chu.json" as="fetch" crossorigin>
+<link rel="modulepreload" href="3d/vendor/gsap.js?v=7"><link rel="preload" href="3d/chu.json" as="fetch" crossorigin>
 </head>
 <body>
 <a class="bo-qua" href="#chuong-trinh">Đến mục lục các trang</a>

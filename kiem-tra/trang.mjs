@@ -12,6 +12,11 @@ bai('[YC-01] each act shows its own words, and scrolling back shows the same', a
   await den('van-ban', .3, 'vb1'); await den('coi-nho', .82, 'cn2'); await den('chung-ta', .5, 'ct2'); await den('van-ban', .3, 'vb1');
 });
 bai('[YC-01] the programme leads to every public page', async p => { await p.goto(U + '?muc=phim'); const H = await p.locator('#chuong-trinh .tiet').evaluateAll(a => a.map(x => x.getAttribute('href'))); assert.deepEqual([...H].sort(), CON.filter(x => x !== 'index.html').sort()); });
+bai('[YC-01] reloading starts from the curtain, coming back keeps the place', async p => {
+  const y = () => p.evaluate(() => Math.round(scrollY)); await p.goto(U + '?muc=phim'); await p.waitForTimeout(800); await p.evaluate(() => scrollTo(0, 5000)); await p.waitForTimeout(300); assert.ok(await y() > 4900);
+  await p.reload(); await p.waitForTimeout(700); assert.equal(await y(), 0);
+  await p.evaluate(() => scrollTo(0, 5000)); await p.waitForTimeout(300); await p.goto(U + 'tu-lieu.html'); await p.goBack(); await p.waitForFunction(() => scrollY > 4900, null, { timeout: 6000 });
+});
 /* the address bar folds away: the 3D grows, the pinned frame does not, and the ground of the text must reach the bottom */
 bai('[YC-01][PC-01] no bright strip under the words when the screen grows', async p => {
   await p.setViewportSize({ width: 390, height: 760 }); await p.route('**/trang-chu.css', async r => { const a = await r.fetch(); r.fulfill({ response: a, body: (await a.text()).replaceAll('100svh', '720px') }); });

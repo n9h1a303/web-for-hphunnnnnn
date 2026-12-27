@@ -73,6 +73,8 @@ Khi điện thoại thu thanh địa chỉ, màn hình cao thêm một đoạn: 
 
 ## Trạng thái khác
 
+- **Tải lại trang:** luôn về mở màn, rèm đóng. Từ trang khác bấm quay lại thì giữ chỗ đang xem.
+- **Vào giữa buổi diễn khi cảnh chưa dựng xong:** lớp `#che` hiện ảnh đúng khoảnh khắc ấy, không để màn đen. Cảnh đang xem dựng xong thì gỡ ra ngay.
 - **Đang tải 3D:** canvas hiện ảnh rèm chụp cùng góc (`images/man-ngang.webp`, `images/man-doc.webp`), nên không thấy nháy.
 - **Không có chip đồ họa:** `3d/phim.js` chiếu 128 ảnh cho mỗi chiều màn hình, trong `images/cuon`, vẫn theo tay cuộn.
 - **Ảnh cũng không tải được:** gắn lớp `khong-3d`, mỗi màn dùng ảnh dự phòng ở bảng trên.

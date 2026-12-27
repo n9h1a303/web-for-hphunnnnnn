@@ -1,6 +1,6 @@
 // Feet that stay where they are put. Once per scene the whole walk is planned ahead: every foot is either planted on one spot of the floor
 // or in the air on its way to the next spot. While playing, the legs are bent to reach those spots.
-import { T, kep } from './chung.js?v=6';
+import { T, kep } from './chung.js?v=7';
 const V3 = T.Vector3, Q4 = T.Quaternion, Y1 = new V3(0, 1, 0), em = x => x * x * (3 - 2 * x), goc = a => Math.atan2(Math.sin(a), Math.cos(a)), HZ = 30, DO = Math.PI / 180;
 const u1 = new V3(), u2 = new V3(), u3 = new V3(), q1 = new Q4(), q2 = new Q4();
 export class Chan {
