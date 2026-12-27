@@ -7,9 +7,11 @@ Bấm đúp **`MO-WEB.bat`**. Trình duyệt tự mở trang. Đóng cửa sổ 
 Khi mang sang máy khác, chép **cả thư mục**.
 
 ## Đưa lên mạng (Cloudflare)
-Web chạy trên Cloudflare Workers, nối với kho Git: mỗi lần nhánh `main` có thay đổi là web tự cập nhật.
+Web chạy trên Cloudflare Workers. Kho Git hiện **chưa nối lại** với Cloudflare, nên đẩy code lên GitHub thì web chưa đổi. Muốn cập nhật web, mở cửa sổ lệnh trong thư mục này rồi chạy `npx wrangler deploy` (lần đầu sẽ hỏi đăng nhập Cloudflare).
 
-Làm một lần:
+Nối lại thì vào project trên Cloudflare, mở **Settings > Build** và kết nối kho `web-for-hphunnnnnn`. Từ đó mỗi lần nhánh `main` thay đổi là web tự cập nhật.
+
+Dựng lại từ đầu, chỉ khi cần:
 1. Vào https://dash.cloudflare.com, mở **Workers & Pages**, chọn tạo ứng dụng mới từ kho Git (**Import a repository**).
 2. Chọn kho `web-for-hphunnnnnn`. Tên project để `kichluuquangvu`, nhánh `main`.
 3. **Build command** để trống. **Deploy command** để `npx wrangler deploy`. Bấm deploy.
@@ -38,7 +40,8 @@ Bối cảnh, nhân vật hay động tác mới thì phải dựng thêm bằng
 | `vo.html` | Trang riêng của từng vở: trích diễn 3D và các cảnh |
 | `doi-chieu.html` | Kịch bản bên trái, cảnh diễn 3D bên phải |
 | `trien-lam.html` | Đổi ánh sáng trên câu thoại, so sánh hai thế hệ khán giả |
-| `tu-lieu.html` | Chuyên luận, kho hồ sơ, tài liệu tham khảo |
+| `tu-lieu.html` | Chuyên luận, tác giả và bản dựng, kho hồ sơ, tài liệu tham khảo |
+| `thu-suc.html` | Tìm khác biệt giữa kịch bản và sân khấu, chép trang riêng, trắc nghiệm, hộ chiếu |
 | `phan-hoi.html` | Chọn ghế và gửi phản hồi |
 | `quan-tri.html` | Trang quản lý, cần đăng nhập |
 
@@ -46,6 +49,10 @@ Cảnh diễn của hai vở có sẵn nằm trong `kich/`. Các cảnh là dàn
 
 ## Sửa chữ
 Mở tệp `.html` tương ứng, tìm câu cần sửa rồi thay. Riêng hai câu thoại ở trang triển lãm nằm trong `trien-lam.js`, dòng `CAU`.
+
+## Tài liệu và kiểm tra
+`GIOI_THIEU_WEB.docx` giải thích ý tưởng và ý nghĩa từng phần, để đọc trước khi trình bày. Muốn sửa thì sửa bản `.md` rồi chạy `npm run word`.
+Spec, quy trình thay đổi và các lệnh kiểm tra nằm ở [docs/README.md](docs/README.md).
 
 ## Nguồn
 Đồ nội thất và phần lớn chất liệu bề mặt: Poly Haven (giấy phép CC0). Nhân vật và trang phục: MakeHuman/MPFB (CC0). Động tác: dữ liệu ghi chuyển động của Carnegie Mellon (mocap.cs.cmu.edu; được tạo với tài trợ NSF EIA-0196217). Phông chữ: Google Fonts (giấy phép mở). Thư viện: Three.js, GSAP; tất cả đã nằm sẵn trong thư mục.

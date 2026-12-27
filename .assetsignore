@@ -17,3 +17,9 @@ wrangler.jsonc
 *.ps1
 *.docx
 ~$*
+
+# documents, tests and tools
+docs
+kiem-tra
+package.json
+package-lock.json

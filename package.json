@@ -1,0 +1,12 @@
+{
+  "name": "kich-luu-quang-vu",
+  "private": true,
+  "type": "module",
+  "description": "Kịch Lưu Quang Vũ: từ văn bản văn học đến kịch sân khấu. Trang tĩnh, không có bước build.",
+  "scripts": {
+    "test": "node --disable-warning=ExperimentalWarning --test kiem-tra/may-chu.test.mjs && node kiem-tra/dong-bo.mjs",
+    "test:trang": "node --disable-warning=ExperimentalWarning kiem-tra/trang.mjs",
+    "dong-bo": "node kiem-tra/dong-bo.mjs",
+    "word": "node kiem-tra/tao-word.mjs"
+  }
+}
