@@ -1,5 +1,5 @@
 // The small theatre: one 3D stage shared by every frame on the page; it moves to the frame being watched.
-import * as Tieng from './3d/tieng.js';
+import * as Tieng from './3d/tieng.js?v=2';
 const GOC = new URL('.', import.meta.url).href, tinh = matchMedia('(prefers-reduced-motion: reduce)').matches, kho = new Map(), vua = navigator.connection?.saveData;
 const mang = !/^(localhost|127\.|\[::1)/.test(location.hostname) || location.port === '8092', json = r => { if (!r.ok) throw Object.assign(Error('HTTP ' + r.status), { ma: r.status }); return r.json(); };
 /** the play as edited in the admin page, or the one shipped with the site */
@@ -12,7 +12,7 @@ export const trailer = V => V.trailer || (V.canh?.[0] && { ...V.canh[0], kieu: '
 export const datVo = (id, V) => kho.set(id, Promise.resolve(V));
 const co3d = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
 let san, dang, tieng = false; const gio = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`, tao = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; };
-let matLan = 0; const laySan = () => san || (san = import('./3d/dien.js').then(m => { const s = new m.SanDien(tao('canvas', 'san-3d')); /* phones take 3D memory back when the page is left: build the stage again and carry on from the same second */ s.cv.addEventListener('webglcontextlost', () => { san = null; const d = dang; if (!d || d.s !== s) return; const c = d.chay; d.dung(); s.cv.remove(); d.s = null; const lai = () => { if (document.hidden) return document.addEventListener('visibilitychange', lai, { once: true }); if (dang === d && matLan++ < 3) d.mo(c); }; setTimeout(lai, 300); }); return s; }).catch(e => { san = null; throw e; }));
+let matLan = 0; const laySan = () => san || (san = import('./3d/dien.js?v=2').then(m => { const s = new m.SanDien(tao('canvas', 'san-3d')); /* phones take 3D memory back when the page is left: build the stage again and carry on from the same second */ s.cv.addEventListener('webglcontextlost', () => { san = null; const d = dang; if (!d || d.s !== s) return; const c = d.chay; d.dung(); s.cv.remove(); d.s = null; const lai = () => { if (document.hidden) return document.addEventListener('visibilitychange', lai, { once: true }); if (dang === d && matLan++ < 3) d.mo(c); }; setTimeout(lai, 300); }); return s; }).catch(e => { san = null; throw e; }));
 const GOC_NHIN = [['may', 'Máy quay'], ['ghe', 'Ghế khán giả'], ['tren', 'Từ trên xuống']];
 export class ManDien {
   /** el: <figure data-vo data-canh>; K: scene data */

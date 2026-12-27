@@ -4,5 +4,10 @@
 /quan-tri*
   X-Robots-Tag: noindex, nofollow
   X-Frame-Options: DENY
-/3d/*
+# Code is always checked for a newer copy: a phone holding one old script beside new ones cannot start the 3D. Only pictures and models may be kept.
+/3d/tex/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/3d/model/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+/3d/light/*
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400

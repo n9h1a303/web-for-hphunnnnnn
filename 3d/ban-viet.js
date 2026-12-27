@@ -1,5 +1,5 @@
 // The writing desk at night: one lamp, a manuscript, and loose pages that fall through the air and settle.
-import { T, neuLau, LoXo, kep, muot, moiTruong, taoKhoi, taoBui } from './chung.js';
+import { T, neuLau, LoXo, kep, muot, moiTruong, taoKhoi, taoBui } from './chung.js?v=2';
 const DEN = [-.367, 1.135, -.033], MASK = `float nang(vec3 p){ vec3 d = p - vec3(${DEN.join(',')}); float r = length(d) + .02; float c = dot(d / r, normalize(vec3(.028, -1., .052))); return smoothstep(.34, .80, c) * smoothstep(-.02, .05, r) * .055 / (r * r + .05); }`;
 const _a = new T.Vector3(), _b = new T.Vector3(), _q = new T.Quaternion();
 

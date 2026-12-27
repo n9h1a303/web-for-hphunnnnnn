@@ -1,9 +1,9 @@
 // Shared 3D pieces: texture and model loading, baked-light materials, the render pipeline and its device tiers.
-import * as T from './vendor/three.js';
+import * as T from './vendor/three.js?v=2';
 const GOC = new URL('.', import.meta.url).href;
 
 /* ---------- device tier ---------- */
-export { doMay } from './muc.js';
+export { doMay } from './muc.js?v=2';
 export const MUC = {
   cao: { ra: 1.5, msaa: 4, buoc: 36, anh: 1024, bui: 900, vai: [168, 26] },
   vua: { ra: 2, msaa: 2, buoc: 20, anh: 768, bui: 420, vai: [120, 20] },

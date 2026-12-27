@@ -1,5 +1,5 @@
 // Between a page and its 3D: a worker when the browser can draw from one, the page itself otherwise. Same calls either way.
-import { doMay } from './muc.js';
+import { doMay } from './muc.js?v=2';
 /** resolves once the first scene is on screen; rejects when this device cannot show it. A lost 3D context is rebuilt, lighter each time; `hong` is called only when that fails too */
 export function moSan(cv, o = {}, hong = () => {}) {
   const co = () => [cv.clientWidth || innerWidth, cv.clientHeight || innerHeight], thuTho = !!cv.transferControlToOffscreen && !/tho=0/.test(location.search), B = { so: {}, cv, k: o.k, loi: [] }; let muc = doMay(), [w, h] = co(), lan = 0, dangLai = false, xongDau; const dau = new Promise(r => xongDau = r); delete o.k;
@@ -15,10 +15,10 @@ export function moSan(cv, o = {}, hong = () => {}) {
   const dung = async tho => {
     B.muc = muc; B.du = false;
     if (tho) {
-      const t = new Worker(new URL('./tho.js', import.meta.url), { type: 'module' }), off = cv.transferControlToOffscreen(); B.gui = (m, c) => t.postMessage(m, c); B.tat = () => { t.onmessage = null; t.terminate(); };
+      const t = new Worker(new URL('./tho.js?v=2', import.meta.url), { type: 'module' }), off = cv.transferControlToOffscreen(); B.gui = (m, c) => t.postMessage(m, c); B.tat = () => { t.onmessage = null; t.terminate(); };
       await new Promise((r, j) => { const hen = setTimeout(() => j(Error('cham')), 45000); let xong = false; t.onerror = e => { e.preventDefault?.(); j(Error(e.message || 'tho')); }; t.onmessage = ({ data: d }) => { if (d.so) B.so = d.so; if ('xong' in d) { xong = true; clearTimeout(hen); B.ms = d.xong; r(); } if (d.du) B.du = true; if (d.hong) { console.warn('3D:', d.hong); xong ? mat(d.hong) : (clearTimeout(hen), j(Error(d.hong))); } }; B.gui({ mo: { ...o, muc, w, h, dpr: devicePixelRatio || 1, canvas: off } }, [off]); if (B.k) B.gui({ k: B.k }); }).catch(e => { B.tat(); throw e; }); B.tho = true;
     } else {
-      const { default: SanKhau } = await import('./san-khau.js'), s = B.s = new SanKhau(cv, { ...o, muc, w, h, dpr: devicePixelRatio || 1, hong: mat }); B.tat = () => { s.dung = true; }; B.gui = m => { if (m.k) s.k2 = m.k; if (m.co) s.kichCo(...m.co); if (m.tay) s.tay(...m.tay); }; if (B.k) s.k2 = B.k; await s.tai(); s.chay(); B.ms = s.ms; B.tho = false; s.con.then(() => B.du = true).catch(e => mat(String(e)));
+      const { default: SanKhau } = await import('./san-khau.js?v=2'), s = B.s = new SanKhau(cv, { ...o, muc, w, h, dpr: devicePixelRatio || 1, hong: mat }); B.tat = () => { s.dung = true; }; B.gui = m => { if (m.k) s.k2 = m.k; if (m.co) s.kichCo(...m.co); if (m.tay) s.tay(...m.tay); }; if (B.k) s.k2 = B.k; await s.tai(); s.chay(); B.ms = s.ms; B.tho = false; s.con.then(() => B.du = true).catch(e => mat(String(e)));
     }
   };
   B.dat = k => { B.k = k; B.gui?.({ k }); };
