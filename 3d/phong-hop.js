@@ -18,7 +18,7 @@ export default class PhongHop {
     this.khoi = taoKhoi(kho.muc, MASK, {}, { lo: [-4.1, .02, -3.5], hi: [4.15, 3.6, 3.6], huong: [1, .52, .30], mau: [1, .66, .36], day: .036 }); this.bui = taoBui(kho.muc.bui, MASK, {}, { lo: [-3.4, .05, -3.2], hi: [3.8, 3.2, 3.4], mau: [1, .76, .48], sang: 5 }); this.canh.add(this.bui);
     this.troi = [-1, 1].map(s => { const t = new T.Mesh(new T.PlaneGeometry(9, 5), new T.MeshBasicMaterial({ side: T.DoubleSide })); t.rotation.y = -s * Math.PI / 2; t.position.set(s * 5.6, 2.6, -.6); this.canh.add(t); return t.material; });
     const nua = []; m.scene.traverse(o => { if (o.isMesh) { const n = o.material.name; if (/bong_den|troi/.test(n)) nua.push(o.material); } }); this.den = nua;
-    this.bui.visible = false; this.uDen.uTron.value.set(.7, .7 * this.kB); const e = moiTruong(renderer, this.canh, new T.Vector3(0, 1.6, .6)); this.bui.visible = true; for (const g of [m.scene, rg]) g.traverse(o => { if (o.isMesh) { o.material.envMap = e; if (g === rg) { o.material.envMapIntensity = .45; o.material.metalness = Math.max(o.material.metalness, .35); } o.material.needsUpdate = true; } }); return this;
+    await kho.san([this.canh, this.vat], [B.t]); this.bui.visible = false; this.uDen.uTron.value.set(.7, .7 * this.kB); const e = moiTruong(renderer, this.canh, new T.Vector3(0, 1.6, .6)); this.bui.visible = true; for (const g of [m.scene, rg]) g.traverse(o => { if (o.isMesh) { o.material.envMap = e; if (g === rg) { o.material.envMapIntensity = .45; o.material.metalness = Math.max(o.material.metalness, .35); } o.material.needsUpdate = true; } }); return this;
   }
   /** moi: 0 the old order (cold), 1 the new one (sun). doi: override the mix of the two lights for the lighting lab */
   buoc(moi, dt, giay, cao, doi) {

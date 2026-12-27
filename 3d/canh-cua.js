@@ -1,6 +1,6 @@
 // "Người trong cõi nhớ": a shuttered Hanoi door that opens on approach, and the remembered room behind it.
 // Units are metres. Door plane z = 0, room towards -z, camera arrives from +z.
-import { T, LoXo, kep, muot, moiTruong, truc } from './chung.js';
+import { T, nghi, LoXo, kep, muot, moiTruong, truc } from './chung.js';
 const SUN = 'vec3(-.10, -.36, 1.)', GOC_MO = [0, 25, 60, 102];
 /* How much sun reaches a point: trace back to the window, through its bars and past the two leaves. */
 const NANG = `
@@ -35,16 +35,16 @@ export default class CanhCua {
     sky.position.set(.45, 1.7, -5.7); this.nhom.add(sky); this.troi = sky;
     this.la = [['canh_trai', -.65], ['canh_phai', .65]].map(([n, x]) => truc(ng.scene.getObjectByName(n), x, 0, .008));
     this.moCua = { value: new T.Vector2(1, 1) }; this.bui(kho.muc.bui);
-    this.khoi = new T.ShaderMaterial({ depthTest: false, depthWrite: false, defines: { BUOC: kho.muc.buoc }, uniforms: { sau: { value: null }, nguoc: { value: new T.Matrix4() }, mat: { value: new T.Vector3() }, giay: { value: 0 }, moCua: this.moCua, luong: { value: 1 } },
+    this.khoi = new T.ShaderMaterial({ depthTest: false, depthWrite: false, defines: { BUOC: kho.muc.buoc }, uniforms: { sau: { value: null }, nguoc: { value: new T.Matrix4() }, mat: { value: new T.Vector3() }, giay: { value: 0 }, moCua: this.moCua, luong: { value: 1 }, soBuoc: { value: kho.muc.buoc } },
       vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0., 1.); }',
-      fragmentShader: `varying vec2 vUv; uniform sampler2D sau; uniform mat4 nguoc; uniform vec3 mat; uniform float giay, luong; ${NANG}
+      fragmentShader: `varying vec2 vUv; uniform sampler2D sau; uniform mat4 nguoc; uniform vec3 mat; uniform float giay, luong, soBuoc; ${NANG}
       float ign(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
       void main(){
         float d = texture2D(sau, vUv).r; vec4 w = nguoc * vec4(vUv * 2. - 1., d * 2. - 1., 1.); vec3 e = w.xyz / w.w - mat; float L = length(e); vec3 v = e / L;
         vec3 lo = vec3(-2.6, -.17, -4.7), hi = vec3(2.6, 3.2, 3.6), a = (lo - mat) / v, b = (hi - mat) / v, n = min(a, b), f = max(a, b); float t0 = max(max(n.x, n.y), max(n.z, 0.)), t1 = min(min(f.x, f.y), min(f.z, L));
         if (t1 <= t0) { gl_FragColor = vec4(0.); return; }
-        float h = (t1 - t0) / float(BUOC), j = ign(gl_FragCoord.xy + fract(giay * 7.) * 47.), s = 0., mu = 0.;
-        for (int i = 0; i < BUOC; i++) { vec3 p = mat + v * (t0 + (float(i) + j) * h); float khoi = .75 + .25 * sin(p.x * 3.1 + giay * .13 + sin(p.y * 2.7 - giay * .1) * 1.4) * sin(p.z * 2.3 + p.y * 1.9 - giay * .09); float g = nang(p); s += g * khoi; mu += p.z < 0. ? exp(-length(p - vec3(.45, 1.7, -4.7)) * .8) : 0.; }
+        float h = (t1 - t0) / soBuoc, j = ign(gl_FragCoord.xy + fract(giay * 7.) * 47.), s = 0., mu = 0.;
+        for (int i = 0; i < BUOC; i++) { if (float(i) >= soBuoc) break; vec3 p = mat + v * (t0 + (float(i) + j) * h); float khoi = .75 + .25 * sin(p.x * 3.1 + giay * .13 + sin(p.y * 2.7 - giay * .1) * 1.4) * sin(p.z * 2.3 + p.y * 1.9 - giay * .09); float g = nang(p); s += g * khoi; mu += p.z < 0. ? exp(-length(p - vec3(.45, 1.7, -4.7)) * .8) : 0.; }
         float c = dot(v, normalize(-${SUN})), pha = mix(.35, 1.9, pow(.5 + .5 * c, 6.));
         gl_FragColor = vec4((vec3(1., .66, .34) * s * h * .11 * pha + vec3(1., .72, .42) * mu * h * .035) * luong, 1.); }` });
     return this;
@@ -65,9 +65,9 @@ export default class CanhCua {
     this.hat.frustumCulled = false; this.hat.renderOrder = 5; this.nhom.add(this.hat);
   }
   /** Capture what the brass and glaze should reflect, once, from the baked scene itself. */
-  phanChieu(renderer, scene) {
-    const nen = new T.Mesh(new T.SphereGeometry(30, 24, 12), new T.ShaderMaterial({ side: T.BackSide, vertexShader: 'varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec3 p; void main(){ vec3 d = normalize(p); float l = pow(max(dot(d, normalize(vec3(-.55, .55, .62))), 0.), 24.); gl_FragColor = vec4(mix(vec3(.012, .016, .03), vec3(.05, .075, .15), smoothstep(-.1, .8, d.y)) + vec3(.8, 1.05, 1.6) * l, 1.); }' })); scene.add(nen);
-    this.hat.visible = false; const eN = moiTruong(renderer, scene, new T.Vector3(0, 1.3, 1.1)); scene.remove(nen); const eT = moiTruong(renderer, scene, new T.Vector3(.1, 1.3, -2)); this.hat.visible = true;
+  async phanChieu(renderer, scene, kho) {
+    const nen = new T.Mesh(new T.SphereGeometry(30, 24, 12), new T.ShaderMaterial({ side: T.BackSide, vertexShader: 'varying vec3 p; void main(){ p = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec3 p; void main(){ vec3 d = normalize(p); float l = pow(max(dot(d, normalize(vec3(-.55, .55, .62))), 0.), 24.); gl_FragColor = vec4(mix(vec3(.012, .016, .03), vec3(.05, .075, .15), smoothstep(-.1, .8, d.y)) + vec3(.8, 1.05, 1.6) * l, 1.); }' })); scene.add(nen); await kho.san([scene], this.W.map(w => w.t));
+    this.hat.visible = false; const eN = moiTruong(renderer, scene, new T.Vector3(0, 1.3, 1.1)); scene.remove(nen); await nghi(); const eT = moiTruong(renderer, scene, new T.Vector3(.1, 1.3, -2)); this.hat.visible = true;
     this.nhom.traverse(o => { if (o.isMesh && o.material.isMeshStandardMaterial) { let a = o, t = false; while (a) { if (a === this.trong) t = true; a = a.parent; } o.material.envMap = t ? eT : eN; o.material.needsUpdate = true; } });
   }
   /** p: 0 far away, 1 on the threshold. */

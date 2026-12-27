@@ -1,6 +1,6 @@
 // Stage curtain: two velvet panels simulated as cloth (Verlet), hung from carriers on a track.
 // The track only moves the top edge. Folds, lag, swing and settling come from mass, gravity and fabric length.
-import { T, LoXo, kep } from './chung.js';
+import { T, neuLau, LoXo, kep } from './chung.js';
 const TAU = Math.PI * 2;
 /* slope amplitude of a sine pleat whose arc length is `ratio` times its width */
 const BANG = (() => { const b = []; for (let i = 0; i <= 400; i++) { const m = i * .05; let l = 0; for (let k = 0; k < 64; k++) l += Math.hypot(1, m * Math.cos((k + .5) / 64 * TAU)); b.push(l / 64); } return b; })();
@@ -86,7 +86,7 @@ export default class Rem {
     /* front-of-house lighting: one key with shadow, footlights from below, cold rim */
     const chinh = new T.SpotLight(new T.Color(1, .80, .58), 300, 0, .40, .95, 2); chinh.position.set(-3.4, 7.4, 8.2); chinh.target.position.set(.3, 2.3, 0); const phu = new T.SpotLight(new T.Color(1, .66, .44), 62, 0, .5, 1, 2); phu.position.set(5.2, 5.6, 7.4); phu.target.position.set(1.2, 2, 0); this.nhom.add(chinh, chinh.target, phu, phu.target);
     for (const x of [-3.6, 0, 3.6]) { const l = new T.PointLight(new T.Color(1, .50, .22), 2.6, 6, 2); l.position.set(x, .12, 1.5); this.nhom.add(l); } this.nhom.add(new T.HemisphereLight(new T.Color(.45, .32, .34), new T.Color(.30, .10, .06), .32));
-    this.den = [[chinh, 300], [phu, 62]]; for (let i = 0; i < 90; i++) this.vai.forEach(v => v.buoc(0, 1 / 90)); this.tam.forEach(t => t.cap()); return this;
+    this.den = [[chinh, 300], [phu, 62]]; for (let i = 0; i < 90; i++) { this.vai.forEach(v => v.buoc(0, 1 / 90)); await neuLau(); } this.tam.forEach(t => t.cap()); return this;
   }
   /* pelmet: overlapping swags whose folds hang between two points */
   dien(mat, matTua, W, H) {
@@ -99,7 +99,10 @@ export default class Rem {
     return G;
   }
   /** mo: 0 closed, 1 open. */
-  buoc(mo, dt) { this.uMo.value = kep(this.vai[0].keo.x * 1.6); this.du = Math.min(this.du + dt, .05); const h = 1 / 90; let c = false; while (this.du >= h) { this.vai.forEach(v => v.buoc(mo, h, this.tay)); this.du -= h; c = true; } const t = this.tay; t.luc *= Math.exp(-dt * 2.6); t.sau += (t.luc * .16 - t.sau) * (1 - Math.exp(-dt * 6)); if (c) this.tam.forEach(t => t.cap()); }
+  buoc(mo, dt) {
+    /* cloth that has come to rest needs no work until the track or a hand moves it */
+    const k = this.vai[0].keo, dong = Math.abs(mo - k.x) > 6e-4 || Math.abs(k.v) > 6e-4 || this.tay.luc > .004 || this.tay.sau > .004; this.yen = dong ? 0 : (this.yen || 0) + dt; if (this.yen > 3.5) return;
+    this.uMo.value = kep(this.vai[0].keo.x * 1.6); this.du = Math.min(this.du + dt, .05); const h = 1 / 90; let c = false; while (this.du >= h) { this.vai.forEach(v => v.buoc(mo, h, this.tay)); this.du -= h; c = true; } const t = this.tay; t.luc *= Math.exp(-dt * 2.6); t.sau += (t.luc * .16 - t.sau) * (1 - Math.exp(-dt * 6)); if (c) this.tam.forEach(t => t.cap()); }
   /** ray hit in curtain space */
   cham(x, y, dt) { const t = this.tay, k = 1 / Math.max(dt, .008); t.vx += (kep((x - t.x) * k, -5, 5) - t.vx) * .4; t.vy += (kep((y - t.y) * k, -5, 5) - t.vy) * .4; t.x = x; t.y = y; t.luc = Math.min(1, t.luc + Math.hypot(t.vx, t.vy) * .06); }
 }

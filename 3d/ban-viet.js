@@ -1,5 +1,5 @@
 // The writing desk at night: one lamp, a manuscript, and loose pages that fall through the air and settle.
-import { T, LoXo, kep, muot, moiTruong, taoKhoi, taoBui } from './chung.js';
+import { T, neuLau, LoXo, kep, muot, moiTruong, taoKhoi, taoBui } from './chung.js';
 const DEN = [-.367, 1.135, -.033], MASK = `float nang(vec3 p){ vec3 d = p - vec3(${DEN.join(',')}); float r = length(d) + .02; float c = dot(d / r, normalize(vec3(.028, -1., .052))); return smoothstep(.34, .80, c) * smoothstep(-.02, .05, r) * .055 / (r * r + .05); }`;
 const _a = new T.Vector3(), _b = new T.Vector3(), _q = new T.Quaternion();
 
@@ -44,6 +44,8 @@ if (i + 2 < NGANG) UON.push([k * 3, (k + 1) * 3, (k + 2) * 3, dx * dx, 0]); if (
   if (i + 1 < NGANG) CANH.push([k * 3, (k + 1) * 3]); if (j + 1 < DOC) CANH.push([k * 3, (k + NGANG) * 3]);
   if (i + 1 < NGANG && j + 1 < DOC) TAM.push([k * 3, (k + 1) * 3, (k + NGANG) * 3, (k + NGANG + 1) * 3]);
 }
+/* the same tables as flat numbers: the solver runs through them thousands of times a second */
+const nI = Int32Array.from(NOI.flatMap(x => [x[0], x[1]])), nL = Float64Array.from(NOI.map(x => x[2])), uI = Int32Array.from(UON.flatMap(x => [x[0], x[1], x[2]])), uD = Float64Array.from(UON.map(x => x[3])), uT = Int32Array.from(UON.map(x => x[4])), cI = Int32Array.from(CANH.flat());
 class To {
   static K = { can: 25, truot: .22, mui: .12, quay: .24, ghim: 2, uon: .4, ri: .1, quan: 1.4, gio: .16, dem: 26 };
   constructor(i, mat, bong, dia) {
@@ -56,7 +58,7 @@ class To {
     for (let k = 0; k < SO * 3; k += 3) { const x = this.D[k], z = this.D[k + 2]; _b.set(x, this.cong[0] * x * x + this.cong[1] * z * z, z).applyQuaternion(_q).add(_a); this.P[k] = this.G[k] = _b.x; this.P[k + 1] = this.G[k + 1] = _b.y; this.P[k + 2] = this.G[k + 2] = _b.z; this.V[k] = vx; this.V[k + 1] = 0; this.V[k + 2] = vz; }
     this.pha = r(9.7) * 20; this.cho = i * .6; this.nam = this.tuoi = this.tua = 0; this.ngu = false; this.duoi = undefined; this.hinh(1);
   }
-  phap() { const P = this.P, N = this.N; for (let j = 0; j < DOC; j++) for (let i = 0; i < NGANG; i++) { const k = (j * NGANG + i) * 3, a = (j * NGANG + Math.max(0, i - 1)) * 3, b = (j * NGANG + Math.min(NGANG - 1, i + 1)) * 3, c = (Math.max(0, j - 1) * NGANG + i) * 3, d = (Math.min(DOC - 1, j + 1) * NGANG + i) * 3, ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], wx = P[d] - P[c], wy = P[d + 1] - P[c + 1], wz = P[d + 2] - P[c + 2], x = wy * uz - wz * uy, y = wz * ux - wx * uz, z = wx * uy - wy * ux, l = Math.hypot(x, y, z) || 1; N[k] = x / l; N[k + 1] = y / l; N[k + 2] = z / l; } }
+  phap() { const P = this.P, N = this.N; for (let j = 0; j < DOC; j++) for (let i = 0; i < NGANG; i++) { const k = (j * NGANG + i) * 3, a = (j * NGANG + Math.max(0, i - 1)) * 3, b = (j * NGANG + Math.min(NGANG - 1, i + 1)) * 3, c = (Math.max(0, j - 1) * NGANG + i) * 3, d = (Math.min(DOC - 1, j + 1) * NGANG + i) * 3, ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], wx = P[d] - P[c], wy = P[d + 1] - P[c + 1], wz = P[d + 2] - P[c + 2], x = wy * uz - wz * uy, y = wz * ux - wx * uz, z = wx * uy - wy * ux, l = Math.sqrt(x * x + y * y + z * z) || 1; N[k] = x / l; N[k + 1] = y / l; N[k + 2] = z / l; } }
   /** a contact moves the point out of the surface without giving it any speed */
   day(k) { const { P, Q } = this, x = R.x * R.d, y = R.y * R.d, z = R.z * R.d; P[k] += x; P[k + 1] += y; P[k + 2] += z; Q[k] += x; Q[k + 1] += y; Q[k + 2] += z; }
   buoc() {
@@ -65,7 +67,7 @@ class To {
     const t = this.tuoi + this.pha, gx = K.gio * (Math.sin(t * 1.1) + .6 * Math.sin(t * 2.3 + 1.7)), gz = K.gio * (Math.sin(t * .9 + 4) + .6 * Math.sin(t * 1.9 + .4)), rx = mx - gx, rz = mz - gz, ml = Math.hypot(rx, my, rz) || 1; let NX = 0, NY = 0, NZ = 0; for (let k = 0; k < SO * 3; k += 3) { NX += N[k]; NY += N[k + 1]; NZ += N[k + 2]; } const nl = Math.hypot(NX, NY, NZ) || 1; NX /= nl; NY /= nl; NZ /= nl;
     /* direction the sheet is slipping in its own plane; the shorter that slip, the weaker the leading edge */
     const mn = rx * NX + my * NY + rz * NZ, sx = rx - mn * NX, sy = my - mn * NY, sz = rz - mn * NZ, sl = Math.hypot(sx, sy, sz) || 1, luc = Math.sqrt(sl / ml) / sl / .13, quay = Math.min(1, K.quay + K.ghim * Math.max(0, 1 - NY * NY - .06)); // the wider the swing, the more the air resists it: swings, never tumbles
-    const ri = K.ri + Math.min(.25, this.tua * .4); for (const [a, b, c] of UON) for (let n = 0; n < 3; n++) { const x = ((V[a + n] + V[c + n]) / 2 - V[b + n]) * ri; V[b + n] += x; V[a + n] -= x / 2; V[c + n] -= x / 2; }
+    const ri = K.ri + Math.min(.25, this.tua * .4); for (let u = 0; u < uI.length; u += 3) for (let n = 0, a = uI[u], b = uI[u + 1], c = uI[u + 2]; n < 3; n++) { const x = ((V[a + n] + V[c + n]) / 2 - V[b + n]) * ri; V[b + n] += x; V[a + n] -= x / 2; V[c + n] -= x / 2; }
     for (let k = 0; k < SO * 3; k += 3) {
       const nx = N[k], ny = N[k + 1], nz = N[k + 2], cao = P[k + 1] - this.dia.cao(P[k], P[k + 2], P[k + 1]), yen = Math.min(1, Math.max(0, cao / .12)), xa = yen * (1 - quay), ax = V[k] + (mx - V[k]) * xa - gx * yen, ay = V[k + 1] + (my - V[k + 1]) * xa, az = V[k + 2] + (mz - V[k + 2]) * xa - gz * yen, vn = ax * nx + ay * ny + az * nz, v = Math.hypot(ax, ay, az);
       const mui = Math.max(0, 1 + yen * K.mui * Math.max(-1, Math.min(1, ((P[k] - cx) * sx + (P[k + 1] - cy) * sy + (P[k + 2] - cz) * sz) * luc))), f = Math.min(.5, K.can * (v + .12) * mui * h) * vn, tr = K.truot * h;
@@ -74,12 +76,12 @@ class To {
       Q[k] = P[k]; Q[k + 1] = P[k + 1]; Q[k + 2] = P[k + 2]; P[k] += V[k] * h; P[k + 1] += V[k + 1] * h; P[k + 2] += V[k + 2] * h;
     }
     /* paper's real bending stiffness against its weight, with its own slight curl as the resting shape, and inner friction so it never rattles */
-    for (const [a, b, c, d2, truc] of UON) { const d = this.cong[truc] * d2, s = K.uon; for (let n = 0; n < 3; n++) { const x = ((P[a + n] + P[c + n]) / 2 - P[b + n] - N[b + n] * d) * s; P[b + n] += x; P[a + n] -= x / 2; P[c + n] -= x / 2; } }
+    for (let u = 0, w = 0; u < uI.length; u += 3, w++) { const a = uI[u], b = uI[u + 1], c = uI[u + 2], d = this.cong[uT[w]] * uD[w], s = K.uon; for (let n = 0; n < 3; n++) { const x = ((P[a + n] + P[c + n]) / 2 - P[b + n] - N[b + n] * d) * s; P[b + n] += x; P[a + n] -= x / 2; P[c + n] -= x / 2; } }
     const H = this.H; H.fill(0); let cham = 0;
     for (let lan = 0; lan < 5; lan++) {
-      for (const [a, b, l0] of NOI) { const x = P[b] - P[a], y = P[b + 1] - P[a + 1], z = P[b + 2] - P[a + 2], l = Math.hypot(x, y, z) || 1e-6, s = .5 * (l - l0) / l; P[a] += x * s; P[a + 1] += y * s; P[a + 2] += z * s; P[b] -= x * s; P[b + 1] -= y * s; P[b + 2] -= z * s; }
+      for (let u = 0, w = 0; u < nI.length; u += 2, w++) { const a = nI[u], b = nI[u + 1], l0 = nL[w], x = P[b] - P[a], y = P[b + 1] - P[a + 1], z = P[b + 2] - P[a + 2], l = Math.sqrt(x * x + y * y + z * z) || 1e-6, s = .5 * (l - l0) / l; P[a] += x * s; P[a + 1] += y * s; P[a + 2] += z * s; P[b] -= x * s; P[b + 1] -= y * s; P[b + 2] -= z * s; }
       for (const q of TAM) { const x = (P[q[0]] + P[q[1]] + P[q[2]] + P[q[3]]) / 4, y = (P[q[0] + 1] + P[q[1] + 1] + P[q[2] + 1] + P[q[3] + 1]) / 4, z = (P[q[0] + 2] + P[q[1] + 2] + P[q[2] + 2] + P[q[3] + 2]) / 4; if (this.dia.ra(x, y - DAY, z, R)) { R.d = Math.min(R.d, CAN); for (const k of q) this.day(k); } }
-      for (const [a, b] of CANH) if (this.dia.ra((P[a] + P[b]) / 2, (P[a + 1] + P[b + 1]) / 2 - DAY, (P[a + 2] + P[b + 2]) / 2, R)) { R.d = Math.min(R.d, CAN); this.day(a); this.day(b); }
+      for (let u = 0; u < cI.length; u += 2) { const a = cI[u], b = cI[u + 1]; if (this.dia.ra((P[a] + P[b]) / 2, (P[a + 1] + P[b + 1]) / 2 - DAY, (P[a + 2] + P[b + 2]) / 2, R)) { R.d = Math.min(R.d, CAN); this.day(a); this.day(b); } }
       for (let k = 0; k < SO * 3; k += 3) if (this.dia.ra(P[k], P[k + 1] - DAY, P[k + 2], R)) { H[k] = R.x; H[k + 1] = R.y; H[k + 2] = R.z; R.d = Math.min(R.d, CAN); this.day(k); if (R.y) { P[k] += (Q[k] - P[k]) * .02; P[k + 2] += (Q[k + 2] - P[k + 2]) * .02; } cham++; }
     }
     /* resting contact: a point this close to the surface is held, not dropped again every step */
@@ -101,7 +103,7 @@ export default class BanViet {
   async tai(kho, renderer) {
     const [m, l, t1, t2] = await Promise.all([kho.model('ban'), kho.sang('ban'), kho.tai('tex/trang1.webp', { mau: true }), kho.tai('tex/trang2.webp', { mau: true })]);
     this.uDen = { uTron: { value: new T.Vector2(1, 0) }, uSangB: { value: l.t } }; await kho.thay(m.scene, { ...l, doi: this.uDen, env: .8 }); this.canh.add(m.scene); this.bong = []; m.scene.traverse(o => { if (o.isMesh && /bong_den/.test(o.material.name)) { o.material.emissive.setRGB(1, .62, .28); this.bong.push(o.material); } if (o.isMesh && /men_trang/.test(o.material.name)) { o.material.emissive.setRGB(1, .7, .4); this.trong = o.material; } });
-    m.scene.traverse(o => { if (o.isMesh) this.dia.them(o, this.dia.goc, 0, /^san/.test(o.name) || /^san/.test(o.material.name) ? null : this.dia.gam); }); this.dia.h.set(this.dia.goc);
+    const vat = []; m.scene.traverse(o => o.isMesh && vat.push(o)); for (const o of vat) { await neuLau(); this.dia.them(o, this.dia.goc, 0, /^san/.test(o.name) || /^san/.test(o.material.name) ? null : this.dia.gam); } this.dia.h.set(this.dia.goc);
     this.khoi = taoKhoi(kho.muc, MASK, {}, { lo: [-1.5, .77, -1.1], hi: [.8, 1.15, 1.1], huong: [0, 1, 0], mau: [1, .68, .36], day: .42, pha: [.8, 1.3] }); this.bui = taoBui(Math.round(kho.muc.bui * .5), MASK, {}, { lo: [-1.2, .78, -.8], hi: [.7, 1.75, .9], mau: [1, .78, .5], sang: 2.6, co: .5 }); this.canh.add(this.bui);
     const g = [t1, t2].map(t => new T.MeshStandardMaterial({ map: t, roughness: .9, side: T.DoubleSide, color: new T.Color(.92, .88, .78) }));
     /* thin paper lets part of the light through, so the side facing away from the lamp glows instead of going black */
@@ -112,7 +114,7 @@ export default class BanViet {
     const b = new T.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: {}, vertexShader: 'varying vec2 u; void main(){ u = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 u; uniform float opacity; void main(){ vec2 d = abs(u); float a = smoothstep(1., .25, d.x) * smoothstep(1., .25, d.y); gl_FragColor = vec4(0., 0., 0., a * opacity); }' });
     for (let i = 0; i < 6; i++) { const t = new To(i, g[i % 2], b, this.dia); t.b.material.uniforms = { opacity: { value: 0 } }; Object.defineProperty(t.b.material, 'opacity', { set(v) { this.uniforms.opacity.value = v; }, get() { return this.uniforms.opacity.value; }, configurable: true }); t.dat(); this.to.push(t); this.vat.add(t.b, t.m); }
     const s = this.spot = new T.SpotLight(new T.Color(1, .72, .42), 4.5, 0, 1.18, .7, .8); s.position.set(...DEN); s.target.position.set(DEN[0] + .03, .7, DEN[2] + .06); this.vien = new T.DirectionalLight(new T.Color(.42, .56, 1), .28); this.vien.position.set(2.8, 3.6, -2.6); this.vat.add(s, s.target, this.vien, new T.HemisphereLight(new T.Color(.42, .38, .38), new T.Color(.46, .34, .24), .42));
-    this.bui.visible = false; const e = moiTruong(renderer, this.canh, new T.Vector3(.1, 1.02, .1)); this.bui.visible = true; m.scene.traverse(o => { if (o.isMesh) { o.material.envMap = e; o.material.needsUpdate = true; } }); return this;
+    await kho.san([this.canh, this.vat], [l.t]); this.bui.visible = false; const e = moiTruong(renderer, this.canh, new T.Vector3(.1, 1.02, .1)); this.bui.visible = true; m.scene.traverse(o => { if (o.isMesh) { o.material.envMap = e; o.material.needsUpdate = true; } }); return this;
   }
   /** p: 0 stage just revealed, 1 leaving the desk */
   buoc(p, dt, giay, cao) {
