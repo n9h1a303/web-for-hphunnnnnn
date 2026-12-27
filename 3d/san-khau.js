@@ -1,6 +1,6 @@
 // The director: one canvas, one scene lit at a time, blackouts between scenes, quality that follows the device.
-import { T, Kho, DuongAnh, DieuTiet, MUC, nghi, kep, muot, duongMay } from './chung.js?v=2';
-import Rem from './rem.js?v=2'; import BanViet from './ban-viet.js?v=2'; import CanhCua from './canh-cua.js?v=2'; import PhongHop from './phong-hop.js?v=2';
+import { T, Kho, DuongAnh, DieuTiet, MUC, nghi, kep, muot, duongMay } from './chung.js?v=3';
+import Rem from './rem.js?v=3'; import BanViet from './ban-viet.js?v=3'; import CanhCua from './canh-cua.js?v=3'; import PhongHop from './phong-hop.js?v=3';
 
 const Z_REM = 5.2;
 /* [progress, camera, look-at, frame shift x/y (+x puts the subject on the right), fov] : landscape, then portrait */
@@ -40,7 +40,7 @@ export default class SanKhau {
     const { kho, r, chi } = this, buoc = { ban: async () => { const b = new BanViet(); await b.tai(kho, r); return b; }, cua: async () => { const c = new CanhCua(); await c.tai(kho); c.canh = new T.Scene(); c.canh.add(c.nhom); await c.phanChieu(r, c.canh, kho); return c; }, hop: async () => { const h = new PhongHop(); await h.tai(kho, r); return h; } };
     const lam = async k => { const s = await buoc[k](); await this.am(k, s); this.co[k] = s; }, sau = [...chi];
     if (chi.includes('ban')) { const m = new Rem(); await m.tai(kho, r); m.nhom.position.set(0, 0, Z_REM); await kho.san([m.canh]); this.co.rem = m; this.thu(() => { this.coRem = true; this.dat('ban', 0); this.da.phim.uniforms.toi.value = 1; this.ve('ban', null, true); }); } else { await lam(sau.shift()); this.thu(() => { this.dat(chi[0], .5); this.ve(chi[0]); }); }
-    this.con = (async () => { for (const k of sau) { await nghi(); await lam(k); } })(); return this;
+    this.con = (async () => { for (const k of sau) { await nghi(); await lam(k); } this.xongHet = true; this.dt.moi(); })(); return this;
   }
   /** measure this device on the real picture, out of sight */
   thu(ve) { const g = this.r.getContext(), px = new Uint8Array(4), ra = this.nhap; this.ms = this.dt.do(() => { this.ngam = true; ve(); this.ngam = false; this.r.setRenderTarget(ra); g.readPixels(0, 0, 1, 1, g.RGBA, g.UNSIGNED_BYTE, px); this.r.setRenderTarget(null); }); if (this.dt.ty < .7) { this.da.phim.uniforms.nhanh.value = 1; this.it = true; } }
@@ -50,7 +50,7 @@ export default class SanKhau {
   ve(k, s = this.co[k === 'ket' ? 'ban' : k], kin = false) { const b = k === 'ban' || k === 'ket' ? this.co.rem?.canh : null; this.r.info.reset(); if (s?.khoi) s.khoi.uniforms.soBuoc.value = this.it ? Math.min(9, this.muc.buoc) : this.muc.buoc; this.da.dung(kin ? null : s?.canh, this.cam, kin ? null : s?.khoi, this.giay, [kin ? null : s?.vat, this.coRem || kin ? b : null], this.ngam ? this.nhap : null); }
   /** canh: scene name, p: its progress, toi: stage light 0..1, mo: curtain, them: per-scene extra */
   khung(dt, k) {
-    if (this.dung) return; const { canh, p, toi = 1, mo = 1, moi = 0, loa = 0, doi = null, mau = null } = this.k = k, rem = canh === 'ban' || canh === 'ket' ? this.co.rem : null, s = this.co[canh === 'ket' ? 'ban' : canh], co = !!(s || rem); if (dt) this.dt.nhip(this.that || dt); this.giay += dt; this.toi += ((co ? toi : 0) - this.toi) * (1 - Math.exp(-dt * 12)); const u = this.da.phim.uniforms; u.toi.value = this.toi; u.loa.value.setRGB(1.9 * loa, 1.25 * loa, .62 * loa); mau ? u.am.value.lerp(_m.setRGB(...mau), 1 - Math.exp(-dt * 4)) : u.am.value.setRGB(1, 1, 1);
+    if (this.dung) return; const { canh, p, toi = 1, mo = 1, moi = 0, loa = 0, doi = null, mau = null } = this.k = k, rem = canh === 'ban' || canh === 'ket' ? this.co.rem : null, s = this.co[canh === 'ket' ? 'ban' : canh], co = !!(s || rem); if (dt && this.xongHet) this.dt.nhip(this.that || dt); this.giay += dt; this.toi += ((co ? toi : 0) - this.toi) * (1 - Math.exp(-dt * 12)); const u = this.da.phim.uniforms; u.toi.value = this.toi; u.loa.value.setRGB(1.9 * loa, 1.25 * loa, .62 * loa); mau ? u.am.value.lerp(_m.setRGB(...mau), 1 - Math.exp(-dt * 4)) : u.am.value.setRGB(1, 1, 1);
     if (!co) return; this.so = (this.so || 0) + 1; if (this.toi < .004 && toi < .004 && loa < .004) { if (!this.den) { this.den = true; this.dat(canh, p); this.ve(canh); } return; } this.den = false;
     this.dat(canh, p); this.coRem = !!rem && this.cam.position.z > Z_REM - .6; if (this.coRem) rem.buoc(mo, dt);
     if (canh === 'cua') s.buoc(kep(p < .44 ? p * .68 : .30 + (p - .44) * 2.1), dt, this.giay, this.H); else if (canh === 'hop') s.buoc(moi, dt, this.giay, this.H, doi); else s?.buoc(canh === 'ket' ? 1 : p, dt, this.giay, this.H);

@@ -1,15 +1,15 @@
 // Shared 3D pieces: texture and model loading, baked-light materials, the render pipeline and its device tiers.
-import * as T from './vendor/three.js?v=2';
+import * as T from './vendor/three.js?v=3';
 const GOC = new URL('.', import.meta.url).href;
 
 /* ---------- device tier ---------- */
-export { doMay } from './muc.js?v=2';
+export { doMay } from './muc.js?v=3';
 export const MUC = {
   cao: { ra: 1.5, msaa: 4, buoc: 36, anh: 1024, bui: 900, vai: [168, 26] },
   vua: { ra: 2, msaa: 2, buoc: 20, anh: 768, bui: 420, vai: [120, 20] },
   /* phones and tablets: the edge filter does the work of msaa, whose buffers are what a phone runs out of */
-  dt: { ra: 1.5, msaa: 0, buoc: 14, anh: 512, bui: 300, vai: [120, 20] },
-  nhe: { ra: 1.5, msaa: 0, buoc: 12, anh: 512, bui: 180, vai: [84, 14] },
+  dt: { ra: 1.25, msaa: 0, buoc: 14, anh: 512, bui: 300, vai: [120, 20] },
+  nhe: { ra: 1.1, msaa: 0, buoc: 12, anh: 512, bui: 180, vai: [84, 14] },
 };
 /* long jobs are cut into short slices so the picture on screen keeps moving while the next scene is being built */
 let batDau = 0; export const nghi = () => new Promise(r => setTimeout(() => { batDau = performance.now(); r(); }));
@@ -17,21 +17,25 @@ export const neuLau = (ms = 5) => performance.now() - batDau > ms ? nghi() : nul
 /** Watches real frame times and sets how many pixels are drawn. The size of the canvas never changes, only the picture behind it, so nothing flashes. */
 export class DieuTiet {
   constructor(tran, doi, nhoRa) { this.nhoRa = nhoRa; this.tran = this.ty = tran; this.san = .5; this.doi = doi; this.moi(); this.tot = this.khong = 0; }
-  moi() { this.n = this.tong = 0; }
+  moi() { this.F = []; this.tong = 0; }
   dat(ty) { ty = Math.max(this.san, Math.min(this.tran, ty)); this.moi(); if (Math.abs(ty - this.ty) < .02) return false; this.ty = ty; this.doi(ty); return true; }
   /** time a few finished frames at two sizes and pick the size this GPU can hold; returns the time of one frame at that size */
   do(ve, dich = 10) {
     const thu = ty => { this.ty = ty; this.doi(ty); ve(); ve(); /* the quickest frame counts: slow ones are the browser warming up, not the device */ let it = 1e9; const a = performance.now(); for (let n = 0; n < 3 || (n < 8 && performance.now() - a < 60); n++) { const b = performance.now(); ve(); it = Math.min(it, performance.now() - b); } return Math.max(.3, it); };
     const x = Math.min(1, this.tran), y = x * .6, a = thu(x), b = a > 120 ? a : thu(y), k = Math.max(1e-3, (a - b) / (x * x - y * y)), c = Math.max(0, a - k * x * x); this.ms = [a, b]; this.ty = 0; /* time that does not shrink with the picture belongs to the processor: blurring would not buy it back */ this.dat(Math.sqrt(Math.max(dich - c, dich * .45) / k)); return c + k * this.ty * this.ty;
   }
+  /** one finished frame. Goes down at once, by as much as is missing; goes up rarely, because each change rebuilds the buffers and that is itself a hitch */
   nhip(dt) {
-    if (dt > .2) return this.moi(); this.n++; this.tong += dt; if (this.n < 40) return; const tb = this.tong / this.n; this.moi(); if (this.nghi > 0) { this.nghi--; return; }
-    if (tb > .0205) {
-      this.tot = 0; if (this.leo) { this.tran = Math.max(this.san, this.ty / 1.25); this.leo = false; return this.dat(this.tran); }
+    if (dt > .2) return this.moi(); this.F.push(dt); this.tong += dt; if (this.F.length < 16 || this.tong < .3) return;
+    /* the slowest sixth is loading and other people's work, not the size of the picture */
+    const F = this.F.sort((a, b) => a - b), m = Math.ceil(F.length * .84); let tb = 0; for (let i = 0; i < m; i++) tb += F[i]; tb /= m; this.moi(); if (this.nghi > 0) { this.nghi--; return; }
+    if (tb > .0182) {
+      this.tot = 0; if (this.leo > 0) { this.tran = Math.max(this.san, this.ty / 1.12); this.leo = 0; return this.dat(this.tran); }
       /* fewer pixels did not help twice running: the screen itself is slow (power saving), so give the sharpness back.
          Before that, try a smaller canvas: on some browsers handing the finished picture to the page is the slow part */
-      if (this.truoc && tb > this.truoc * .94) { if (++this.khong >= 2) { this.khong = 0; if (this.nhoRa?.()) { this.truoc = tb; return this.moi(); } this.truoc = 0; this.nghi = 25; return this.dat(this.goc); } } else { this.khong = 0; if (!this.truoc) this.goc = this.ty; } this.truoc = tb; this.dat(this.ty * .82);
-    } else { this.truoc = this.khong = 0; this.leo = false; if (++this.tot > 2 && this.ty < this.tran) { this.tot = 0; this.leo = true; this.dat(this.ty * 1.25); } }
+      if (this.truoc && tb > this.truoc * .94) { if (++this.khong >= 2) { this.khong = 0; if (this.nhoRa?.()) { this.truoc = tb; return this.moi(); } this.truoc = 0; this.nghi = 60; return this.dat(this.goc); } } else { this.khong = 0; if (!this.truoc) this.goc = this.ty; }
+      this.truoc = tb; this.ha = true; this.dat(this.ty * Math.max(.7, Math.min(.92, Math.sqrt(.0155 / tb))));
+    } else { this.truoc = this.khong = 0; if (this.leo > 0) this.leo--; if (++this.tot > (this.ha ? 24 : 6) && this.ty < this.tran) { this.tot = 0; this.leo = 12; this.dat(this.ty * 1.12); } }
   }
 }
 
@@ -136,7 +140,7 @@ export class DuongAnh {
       void main(){
         vec2 c = vUv - .5; float r2 = dot(c, c);
         vec3 col = texture2D(canh, vUv).rgb;
-        col.r = mix(col.r, texture2D(canh, vUv + c * r2 * .006).r, .8); col.b = mix(col.b, texture2D(canh, vUv - c * r2 * .006).b, .8);
+        if (nhanh < .5) { col.r = mix(col.r, texture2D(canh, vUv + c * r2 * .006).r, .8); col.b = mix(col.b, texture2D(canh, vUv - c * r2 * .006).b, .8); }
         float z0 = z(vUv), tw = 0.; vec3 tv = vec3(0.);
         if (nhanh > .5) { for (int i = 0; i < 4; i++) { vec2 u = vUv + (vec2(float(i % 2), float(i / 2)) * 2. - 1.) * px * 1.5; float w = 1. / (.02 + abs(z(u) - z0) / z0); tv += texture2D(tich, u).rgb * w; tw += w; } }
         else for (int i = 0; i < 9; i++) { vec2 u = vUv + vec2(float(i % 3) - 1., float(i / 3) - 1.) * px * 2.; float w = 1. / (.02 + abs(z(u) - z0) / z0); tv += texture2D(tich, u).rgb * w; tw += w; }
