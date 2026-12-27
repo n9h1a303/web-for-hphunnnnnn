@@ -1,5 +1,7 @@
 # 02 Thiết kế
 
+Cấu trúc chung, dữ liệu và API. Từng phần được viết kỹ hơn ở [3D](../thiet-ke/3d.md), [cảnh diễn](../thiet-ke/canh-dien.md) và [máy chủ](../thiet-ke/may-chu.md).
+
 ## Toàn cảnh
 
 ```

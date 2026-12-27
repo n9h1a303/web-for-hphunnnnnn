@@ -43,6 +43,6 @@ Ba lớp:
 ## Trước mỗi lần phát hành
 
 1. `npm test` đạt.
-2. `npm run test:trang` đạt.
+2. `npm run test:trang` và `npm run mockup:kiem` đạt.
 3. Nếu có sửa 3D: mở trang chủ, một trang vở và Triển lãm trên một điện thoại thật.
 4. Sau khi phát hành: gửi thử một phản hồi có chữ “thử”, thấy nó ở trang quản lý rồi xóa.

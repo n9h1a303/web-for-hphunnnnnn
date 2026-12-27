@@ -36,7 +36,7 @@ main { position: relative; z-index: 2; pointer-events: none; } main a, main butt
 #cn1 h2 > span { display: block; width: fit-content; } #cn1 h2 > span:nth-child(2) { margin-left: 1.05em; } #cn1 h2 > span:nth-child(3) { margin-left: .32em; color: #f0c98a; }
 #cn1 p { margin: 2.2rem 0 0 .4rem; max-width: 44ch; font: 400 1.12rem/1.7 var(--than); color: #d8d0c2; text-wrap: pretty; }
 #cn2 { inset: auto 0 0; padding: 15vh var(--le) 5vh; text-align: center; background: linear-gradient(to top, rgb(18 10 4 / .92) 35%, rgb(18 10 4 / .6) 70%, transparent); } #cn2 blockquote { font: 320 clamp(2.1rem, 4.3vw, 4.6rem)/1.08 var(--nho); color: #fff3dc; text-wrap: balance; max-width: 40ch; margin: auto; }
-#cn2 .ten { margin: 1rem auto 0; font: 400 1.08rem/1.6 var(--than); color: #ead9ba; } #cn2 .di { font-family: var(--than); }
+#cn2 .ten > span { display: inline-block; } #cn2 .ten { margin: 1rem auto 0; font: 400 1.08rem/1.6 var(--than); color: #ead9ba; } #cn2 .di { font-family: var(--than); }
 
 /* 3. factory lettering */
 #chung-ta h2, #chung-ta blockquote { font-family: var(--bang); font-weight: 400; text-transform: uppercase; }

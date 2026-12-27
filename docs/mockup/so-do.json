@@ -1,0 +1,512 @@
+{
+ "MH-01-mo-man-may": [
+  {"s":".dau > a","ten":"Tên web, Viaoda Libre","x":44,"y":22,"w":176,"h":39,"phong":"Viaoda Libre","co_chu":23,"dam":400,"dong":23,"mau":"#f4e8cf","nen":""},
+  {"s":".dau nav","ten":"Mục lục các trang","x":557,"y":20,"w":679,"h":43,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".dau button","ten":"Nút mở mục lục","co":true,"an":true},
+  {"s":".vang > canvas","ten":"Chữ mạ vàng, vẽ bằng canvas","x":47,"y":50,"w":1185,"h":642,"phong":"Hanken Grotesk","co_chu":34,"dam":700,"dong":54.4,"mau":"#f4e8cf","nen":""},
+  {"s":".chan p:first-child","ten":"Đề tài khóa luận","x":44,"y":694,"w":457,"h":77,"phong":"Hanken Grotesk","co_chu":17,"dam":500,"dong":25.5,"mau":"#f7e4bd","nen":""},
+  {"s":".chan button","ten":"Cuộn để mở màn","x":573,"y":723,"w":134,"h":48,"phong":"Hanken Grotesk","co_chu":17,"dam":600,"dong":25.5,"mau":"#f7e4bd","nen":""},
+  {"s":".chan p:last-child","ten":"Hai vở khảo sát","x":1061,"y":683,"w":176,"h":87,"phong":"Hanken Grotesk","co_chu":17,"dam":500,"dong":25.5,"mau":"#f7e4bd","nen":""}
+ ],
+ "MH-01-mo-man-bang": [
+  {"s":".dau > a","ten":"Tên web, Viaoda Libre","x":28,"y":16,"w":176,"h":39,"phong":"Viaoda Libre","co_chu":23,"dam":400,"dong":23,"mau":"#f4e8cf","nen":""},
+  {"s":".dau nav","ten":"Mục lục các trang","co":true,"an":true},
+  {"s":".dau button","ten":"Nút mở mục lục","x":698,"y":12,"w":94,"h":47,"phong":"Hanken Grotesk","co_chu":17,"dam":500,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".vang > canvas","ten":"Chữ mạ vàng, vẽ bằng canvas","x":4,"y":110,"w":813,"h":867,"phong":"Hanken Grotesk","co_chu":34,"dam":700,"dong":54.4,"mau":"#f4e8cf","nen":""},
+  {"s":".chan p:first-child","ten":"Đề tài khóa luận","x":28,"y":1048,"w":267,"h":102,"phong":"Hanken Grotesk","co_chu":17,"dam":500,"dong":25.5,"mau":"#f7e4bd","nen":""},
+  {"s":".chan button","ten":"Cuộn để mở màn","x":343,"y":1103,"w":134,"h":48,"phong":"Hanken Grotesk","co_chu":17,"dam":600,"dong":25.5,"mau":"#f7e4bd","nen":""},
+  {"s":".chan p:last-child","ten":"Hai vở khảo sát","x":616,"y":1063,"w":176,"h":87,"phong":"Hanken Grotesk","co_chu":17,"dam":500,"dong":25.5,"mau":"#f7e4bd","nen":""}
+ ],
+ "MH-01-mo-man-dt": [
+  {"s":".dau > a","ten":"Tên web, Viaoda Libre","x":20,"y":16,"w":176,"h":39,"phong":"Viaoda Libre","co_chu":23,"dam":400,"dong":23,"mau":"#f4e8cf","nen":""},
+  {"s":".dau nav","ten":"Mục lục các trang","co":true,"an":true},
+  {"s":".dau button","ten":"Nút mở mục lục","x":276,"y":12,"w":94,"h":47,"phong":"Hanken Grotesk","co_chu":17,"dam":500,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".vang > canvas","ten":"Chữ mạ vàng, vẽ bằng canvas","x":-12,"y":96,"w":414,"h":441,"phong":"Hanken Grotesk","co_chu":34,"dam":700,"dong":54.4,"mau":"#f4e8cf","nen":""},
+  {"s":".chan p:first-child","ten":"Đề tài khóa luận","x":20,"y":593,"w":350,"h":77,"phong":"Hanken Grotesk","co_chu":17,"dam":500,"dong":25.5,"mau":"#f7e4bd","nen":""},
+  {"s":".chan button","ten":"Cuộn để mở màn","x":20,"y":777,"w":134,"h":48,"phong":"Hanken Grotesk","co_chu":17,"dam":600,"dong":25.5,"mau":"#f7e4bd","nen":""},
+  {"s":".chan p:last-child","ten":"Hai vở khảo sát","x":20,"y":679,"w":176,"h":87,"phong":"Hanken Grotesk","co_chu":17,"dam":500,"dong":25.5,"mau":"#f7e4bd","nen":""}
+ ],
+ "MH-01-mo-man-ngang": [
+  {"s":".dau > a","ten":"Tên web, Viaoda Libre","x":29,"y":16,"w":176,"h":39,"phong":"Viaoda Libre","co_chu":23,"dam":400,"dong":23,"mau":"#f4e8cf","nen":""},
+  {"s":".dau nav","ten":"Mục lục các trang","co":true,"an":true},
+  {"s":".dau button","ten":"Nút mở mục lục","x":722,"y":12,"w":94,"h":47,"phong":"Hanken Grotesk","co_chu":17,"dam":500,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".vang > canvas","ten":"Chữ mạ vàng, vẽ bằng canvas","x":136,"y":26,"w":572,"h":310,"phong":"Hanken Grotesk","co_chu":34,"dam":700,"dong":54.4,"mau":"#f4e8cf","nen":""},
+  {"s":".chan p:first-child","ten":"Đề tài khóa luận","x":29,"y":327,"w":289,"h":55,"phong":"Hanken Grotesk","co_chu":13.6,"dam":500,"dong":18.4,"mau":"#f7e4bd","nen":""},
+  {"s":".chan button","ten":"Cuộn để mở màn","x":368,"y":338,"w":108,"h":44,"phong":"Hanken Grotesk","co_chu":13.6,"dam":600,"dong":18.4,"mau":"#f7e4bd","nen":""},
+  {"s":".chan p:last-child","ten":"Hai vở khảo sát","x":696,"y":321,"w":120,"h":61,"phong":"Hanken Grotesk","co_chu":13.6,"dam":500,"dong":18.4,"mau":"#f7e4bd","nen":""}
+ ],
+ "MH-01-muc-luc-dt": [
+  {"s":".dau > a","ten":"Tên web, Viaoda Libre","x":20,"y":16,"w":176,"h":39,"phong":"Viaoda Libre","co_chu":23,"dam":400,"dong":23,"mau":"#f4e8cf","nen":""},
+  {"s":".dau button","ten":"Nút mở mục lục","x":296,"y":12,"w":74,"h":47,"phong":"Hanken Grotesk","co_chu":17,"dam":500,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".dau nav","ten":"Mục lục các trang","x":0,"y":71,"w":390,"h":363,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":"#0c0706"}
+ ],
+ "MH-01-van-ban-1-may": [
+  {"s":"#vb1 p","ten":"Dòng dẫn","x":666,"y":200,"w":550,"h":27,"phong":"Cousine","co_chu":17,"dam":400,"dong":27.2,"mau":"#c9bda4","nen":""},
+  {"s":"#vb1 h2","ten":"Nhan đề, Cousine 700","x":666,"y":254,"w":550,"h":169,"phong":"Cousine","co_chu":39.7,"dam":700,"dong":56.3,"mau":"#efe4cb","nen":""}
+ ],
+ "MH-01-van-ban-1-dt": [
+  {"s":"#vb1 p","ten":"Dòng dẫn","x":20,"y":643,"w":350,"h":27,"phong":"Cousine","co_chu":17,"dam":400,"dong":27.2,"mau":"#c9bda4","nen":""},
+  {"s":"#vb1 h2","ten":"Nhan đề, Cousine 700","x":20,"y":687,"w":350,"h":106,"phong":"Cousine","co_chu":25,"dam":700,"dong":35.4,"mau":"#efe4cb","nen":""}
+ ],
+ "MH-01-van-ban-2-may": [
+  {"s":"#vb2 p","ten":"Đoạn giải thích","x":64,"y":232,"w":486,"h":160,"phong":"Cousine","co_chu":17.3,"dam":400,"dong":32.1,"mau":"#efe4cb","nen":""}
+ ],
+ "MH-01-van-ban-2-dt": [
+  {"s":"#vb2 p","ten":"Đoạn giải thích","x":20,"y":587,"w":350,"h":206,"phong":"Cousine","co_chu":17.3,"dam":400,"dong":29.5,"mau":"#efe4cb","nen":""}
+ ],
+ "MH-01-van-ban-3-may": [
+  {"s":"#vb3 blockquote","ten":"Câu trích","x":170,"y":599,"w":940,"h":74,"phong":"Cousine","co_chu":22.4,"dam":700,"dong":37,"mau":"#efe4cb","nen":""},
+  {"s":"#vb3 .di","ten":"Đường dẫn sang Tư liệu","x":553,"y":692,"w":173,"h":44,"phong":"Cousine","co_chu":17,"dam":600,"dong":27.2,"mau":"#efe4cb","nen":""}
+ ],
+ "MH-01-van-ban-3-dt": [
+  {"s":"#vb3 blockquote","ten":"Câu trích","x":20,"y":576,"w":350,"h":154,"phong":"Cousine","co_chu":18.7,"dam":700,"dong":30.9,"mau":"#efe4cb","nen":""},
+  {"s":"#vb3 .di","ten":"Đường dẫn sang Tư liệu","x":108,"y":749,"w":173,"h":44,"phong":"Cousine","co_chu":17,"dam":600,"dong":27.2,"mau":"#efe4cb","nen":""}
+ ],
+ "MH-01-coi-nho-1-may": [
+  {"s":"#cn1 h2","ten":"Nhan đề, Imbue 260","x":77,"y":160,"w":614,"h":286,"phong":"Imbue","co_chu":97.3,"dam":260,"dong":95.3,"mau":"#f3ead9","nen":""},
+  {"s":"#cn1 p","ten":"Đoạn giải thích","x":84,"y":483,"w":469,"h":162,"phong":"Hanken Grotesk","co_chu":19,"dam":400,"dong":32.4,"mau":"#d8d0c2","nen":""}
+ ],
+ "MH-01-coi-nho-1-dt": [
+  {"s":"#cn1 h2","ten":"Nhan đề, Imbue 260","x":20,"y":378,"w":350,"h":166,"phong":"Imbue","co_chu":56.6,"dam":260,"dong":55.4,"mau":"#f3ead9","nen":""},
+  {"s":"#cn1 p","ten":"Đoạn giải thích","x":20,"y":567,"w":350,"h":227,"phong":"Hanken Grotesk","co_chu":19,"dam":400,"dong":32.4,"mau":"#d8d0c2","nen":""}
+ ],
+ "MH-01-coi-nho-2-may": [
+  {"s":"#cn2 blockquote","ten":"Câu thoại, Imbue 320","x":218,"y":551,"w":844,"h":119,"phong":"Imbue","co_chu":55,"dam":320,"dong":59.4,"mau":"#fff3dc","nen":""},
+  {"s":"#cn2 .ten","ten":"Bốn nhân vật","x":44,"y":687,"w":1193,"h":29,"phong":"Hanken Grotesk","co_chu":18.4,"dam":400,"dong":29.4,"mau":"#ead9ba","nen":""},
+  {"s":"#cn2 .di","ten":"Đường dẫn sang Đối chiếu","x":481,"y":716,"w":319,"h":44,"phong":"Hanken Grotesk","co_chu":17,"dam":600,"dong":27.2,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-01-coi-nho-2-dt": [
+  {"s":"#cn2 blockquote","ten":"Câu thoại, Imbue 320","x":20,"y":593,"w":350,"h":119,"phong":"Imbue","co_chu":36.7,"dam":320,"dong":39.6,"mau":"#fff3dc","nen":""},
+  {"s":"#cn2 .ten","ten":"Bốn nhân vật","x":20,"y":728,"w":350,"h":29,"phong":"Hanken Grotesk","co_chu":18.4,"dam":400,"dong":29.4,"mau":"#ead9ba","nen":""},
+  {"s":"#cn2 .di","ten":"Đường dẫn sang Đối chiếu","x":36,"y":758,"w":319,"h":44,"phong":"Hanken Grotesk","co_chu":17,"dam":600,"dong":27.2,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-01-chung-ta-1-may": [
+  {"s":"#ct1 .toi","ten":"Nửa trái, màu kem","x":89,"y":480,"w":221,"h":248,"phong":"Anton","co_chu":199.7,"dam":400,"dong":247.6,"mau":"#f1e7d2","nen":""},
+  {"s":"#ct1 .va","ten":"Chữ nối","x":374,"y":572,"w":49,"h":64,"phong":"Anton","co_chu":51.9,"dam":400,"dong":64.4,"mau":"#f1e7d2","nen":""},
+  {"s":"#ct1 .ta","ten":"Nửa phải, màu đỏ","x":486,"y":480,"w":705,"h":248,"phong":"Anton","co_chu":199.7,"dam":400,"dong":247.6,"mau":"#e2382c","nen":""}
+ ],
+ "MH-01-chung-ta-1-dt": [
+  {"s":"#ct1 .toi","ten":"Nửa trái, màu kem","x":137,"y":521,"w":117,"h":122,"phong":"Anton","co_chu":105.3,"dam":400,"dong":122.1,"mau":"#f1e7d2","nen":""},
+  {"s":"#ct1 .va","ten":"Chữ nối","x":180,"y":643,"w":30,"h":37,"phong":"Anton","co_chu":31.6,"dam":400,"dong":36.6,"mau":"#f1e7d2","nen":""},
+  {"s":"#ct1 .ta","ten":"Nửa phải, màu đỏ","x":9,"y":680,"w":372,"h":122,"phong":"Anton","co_chu":105.3,"dam":400,"dong":122.1,"mau":"#e2382c","nen":""}
+ ],
+ "MH-01-chung-ta-2-may": [
+  {"s":"#ct2 .cu","ten":"Phe sổ sách","x":0,"y":405,"w":384,"h":203,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":"#0a0e11 86%"},
+  {"s":"#ct2 .moi","ten":"Phe bản vẽ","x":896,"y":405,"w":384,"h":203,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":"#7e1812 92%"},
+  {"s":"#ct2 > p","ten":"Đoạn giải thích, dải đáy","x":0,"y":690,"w":1280,"h":110,"phong":"Hanken Grotesk","co_chu":17,"dam":500,"dong":27.2,"mau":"#f4e8cf","nen":"#060708 88%"}
+ ],
+ "MH-01-chung-ta-2-dt": [
+  {"s":"#ct2 .cu","ten":"Phe sổ sách","x":0,"y":478,"w":195,"h":184,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":"#0a0e11 86%"},
+  {"s":"#ct2 .moi","ten":"Phe bản vẽ","x":195,"y":478,"w":195,"h":184,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":"#7e1812 92%"},
+  {"s":"#ct2 > p","ten":"Đoạn giải thích, dải đáy","x":0,"y":662,"w":390,"h":182,"phong":"Hanken Grotesk","co_chu":17,"dam":500,"dong":27.2,"mau":"#f4e8cf","nen":"#060708 88%"}
+ ],
+ "MH-01-chung-ta-3-may": [
+  {"s":"#ct3 blockquote","ten":"Câu thoại, Anton","x":51,"y":174,"w":602,"h":357,"phong":"Anton","co_chu":57.6,"dam":400,"dong":71.4,"mau":"#f4e8cf","nen":""},
+  {"s":"#ct3 p","ten":"Người nói","x":51,"y":555,"w":602,"h":27,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#e4dccb","nen":""},
+  {"s":"#ct3 .di","ten":"Đường dẫn sang Đối chiếu","x":51,"y":582,"w":319,"h":44,"phong":"Hanken Grotesk","co_chu":17,"dam":600,"dong":27.2,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-01-chung-ta-3-dt": [
+  {"s":"#ct3 blockquote","ten":"Câu thoại, Anton","x":20,"y":490,"w":350,"h":208,"phong":"Anton","co_chu":33.5,"dam":400,"dong":41.6,"mau":"#f4e8cf","nen":""},
+  {"s":"#ct3 p","ten":"Người nói","x":20,"y":722,"w":350,"h":27,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#e4dccb","nen":""},
+  {"s":"#ct3 .di","ten":"Đường dẫn sang Đối chiếu","x":20,"y":749,"w":319,"h":44,"phong":"Hanken Grotesk","co_chu":17,"dam":600,"dong":27.2,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-01-chuong-trinh-may": [
+  {"s":"#chuong-trinh h2","ten":"Tiêu đề","x":80,"y":90,"w":1120,"h":70,"phong":"Literata","co_chu":64,"dam":400,"dong":70.4,"mau":"#f3e3c6","nen":""},
+  {"s":".tiet","ten":"Một mục, cả hàng bấm được","x":80,"y":301,"w":1120,"h":155,"phong":"Literata","co_chu":17,"dam":400,"dong":27.2,"mau":"#f3e3c6","nen":""},
+  {"s":".tiet strong","ten":"Tên trang","x":80,"y":327,"w":191,"h":42,"phong":"Literata","co_chu":33.3,"dam":500,"dong":41.6,"mau":"#f3e3c6","nen":""},
+  {"s":".tiet em","ten":"Việc làm ở trang ấy","x":1075,"y":340,"w":125,"h":27,"phong":"Literata","co_chu":19.6,"dam":400,"dong":27.4,"mau":"#e8c48e","nen":""},
+  {"s":".tiet span","ten":"Mô tả","x":80,"y":375,"w":684,"h":56,"phong":"Literata","co_chu":17.3,"dam":400,"dong":27.7,"mau":"#cbb394","nen":""}
+ ],
+ "MH-01-chuong-trinh-dt": [
+  {"s":"#chuong-trinh h2","ten":"Tiêu đề","x":20,"y":90,"w":350,"h":45,"phong":"Literata","co_chu":40.8,"dam":400,"dong":44.9,"mau":"#f3e3c6","nen":""},
+  {"s":".tiet","ten":"Một mục, cả hàng bấm được","x":20,"y":276,"w":350,"h":197,"phong":"Literata","co_chu":17,"dam":400,"dong":27.2,"mau":"#f3e3c6","nen":""},
+  {"s":".tiet strong","ten":"Tên trang","x":20,"y":329,"w":350,"h":29,"phong":"Literata","co_chu":23,"dam":500,"dong":28.7,"mau":"#f3e3c6","nen":""},
+  {"s":".tiet em","ten":"Việc làm ở trang ấy","x":20,"y":302,"w":350,"h":27,"phong":"Literata","co_chu":19.6,"dam":400,"dong":27.4,"mau":"#e8c48e","nen":""},
+  {"s":".tiet span","ten":"Mô tả","x":20,"y":364,"w":350,"h":83,"phong":"Literata","co_chu":17.3,"dam":400,"dong":27.7,"mau":"#cbb394","nen":""}
+ ],
+ "MH-01-chan-trang-may": [
+  {"s":".cuoi h2","ten":"Tên web","x":44,"y":513,"w":538,"h":34,"phong":"Viaoda Libre","co_chu":27.2,"dam":400,"dong":34,"mau":"#f4e8cf","nen":""},
+  {"s":".cuoi > div","ten":"Tên khóa luận","x":44,"y":513,"w":538,"h":247,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#cdbfa6","nen":""},
+  {"s":".cuoi ul","ten":"Các trang","x":658,"y":513,"w":251,"h":247,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#cdbfa6","nen":""},
+  {"s":".cuoi ul:last-child","ten":"Các vở","x":986,"y":513,"w":251,"h":247,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#cdbfa6","nen":""}
+ ],
+ "MH-01-chan-trang-dt": [
+  {"s":".cuoi h2","ten":"Tên web","x":20,"y":335,"w":350,"h":34,"phong":"Viaoda Libre","co_chu":27.2,"dam":400,"dong":34,"mau":"#f4e8cf","nen":""},
+  {"s":".cuoi > div","ten":"Tên khóa luận","x":20,"y":335,"w":350,"h":182,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#cdbfa6","nen":""},
+  {"s":".cuoi ul","ten":"Các trang","x":20,"y":557,"w":159,"h":247,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#cdbfa6","nen":""},
+  {"s":".cuoi ul:last-child","ten":"Các vở","x":211,"y":557,"w":159,"h":247,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#cdbfa6","nen":""}
+ ],
+ "MH-02-dau-may": [
+  {"s":".tk-dau h1","ten":"Tên trang","x":44,"y":150,"w":671,"h":102,"phong":"Literata","co_chu":102.4,"dam":500,"dong":102.4,"mau":"#f4e8cf","nen":""},
+  {"s":".tk-dau p","ten":"Lời dẫn","x":758,"y":191,"w":469,"h":61,"phong":"Hanken Grotesk","co_chu":19,"dam":400,"dong":30.5,"mau":"#ddd0b9","nen":""},
+  {"s":".tap","ten":"Một vở, cả hàng bấm được","x":0,"y":308,"w":1280,"h":462,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":"#1a1210"},
+  {"s":".tap-hinh","ten":"Ảnh bìa, đoạn chạy thử khi rê chuột","x":0,"y":308,"w":768,"h":432,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":"#050302"},
+  {"s":".tap-chu h2","ten":"Tên vở và năm","x":812,"y":360,"w":425,"h":92,"phong":"Literata","co_chu":41,"dam":500,"dong":45.9,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-02-dau-bang": [
+  {"s":".tk-dau h1","ten":"Tên trang","x":28,"y":110,"w":764,"h":66,"phong":"Literata","co_chu":65.6,"dam":500,"dong":65.6,"mau":"#f4e8cf","nen":""},
+  {"s":".tk-dau p","ten":"Lời dẫn","x":28,"y":196,"w":469,"h":61,"phong":"Hanken Grotesk","co_chu":19,"dam":400,"dong":30.5,"mau":"#ddd0b9","nen":""},
+  {"s":".tap","ten":"Một vở, cả hàng bấm được","x":0,"y":313,"w":820,"h":747,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":"#1a1210"},
+  {"s":".tap-hinh","ten":"Ảnh bìa, đoạn chạy thử khi rê chuột","x":0,"y":313,"w":820,"h":461,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":"#050302"},
+  {"s":".tap-chu h2","ten":"Tên vở và năm","x":28,"y":807,"w":764,"h":36,"phong":"Literata","co_chu":32.3,"dam":500,"dong":36.2,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-02-dau-dt": [
+  {"s":".tk-dau h1","ten":"Tên trang","x":20,"y":110,"w":350,"h":48,"phong":"Literata","co_chu":47.6,"dam":500,"dong":47.6,"mau":"#f4e8cf","nen":""},
+  {"s":".tk-dau p","ten":"Lời dẫn","x":20,"y":178,"w":350,"h":91,"phong":"Hanken Grotesk","co_chu":19,"dam":400,"dong":30.5,"mau":"#ddd0b9","nen":""},
+  {"s":".tap","ten":"Một vở, cả hàng bấm được","x":0,"y":325,"w":390,"h":609,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":"#1a1210"},
+  {"s":".tap-hinh","ten":"Ảnh bìa, đoạn chạy thử khi rê chuột","x":0,"y":325,"w":390,"h":219,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":"#050302"},
+  {"s":".tap-chu h2","ten":"Tên vở và năm","x":20,"y":572,"w":350,"h":36,"phong":"Literata","co_chu":32.3,"dam":500,"dong":36.2,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-02-doi-ben-may": [
+  {"s":".tap:nth-child(2) .tap-hinh","ten":"Hình sang phải","x":512,"y":40,"w":768,"h":432,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":"#050302"},
+  {"s":".tap:nth-child(2) .tap-chu h2","ten":"Tên vở","x":44,"y":99,"w":425,"h":46,"phong":"Literata","co_chu":41,"dam":500,"dong":45.9,"mau":"#f4e8cf","nen":""},
+  {"s":".tap:nth-child(2) blockquote","ten":"Câu tiêu biểu","x":44,"y":291,"w":425,"h":59,"phong":"Literata","co_chu":19,"dam":400,"dong":29.5,"mau":"#f4e8cf","nen":""},
+  {"s":".tap:nth-child(2) .di","ten":"Lời mời","x":44,"y":369,"w":425,"h":44,"phong":"Hanken Grotesk","co_chu":17,"dam":600,"dong":27.2,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-03-trich-dien-may": [
+  {"s":".vo-trailer .man-khung","ten":"Khung trích diễn","x":0,"y":0,"w":1280,"h":720,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":"#050302"},
+  {"s":".vo-trailer .man-lon span","ten":"Nút Xem diễn","x":568,"y":332,"w":144,"h":55,"phong":"Hanken Grotesk","co_chu":17,"dam":700,"dong":27.2,"mau":"#1a0d05","nen":"#f4e8cf"},
+  {"s":".vo-trailer .man-dk","ten":"Thanh điều khiển","x":0,"y":720,"w":1280,"h":48,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-03-trich-dien-dt": [
+  {"s":".vo-trailer .man-khung","ten":"Khung trích diễn","x":0,"y":0,"w":390,"h":488,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":"#050302"},
+  {"s":".vo-trailer .man-lon span","ten":"Nút Xem diễn","x":123,"y":216,"w":144,"h":55,"phong":"Hanken Grotesk","co_chu":17,"dam":700,"dong":27.2,"mau":"#1a0d05","nen":"#f4e8cf"},
+  {"s":".vo-trailer .man-dk","ten":"Thanh điều khiển","x":0,"y":488,"w":390,"h":96,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-03-ten-vo-may": [
+  {"s":".vo-ten h1","ten":"Tên vở và năm","x":44,"y":66,"w":671,"h":85,"phong":"Literata","co_chu":81.9,"dam":500,"dong":85.2,"mau":"#f4e8cf","nen":""},
+  {"s":".vo-ten p","ten":"Tóm tắt","x":758,"y":60,"w":479,"h":91,"phong":"Hanken Grotesk","co_chu":19,"dam":400,"dong":30.5,"mau":"#ddd0b9","nen":""},
+  {"s":".vo-cau","ten":"Câu tiêu biểu","x":0,"y":191,"w":640,"h":250,"phong":"Literata","co_chu":32,"dam":400,"dong":43.2,"mau":"#f0c98a","nen":""}
+ ],
+ "MH-03-ten-vo-dt": [
+  {"s":".vo-ten h1","ten":"Tên vở và năm","x":20,"y":60,"w":350,"h":42,"phong":"Literata","co_chu":40.8,"dam":500,"dong":42.4,"mau":"#f4e8cf","nen":""},
+  {"s":".vo-ten p","ten":"Tóm tắt","x":20,"y":122,"w":350,"h":152,"phong":"Hanken Grotesk","co_chu":19,"dam":400,"dong":30.5,"mau":"#ddd0b9","nen":""},
+  {"s":".vo-cau","ten":"Câu tiêu biểu","x":0,"y":314,"w":390,"h":216,"phong":"Literata","co_chu":23.8,"dam":400,"dong":32.1,"mau":"#f0c98a","nen":""}
+ ],
+ "MH-03-canh-may": [
+  {"s":".vo-trang h2","ten":"Tên cảnh","x":44,"y":71,"w":412,"h":25,"phong":"Cousine","co_chu":17.9,"dam":700,"dong":25,"mau":"#a6342b","nen":""},
+  {"s":".vo-trang .chi","ten":"Chỉ dẫn sân khấu","x":78,"y":200,"w":343,"h":236,"phong":"Cousine","co_chu":17.3,"dam":400,"dong":29.5,"mau":"#5d544a","nen":""},
+  {"s":".vo-trang .y","ten":"Ý nghĩa","x":44,"y":464,"w":412,"h":103,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#1f1a16","nen":""},
+  {"s":".vo-canh .man-khung","ten":"Khung diễn","x":543,"y":71,"w":694,"h":390,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":"#050302"},
+  {"s":".vo-canh .man-goc","ten":"Ba góc nhìn","x":543,"y":509,"w":694,"h":46,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".vo-canh .man-moc","ten":"Các mốc","x":543,"y":569,"w":694,"h":124,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-03-canh-dt": [
+  {"s":".vo-trang h2","ten":"Tên cảnh","x":20,"y":45,"w":350,"h":25,"phong":"Cousine","co_chu":17.9,"dam":700,"dong":25,"mau":"#a6342b","nen":""},
+  {"s":".vo-trang .chi","ten":"Chỉ dẫn sân khấu","x":55,"y":174,"w":281,"h":295,"phong":"Cousine","co_chu":17.3,"dam":400,"dong":29.5,"mau":"#5d544a","nen":""},
+  {"s":".vo-trang .y","ten":"Ý nghĩa","x":20,"y":496,"w":350,"h":130,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#1f1a16","nen":""},
+  {"s":".vo-canh .man-khung","ten":"Khung diễn","x":0,"y":671,"w":390,"h":293,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":"#050302"},
+  {"s":".vo-canh .man-goc","ten":"Ba góc nhìn","x":0,"y":1060,"w":390,"h":46,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".vo-canh .man-moc","ten":"Các mốc","x":0,"y":1120,"w":390,"h":205,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-03-khong-co-may": [
+  {"s":".trong","ten":"Lời báo","x":0,"y":0,"w":1280,"h":524,"phong":"Hanken Grotesk","co_chu":19.6,"dam":400,"dong":31.3,"mau":"#f4e8cf","nen":""},
+  {"s":".trong .di","ten":"Đường về","x":676,"y":240,"w":130,"h":44,"phong":"Hanken Grotesk","co_chu":19.6,"dam":600,"dong":31.3,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-04-dau-may": [
+  {"s":".dc-dau h1","ten":"Tên trang, chữ trên giấy","x":44,"y":150,"w":1193,"h":91,"phong":"Cousine","co_chu":84.5,"dam":700,"dong":91.2,"mau":"#1f1a16","nen":""},
+  {"s":".dc-dau > p","ten":"Lời dẫn","x":44,"y":268,"w":640,"h":91,"phong":"Hanken Grotesk","co_chu":19,"dam":400,"dong":30.5,"mau":"#1f1a16","nen":""},
+  {"s":".vo-chon","ten":"Chọn vở","x":44,"y":411,"w":1193,"h":65,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#1f1a16","nen":""},
+  {"s":".vo-dau h2","ten":"Tên lớp kịch","x":44,"y":545,"w":575,"h":49,"phong":"Literata","co_chu":41,"dam":400,"dong":49.2,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-04-dau-bang": [
+  {"s":".dc-dau h1","ten":"Tên trang, chữ trên giấy","x":28,"y":110,"w":764,"h":58,"phong":"Cousine","co_chu":54.1,"dam":700,"dong":58.4,"mau":"#1f1a16","nen":""},
+  {"s":".dc-dau > p","ten":"Lời dẫn","x":28,"y":196,"w":640,"h":91,"phong":"Hanken Grotesk","co_chu":19,"dam":400,"dong":30.5,"mau":"#1f1a16","nen":""},
+  {"s":".vo-chon","ten":"Chọn vở","x":28,"y":338,"w":764,"h":83,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#1f1a16","nen":""},
+  {"s":".vo-dau h2","ten":"Tên lớp kịch","x":28,"y":485,"w":764,"h":35,"phong":"Literata","co_chu":28.9,"dam":400,"dong":34.7,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-04-dau-dt": [
+  {"s":".dc-dau h1","ten":"Tên trang, chữ trên giấy","x":20,"y":110,"w":350,"h":84,"phong":"Cousine","co_chu":39.1,"dam":700,"dong":42.2,"mau":"#1f1a16","nen":""},
+  {"s":".dc-dau > p","ten":"Lời dẫn","x":20,"y":222,"w":350,"h":152,"phong":"Hanken Grotesk","co_chu":19,"dam":400,"dong":30.5,"mau":"#1f1a16","nen":""},
+  {"s":".vo-chon","ten":"Chọn vở","x":20,"y":425,"w":350,"h":113,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#1f1a16","nen":""},
+  {"s":".vo-dau h2","ten":"Tên lớp kịch","x":20,"y":602,"w":350,"h":35,"phong":"Literata","co_chu":28.9,"dam":400,"dong":34.7,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-04-doan-may": [
+  {"s":"#coi-nho-1 .kep h3","ten":"Tên đoạn","x":44,"y":91,"w":412,"h":25,"phong":"Cousine","co_chu":17.9,"dam":700,"dong":25,"mau":"#a6342b","nen":""},
+  {"s":"#coi-nho-1 .chi","ten":"Trích kịch bản","x":44,"y":201,"w":412,"h":221,"phong":"Cousine","co_chu":18,"dam":400,"dong":31.5,"mau":"#51483d","nen":""},
+  {"s":"#coi-nho-1 .doc-xem","ten":"Khi đọc trên trang giấy","x":44,"y":466,"w":412,"h":137,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#1f1a16","nen":""},
+  {"s":"#coi-nho-1 .man-khung","ten":"Khung diễn","x":543,"y":85,"w":694,"h":390,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":"#050302"},
+  {"s":"#coi-nho-1 .man-dk","ten":"Diễn, tua, giờ, tiếng","x":543,"y":475,"w":694,"h":48,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":"#coi-nho-1 .man-goc","ten":"Ba góc nhìn","x":543,"y":523,"w":694,"h":46,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":"#coi-nho-1 .man-moc","ten":"Các mốc","x":543,"y":583,"w":694,"h":124,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-04-doan-dt": [
+  {"s":"#coi-nho-1 .kep h3","ten":"Tên đoạn","x":20,"y":49,"w":350,"h":25,"phong":"Cousine","co_chu":17.9,"dam":700,"dong":25,"mau":"#a6342b","nen":""},
+  {"s":"#coi-nho-1 .chi","ten":"Trích kịch bản","x":20,"y":160,"w":350,"h":252,"phong":"Cousine","co_chu":18,"dam":400,"dong":31.5,"mau":"#51483d","nen":""},
+  {"s":"#coi-nho-1 .doc-xem","ten":"Khi đọc trên trang giấy","x":20,"y":456,"w":350,"h":137,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#1f1a16","nen":""},
+  {"s":"#coi-nho-1 .man-khung","ten":"Khung diễn","x":0,"y":658,"w":390,"h":293,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":"#050302"},
+  {"s":"#coi-nho-1 .man-dk","ten":"Diễn, tua, giờ, tiếng","x":0,"y":950,"w":390,"h":96,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":"#coi-nho-1 .man-goc","ten":"Ba góc nhìn","x":0,"y":1046,"w":390,"h":46,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":"#coi-nho-1 .man-moc","ten":"Các mốc","x":0,"y":1106,"w":390,"h":205,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-04-dang-dien-may": [
+  {"s":"#coi-nho-1 .san-3d","ten":"Hình 3D","x":543,"y":85,"w":694,"h":390,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":"#coi-nho-1 .man-nhan","ten":"Lớp tên nhân vật","x":543,"y":85,"w":694,"h":390,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":"#coi-nho-1 .man-keo","ten":"Thanh tua","x":637,"y":475,"w":283,"h":48,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":"#coi-nho-1 .man-goc [aria-pressed=true]","ten":"Góc đang chọn","x":775,"y":523,"w":230,"h":46,"phong":"Hanken Grotesk","co_chu":17,"dam":600,"dong":27.2,"mau":"#1a0d05","nen":"#f4e8cf"}
+ ],
+ "MH-05-am-may": [
+  {"s":"#lab","ten":"Cảnh 3D","x":0,"y":0,"w":1280,"h":800,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":"#cau","ten":"Câu thoại, phông theo vở","x":0,"y":367,"w":1280,"h":278,"phong":"Imbue","co_chu":64,"dam":320,"dong":69.1,"mau":"#f4e8cf","nen":""},
+  {"s":".ban-den fieldset","ten":"Chọn câu thoại","x":44,"y":651,"w":231,"h":123,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".kinh","ten":"Ba kính màu","x":326,"y":651,"w":324,"h":114,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".nhan","ten":"Lời giải thích","x":701,"y":651,"w":536,"h":119,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-05-am-bang": [
+  {"s":"#lab","ten":"Cảnh 3D","x":0,"y":0,"w":820,"h":732,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":"#cau","ten":"Câu thoại, phông theo vở","x":0,"y":543,"w":820,"h":223,"phong":"Imbue","co_chu":41,"dam":320,"dong":44.3,"mau":"#f4e8cf","nen":""},
+  {"s":".ban-den fieldset","ten":"Chọn câu thoại","x":28,"y":772,"w":764,"h":123,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".kinh","ten":"Ba kính màu","x":28,"y":911,"w":764,"h":108,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".nhan","ten":"Lời giải thích","x":28,"y":1035,"w":590,"h":119,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-05-am-dt": [
+  {"s":"#lab","ten":"Cảnh 3D","x":0,"y":0,"w":390,"h":523,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":"#cau","ten":"Câu thoại, phông theo vở","x":0,"y":287,"w":390,"h":225,"phong":"Imbue","co_chu":37.4,"dam":320,"dong":40.4,"mau":"#f4e8cf","nen":""},
+  {"s":".ban-den fieldset","ten":"Chọn câu thoại","x":20,"y":518,"w":350,"h":123,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".kinh","ten":"Ba kính màu","x":20,"y":657,"w":350,"h":130,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".nhan","ten":"Lời giải thích","x":20,"y":803,"w":350,"h":119,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-05-kich-tinh-may": [
+  {"s":"#cau","ten":"Câu thoại chuyển sang Anton","x":0,"y":398,"w":1280,"h":246,"phong":"Anton","co_chu":42.2,"dam":400,"dong":53.2,"mau":"#f4e8cf","nen":""},
+  {"s":".kinh","ten":"Kính đỏ được chọn","x":326,"y":651,"w":324,"h":114,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".nhan","ten":"Lời giải thích đổi theo","x":701,"y":651,"w":536,"h":119,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-05-hai-thoi-may": [
+  {"s":".hai-thoi h2","ten":"Tiêu đề","x":0,"y":-30,"w":1280,"h":185,"phong":"Hanken Grotesk","co_chu":69.1,"dam":700,"dong":74.6,"mau":"#f4e8cf","nen":"#0b0807"},
+  {"s":".cot .xua","ten":"Thời Đổi Mới, nền nâu","x":0,"y":278,"w":640,"h":222,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".cot .nay","ten":"Hôm nay, nền giấy","x":640,"y":278,"w":640,"h":222,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#1f1a16","nen":""},
+  {"s":".cot h4","ten":"Nhãn nằm trên đường chia","x":564,"y":533,"w":152,"h":41,"phong":"Hanken Grotesk","co_chu":17,"dam":700,"dong":27.2,"mau":"#ffffff","nen":"#b3202a"}
+ ],
+ "MH-05-hai-thoi-dt": [
+  {"s":".hai-thoi h2","ten":"Tiêu đề","x":0,"y":-30,"w":390,"h":112,"phong":"Hanken Grotesk","co_chu":37.4,"dam":700,"dong":40.4,"mau":"#f4e8cf","nen":"#0b0807"},
+  {"s":".cot .xua","ten":"Thời Đổi Mới, nền nâu","x":0,"y":266,"w":195,"h":403,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".cot .nay","ten":"Hôm nay, nền giấy","x":195,"y":266,"w":195,"h":403,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#1f1a16","nen":""},
+  {"s":".cot h4","ten":"Nhãn nằm trên đường chia","x":119,"y":703,"w":152,"h":41,"phong":"Hanken Grotesk","co_chu":17,"dam":700,"dong":27.2,"mau":"#ffffff","nen":"#b3202a"}
+ ],
+ "MH-06-chuyen-luan-may": [
+  {"s":".muc","ten":"Mục lục bên, đứng yên khi cuộn","x":44,"y":150,"w":180,"h":298,"phong":"Hanken Grotesk","co_chu":17,"dam":500,"dong":23.8,"mau":"#221d18","nen":""},
+  {"s":".luan h1","ten":"Tiêu đề","x":288,"y":150,"w":748,"h":183,"phong":"Literata","co_chu":52.5,"dam":500,"dong":60.9,"mau":"#221d18","nen":""},
+  {"s":".luan .dan","ten":"Đoạn dẫn","x":288,"y":377,"w":748,"h":222,"phong":"Literata","co_chu":21.8,"dam":400,"dong":37,"mau":"#221d18","nen":""}
+ ],
+ "MH-06-chuyen-luan-bang": [
+  {"s":".muc","ten":"Mục lục bên, đứng yên khi cuộn","co":true,"an":true},
+  {"s":".luan h1","ten":"Tiêu đề","x":28,"y":110,"w":764,"h":79,"phong":"Literata","co_chu":34,"dam":500,"dong":39.4,"mau":"#221d18","nen":""},
+  {"s":".luan .dan","ten":"Đoạn dẫn","x":28,"y":233,"w":764,"h":185,"phong":"Literata","co_chu":21.8,"dam":400,"dong":37,"mau":"#221d18","nen":""}
+ ],
+ "MH-06-chuyen-luan-dt": [
+  {"s":".muc","ten":"Mục lục bên, đứng yên khi cuộn","co":true,"an":true},
+  {"s":".luan h1","ten":"Tiêu đề","x":20,"y":110,"w":350,"h":158,"phong":"Literata","co_chu":34,"dam":500,"dong":39.4,"mau":"#221d18","nen":""},
+  {"s":".luan .dan","ten":"Đoạn dẫn","x":20,"y":312,"w":350,"h":444,"phong":"Literata","co_chu":21.8,"dam":400,"dong":37,"mau":"#221d18","nen":""}
+ ],
+ "MH-06-ho-so-may": [
+  {"s":".nb h2","ten":"Tiêu đề","x":44,"y":91,"w":180,"h":945,"phong":"Literata","co_chu":43.5,"dam":500,"dong":52.2,"mau":"#221d18","nen":""},
+  {"s":".nb li","ten":"Một mốc","x":288,"y":91,"w":748,"h":83,"phong":"Literata","co_chu":19.1,"dam":400,"dong":33.5,"mau":"#221d18","nen":""},
+  {"s":".nb b","ten":"Năm","x":288,"y":91,"w":109,"h":35,"phong":"Literata","co_chu":28.9,"dam":500,"dong":34.7,"mau":"#9b1c22","nen":""},
+  {"s":".nb li a","ten":"Nguồn","x":396,"y":103,"w":606,"h":53,"phong":"Hanken Grotesk","co_chu":17,"dam":500,"dong":27.2,"mau":"#695f53","nen":""}
+ ],
+ "MH-06-ho-so-dt": [
+  {"s":".nb h2","ten":"Tiêu đề","x":20,"y":73,"w":350,"h":37,"phong":"Literata","co_chu":30.6,"dam":500,"dong":36.7,"mau":"#221d18","nen":""},
+  {"s":".nb li","ten":"Một mốc","x":20,"y":133,"w":350,"h":109,"phong":"Literata","co_chu":19.1,"dam":400,"dong":33.5,"mau":"#221d18","nen":""},
+  {"s":".nb b","ten":"Năm","x":20,"y":133,"w":82,"h":29,"phong":"Literata","co_chu":23.8,"dam":500,"dong":28.6,"mau":"#9b1c22","nen":""},
+  {"s":".nb li a","ten":"Nguồn","x":102,"y":171,"w":249,"h":53,"phong":"Hanken Grotesk","co_chu":17,"dam":500,"dong":27.2,"mau":"#695f53","nen":""}
+ ],
+ "MH-06-kho-may": [
+  {"s":".kho h2","ten":"Tiêu đề","x":44,"y":90,"w":1193,"h":52,"phong":"Literata","co_chu":43.5,"dam":500,"dong":52.2,"mau":"#221d18","nen":""},
+  {"s":".loc","ten":"Bộ lọc","x":44,"y":169,"w":1193,"h":44,"phong":"Literata","co_chu":19.1,"dam":400,"dong":33.5,"mau":"#221d18","nen":""},
+  {"s":".kho li a","ten":"Một hồ sơ, cả hàng bấm được","x":44,"y":235,"w":1193,"h":103,"phong":"Literata","co_chu":19.1,"dam":400,"dong":33.5,"mau":"#221d18","nen":""}
+ ],
+ "MH-06-kho-dt": [
+  {"s":".kho h2","ten":"Tiêu đề","x":20,"y":90,"w":350,"h":37,"phong":"Literata","co_chu":30.6,"dam":500,"dong":36.7,"mau":"#221d18","nen":""},
+  {"s":".loc","ten":"Bộ lọc","x":20,"y":154,"w":350,"h":92,"phong":"Literata","co_chu":19.1,"dam":400,"dong":33.5,"mau":"#221d18","nen":""},
+  {"s":".kho li a","ten":"Một hồ sơ, cả hàng bấm được","x":20,"y":269,"w":350,"h":223,"phong":"Literata","co_chu":19.1,"dam":400,"dong":33.5,"mau":"#221d18","nen":""}
+ ],
+ "MH-07-dau-may": [
+  {"s":".ts-dau h1","ten":"Tên trang","x":522,"y":273,"w":714,"h":152,"phong":"Literata","co_chu":71.7,"dam":500,"dong":76,"mau":"#f4e8cf","nen":""},
+  {"s":".ts-dau p","ten":"Lời dẫn","x":522,"y":449,"w":576,"h":91,"phong":"Hanken Grotesk","co_chu":19,"dam":400,"dong":30.5,"mau":"#e6d9c1","nen":""}
+ ],
+ "MH-07-dau-dt": [
+  {"s":".ts-dau h1","ten":"Tên trang","x":20,"y":416,"w":350,"h":90,"phong":"Literata","co_chu":42.5,"dam":500,"dong":45.1,"mau":"#f4e8cf","nen":""},
+  {"s":".ts-dau p","ten":"Lời dẫn","x":20,"y":529,"w":350,"h":152,"phong":"Hanken Grotesk","co_chu":19,"dam":400,"dong":30.5,"mau":"#e6d9c1","nen":""}
+ ],
+ "MH-07-tim-may": [
+  {"s":".so-muc","ten":"Các đoạn theo vở","x":0,"y":0,"w":1280,"h":125,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".so-che","ten":"Hai cách xem","x":0,"y":125,"w":1280,"h":56,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".tr-giay","ten":"Trang trái: kịch bản","x":0,"y":181,"w":640,"h":801,"phong":"Cousine","co_chu":17,"dam":400,"dong":27.2,"mau":"#1f1a16","nen":""},
+  {"s":".tr-san","ten":"Trang phải: sân khấu","x":640,"y":181,"w":640,"h":801,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".tr-san .but","ten":"Một chi tiết để đánh dấu","x":684,"y":585,"w":553,"h":97,"phong":"Hanken Grotesk","co_chu":18.7,"dam":400,"dong":29.9,"mau":"#f4e8cf","nen":""},
+  {"s":".so-chan","ten":"Lời nhắc và nút Kiểm tra","x":0,"y":982,"w":1280,"h":171,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":"#14100e"}
+ ],
+ "MH-07-tim-bang": [
+  {"s":".so-muc","ten":"Các đoạn theo vở","x":0,"y":0,"w":820,"h":230,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".so-che","ten":"Hai cách xem","x":0,"y":230,"w":820,"h":56,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".tr-giay","ten":"Trang trái: kịch bản","x":0,"y":286,"w":820,"h":415,"phong":"Cousine","co_chu":17,"dam":400,"dong":27.2,"mau":"#1f1a16","nen":"#ece6d8"},
+  {"s":".tr-san","ten":"Trang phải: sân khấu","x":0,"y":701,"w":820,"h":772,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".tr-san .but","ten":"Một chi tiết để đánh dấu","x":28,"y":1185,"w":764,"h":67,"phong":"Hanken Grotesk","co_chu":18.7,"dam":400,"dong":29.9,"mau":"#f4e8cf","nen":""},
+  {"s":".so-chan","ten":"Lời nhắc và nút Kiểm tra","x":0,"y":1473,"w":820,"h":141,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":"#14100e"}
+ ],
+ "MH-07-tim-dt": [
+  {"s":".so-muc","ten":"Các đoạn theo vở","x":0,"y":0,"w":390,"h":324,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".so-che","ten":"Hai cách xem","x":0,"y":324,"w":390,"h":78,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".tr-giay","ten":"Trang trái: kịch bản","x":0,"y":403,"w":390,"h":538,"phong":"Cousine","co_chu":17,"dam":400,"dong":27.2,"mau":"#1f1a16","nen":"#ece6d8"},
+  {"s":".tr-san","ten":"Trang phải: sân khấu","x":0,"y":940,"w":390,"h":724,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".tr-san .but","ten":"Một chi tiết để đánh dấu","x":20,"y":1227,"w":350,"h":97,"phong":"Hanken Grotesk","co_chu":18.7,"dam":400,"dong":29.9,"mau":"#f4e8cf","nen":""},
+  {"s":".so-chan","ten":"Lời nhắc và nút Kiểm tra","x":0,"y":1664,"w":390,"h":216,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":"#14100e"}
+ ],
+ "MH-07-da-cham-may": [
+  {"s":".tr-san .but.dung","ten":"Chi tiết đúng, có chữ giải thích","x":684,"y":90,"w":553,"h":130,"phong":"Hanken Grotesk","co_chu":18.7,"dam":400,"dong":29.9,"mau":"#f4e8cf","nen":""},
+  {"s":"#so-tin","ten":"Điểm","x":44,"y":660,"w":167,"h":27,"phong":"Hanken Grotesk","co_chu":17,"dam":500,"dong":27.2,"mau":"#ddd0b9","nen":""},
+  {"s":"#so-nut","ten":"Xem đáp án, Làm lại","x":895,"y":647,"w":341,"h":53,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":"#bao","ten":"Báo vừa đóng dấu","x":433,"y":84,"w":415,"h":51,"phong":"Hanken Grotesk","co_chu":17,"dam":600,"dong":27.2,"mau":"#1f1a16","nen":"#f4e8cf"}
+ ],
+ "MH-07-dap-an-may": [
+  {"s":".dong","ten":"Một cặp chi tiết","x":0,"y":468,"w":1280,"h":106,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".dau-but","ten":"Nhãn Giữ, Đổi, Cắt, Thêm","x":603,"y":486,"w":74,"h":37,"phong":"Hanken Grotesk","co_chu":17,"dam":700,"dong":27.2,"mau":"#ffffff","nen":"#8d5a0c"},
+  {"s":".dong .kich","ten":"Kịch bản","x":0,"y":468,"w":640,"h":106,"phong":"Cousine","co_chu":18,"dam":400,"dong":30.6,"mau":"#1f1a16","nen":""},
+  {"s":".dong .dien","ten":"Sân khấu","x":640,"y":468,"w":640,"h":106,"phong":"Hanken Grotesk","co_chu":18.7,"dam":400,"dong":29.9,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-07-dap-an-dt": [
+  {"s":".dong","ten":"Một cặp chi tiết","x":0,"y":373,"w":390,"h":283,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".dau-but","ten":"Nhãn Giữ, Đổi, Cắt, Thêm","x":20,"y":391,"w":74,"h":37,"phong":"Hanken Grotesk","co_chu":17,"dam":700,"dong":27.2,"mau":"#ffffff","nen":"#8d5a0c"},
+  {"s":".dong .kich","ten":"Kịch bản","x":0,"y":373,"w":390,"h":141,"phong":"Cousine","co_chu":18,"dam":400,"dong":30.6,"mau":"#1f1a16","nen":"#ece6d8"},
+  {"s":".dong .dien","ten":"Sân khấu","x":0,"y":515,"w":390,"h":142,"phong":"Hanken Grotesk","co_chu":18.7,"dam":400,"dong":29.9,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-07-chep-may": [
+  {"s":".chep-dau h2","ten":"Tiêu đề","x":44,"y":100,"w":448,"h":53,"phong":"Literata","co_chu":46.1,"dam":500,"dong":53,"mau":"#26180f","nen":""},
+  {"s":"#c-ten","ten":"Tên đoạn","x":535,"y":135,"w":701,"h":53,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#26180f","nen":"#fffaf0"},
+  {"s":".loai","ten":"Bốn loại thay đổi","x":535,"y":253,"w":701,"h":48,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#26180f","nen":""},
+  {"s":".hai","ten":"Hai ô chữ","x":535,"y":328,"w":701,"h":178,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#26180f","nen":""},
+  {"s":"#chep-dong .chinh","ten":"Ghi vào sổ","x":535,"y":621,"w":137,"h":53,"phong":"Hanken Grotesk","co_chu":17,"dam":700,"dong":27.2,"mau":"#ffffff","nen":"#8b1a21"},
+  {"s":".dan","ten":"Dán cả bảng","x":535,"y":710,"w":701,"h":58,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#26180f","nen":""}
+ ],
+ "MH-07-chep-dt": [
+  {"s":".chep-dau h2","ten":"Tiêu đề","x":20,"y":70,"w":350,"h":37,"phong":"Literata","co_chu":32.3,"dam":500,"dong":37.1,"mau":"#26180f","nen":""},
+  {"s":"#c-ten","ten":"Tên đoạn","x":20,"y":302,"w":350,"h":53,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#26180f","nen":"#fffaf0"},
+  {"s":".loai","ten":"Bốn loại thay đổi","x":20,"y":419,"w":350,"h":48,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#26180f","nen":""},
+  {"s":".hai","ten":"Hai ô chữ","x":20,"y":495,"w":350,"h":355,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#26180f","nen":""},
+  {"s":"#chep-dong .chinh","ten":"Ghi vào sổ","x":20,"y":965,"w":137,"h":53,"phong":"Hanken Grotesk","co_chu":17,"dam":700,"dong":27.2,"mau":"#ffffff","nen":"#8b1a21"},
+  {"s":".dan","ten":"Dán cả bảng","x":20,"y":1054,"w":350,"h":58,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#26180f","nen":""}
+ ],
+ "MH-07-trac-nghiem-may": [
+  {"s":".hoi h2","ten":"Tiêu đề","x":44,"y":24,"w":1193,"h":66,"phong":"Literata","co_chu":58.9,"dam":500,"dong":65.9,"mau":"#f4e8cf","nen":""},
+  {"s":"#cau h3","ten":"Câu hỏi","x":190,"y":221,"w":900,"h":45,"phong":"Literata","co_chu":32,"dam":400,"dong":44.8,"mau":"#f4e8cf","nen":""},
+  {"s":".lua","ten":"Ba lựa chọn","x":190,"y":296,"w":900,"h":84,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".den","ten":"Năm đèn chân sân khấu","x":44,"y":700,"w":1193,"h":58,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-07-trac-nghiem-dt": [
+  {"s":".hoi h2","ten":"Tiêu đề","x":20,"y":24,"w":350,"h":76,"phong":"Literata","co_chu":34,"dam":500,"dong":38.1,"mau":"#f4e8cf","nen":""},
+  {"s":"#cau h3","ten":"Câu hỏi","x":20,"y":238,"w":350,"h":67,"phong":"Literata","co_chu":23.8,"dam":400,"dong":33.3,"mau":"#f4e8cf","nen":""},
+  {"s":".lua","ten":"Ba lựa chọn","x":20,"y":335,"w":350,"h":203,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".den","ten":"Năm đèn chân sân khấu","x":20,"y":785,"w":350,"h":58,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-07-da-tra-loi-may": [
+  {"s":".lua .dung","ten":"Đáp án đúng","x":493,"y":296,"w":295,"h":84,"phong":"Hanken Grotesk","co_chu":19,"dam":600,"dong":30.5,"mau":"#2a1206","nen":"#f0c070"},
+  {"s":".lua .mo","ten":"Lựa chọn còn lại","x":190,"y":296,"w":295,"h":84,"phong":"Hanken Grotesk","co_chu":19,"dam":600,"dong":30.5,"mau":"#b99a8c","nen":"#3b1015"},
+  {"s":".giai","ten":"Giải thích và nguồn","x":354,"y":407,"w":571,"h":27,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#ecdcc4","nen":""},
+  {"s":".den .sang","ten":"Đèn đã sáng","x":278,"y":700,"w":104,"h":58,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""}
+ ],
+ "MH-07-ho-chieu-may": [
+  {"s":".hc-bia","ten":"Bìa","x":44,"y":110,"w":477,"h":464,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".hc-trang","ten":"Trang bên","x":521,"y":110,"w":716,"h":464,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#1f1a16","nen":""},
+  {"s":".hc-trang .co .con-dau","ten":"Dấu đã có","x":605,"y":137,"w":214,"h":147,"phong":"Cousine","co_chu":18,"dam":700,"dong":24.3,"mau":"#8b1a21","nen":""},
+  {"s":".hc-trang li:not(.co) .con-dau","ten":"Ô chờ đóng dấu","x":612,"y":351,"w":200,"h":124,"phong":"Cousine","co_chu":18,"dam":700,"dong":24.3,"mau":"#6b5e4d","nen":""}
+ ],
+ "MH-07-ho-chieu-dt": [
+  {"s":".hc-bia","ten":"Bìa","x":20,"y":70,"w":350,"h":149,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".hc-trang","ten":"Trang bên","x":20,"y":220,"w":350,"h":459,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#1f1a16","nen":""},
+  {"s":".hc-trang .co .con-dau","ten":"Dấu đã có","x":33,"y":231,"w":162,"h":141,"phong":"Cousine","co_chu":17,"dam":700,"dong":23,"mau":"#8b1a21","nen":""},
+  {"s":".hc-trang li:not(.co) .con-dau","ten":"Ô chờ đóng dấu","x":40,"y":464,"w":148,"h":124,"phong":"Cousine","co_chu":17,"dam":700,"dong":23,"mau":"#6b5e4d","nen":""}
+ ],
+ "MH-08-ghe-may": [
+  {"s":".ph-dau h1","ten":"Tên trang","x":44,"y":140,"w":1193,"h":72,"phong":"Literata","co_chu":64,"dam":500,"dong":71.7,"mau":"#f4e8cf","nen":""},
+  {"s":".man-nho","ten":"Rèm thu nhỏ","x":268,"y":319,"w":745,"h":70,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":"#ghe","ten":"61 ghế, 5 hàng","x":186,"y":423,"w":908,"h":272,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".hang label:has(:checked)","ten":"Ghế đã chọn","x":828,"y":528,"w":47,"h":48,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":"#cho","ten":"Chỗ của bạn","x":186,"y":717,"w":908,"h":27,"phong":"Hanken Grotesk","co_chu":17,"dam":600,"dong":27.2,"mau":"#f4dcb4","nen":""}
+ ],
+ "MH-08-ghe-bang": [
+  {"s":".ph-dau h1","ten":"Tên trang","x":28,"y":140,"w":764,"h":46,"phong":"Literata","co_chu":41,"dam":500,"dong":45.9,"mau":"#f4e8cf","nen":""},
+  {"s":".man-nho","ten":"Rèm thu nhỏ","x":87,"y":293,"w":646,"h":70,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":"#ghe","ten":"61 ghế, 5 hàng","x":16,"y":397,"w":788,"h":242,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".hang label:has(:checked)","ten":"Ghế đã chọn","x":575,"y":489,"w":44,"h":45,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":"#cho","ten":"Chỗ của bạn","x":16,"y":661,"w":788,"h":27,"phong":"Hanken Grotesk","co_chu":17,"dam":600,"dong":27.2,"mau":"#f4dcb4","nen":""}
+ ],
+ "MH-08-ghe-dt": [
+  {"s":".ph-dau h1","ten":"Tên trang","x":20,"y":110,"w":350,"h":76,"phong":"Literata","co_chu":34,"dam":500,"dong":38.1,"mau":"#f4e8cf","nen":""},
+  {"s":".man-nho","ten":"Rèm thu nhỏ","x":42,"y":320,"w":307,"h":70,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":"#ghe","ten":"61 ghế, 5 hàng","x":8,"y":424,"w":374,"h":135,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".hang label:has(:checked)","ten":"Ghế đã chọn","x":281,"y":474,"w":24,"h":24,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":"#cho","ten":"Chỗ của bạn","x":8,"y":582,"w":374,"h":27,"phong":"Hanken Grotesk","co_chu":17,"dam":600,"dong":27.2,"mau":"#f4dcb4","nen":""}
+ ],
+ "MH-08-phieu-may": [
+  {"s":".phieu h2","ten":"Tiêu đề","x":247,"y":92,"w":786,"h":46,"phong":"Literata","co_chu":38.4,"dam":500,"dong":46.1,"mau":"#26180f","nen":""},
+  {"s":".phieu .chon","ten":"Một câu chọn","x":247,"y":203,"w":786,"h":49,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#26180f","nen":""},
+  {"s":".phieu .o","ten":"Ô chọn câu thoại","x":247,"y":516,"w":786,"h":85,"phong":"Hanken Grotesk","co_chu":17,"dam":600,"dong":27.2,"mau":"#26180f","nen":""}
+ ],
+ "MH-08-phieu-dt": [
+  {"s":".phieu h2","ten":"Tiêu đề","x":23,"y":48,"w":343,"h":35,"phong":"Literata","co_chu":28.9,"dam":500,"dong":34.7,"mau":"#26180f","nen":""},
+  {"s":".phieu .chon","ten":"Một câu chọn","x":23,"y":147,"w":343,"h":106,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#26180f","nen":""},
+  {"s":".phieu .o","ten":"Ô chọn câu thoại","x":23,"y":747,"w":343,"h":85,"phong":"Hanken Grotesk","co_chu":17,"dam":600,"dong":27.2,"mau":"#26180f","nen":""}
+ ],
+ "MH-08-chua-gui-may": [
+  {"s":".dong-y","ten":"Đồng ý trích dẫn","x":247,"y":60,"w":786,"h":27,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#26180f","nen":""},
+  {"s":".gui","ten":"Nút gửi","x":247,"y":118,"w":157,"h":57,"phong":"Hanken Grotesk","co_chu":17,"dam":700,"dong":27.2,"mau":"#ffffff","nen":"#8b1a21"},
+  {"s":"#tin","ten":"Lời báo","x":247,"y":189,"w":786,"h":27,"phong":"Hanken Grotesk","co_chu":17,"dam":600,"dong":27.2,"mau":"#9b1c22","nen":""},
+  {"s":".cua-ban","ten":"Bài đã viết trên máy này","x":170,"y":348,"w":940,"h":254,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#dcc6ad","nen":""}
+ ],
+ "MH-08-chua-gui-dt": [
+  {"s":".dong-y","ten":"Đồng ý trích dẫn","x":23,"y":60,"w":343,"h":82,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#26180f","nen":""},
+  {"s":".gui","ten":"Nút gửi","x":23,"y":172,"w":157,"h":57,"phong":"Hanken Grotesk","co_chu":17,"dam":700,"dong":27.2,"mau":"#ffffff","nen":"#8b1a21"},
+  {"s":"#tin","ten":"Lời báo","x":23,"y":243,"w":343,"h":82,"phong":"Hanken Grotesk","co_chu":17,"dam":600,"dong":27.2,"mau":"#9b1c22","nen":""},
+  {"s":".cua-ban","ten":"Bài đã viết trên máy này","x":0,"y":383,"w":390,"h":370,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#dcc6ad","nen":""}
+ ],
+ "MH-09-dang-nhap-may": [
+  {"s":"#dang-nhap h1","ten":"Tiêu đề","x":440,"y":270,"w":400,"h":41,"phong":"Literata","co_chu":34,"dam":500,"dong":40.8,"mau":"#221c17","nen":""},
+  {"s":"[name=mk]","ten":"Ô mật khẩu","x":440,"y":370,"w":400,"h":43,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#221c17","nen":"#ffffff"},
+  {"s":"#dang-nhap .chinh","ten":"Nút đăng nhập","x":440,"y":427,"w":400,"h":42,"phong":"Hanken Grotesk","co_chu":17,"dam":600,"dong":27.2,"mau":"#ffffff","nen":"#8f1d25"}
+ ],
+ "MH-09-dang-nhap-dt": [
+  {"s":"#dang-nhap h1","ten":"Tiêu đề","x":20,"y":292,"w":350,"h":41,"phong":"Literata","co_chu":34,"dam":500,"dong":40.8,"mau":"#221c17","nen":""},
+  {"s":"[name=mk]","ten":"Ô mật khẩu","x":20,"y":392,"w":350,"h":43,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#221c17","nen":"#ffffff"},
+  {"s":"#dang-nhap .chinh","ten":"Nút đăng nhập","x":20,"y":449,"w":350,"h":42,"phong":"Hanken Grotesk","co_chu":17,"dam":600,"dong":27.2,"mau":"#ffffff","nen":"#8f1d25"}
+ ],
+ "MH-09-phan-hoi-may": [
+  {"s":"#trong nav","ten":"Ba mục","x":190,"y":10,"w":935,"h":42,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".loc","ten":"Tìm, lọc, xuất Excel","x":24,"y":143,"w":1232,"h":74,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#221c17","nen":""},
+  {"s":".ph-muc","ten":"Một phiếu","x":24,"y":262,"w":1232,"h":271,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#221c17","nen":"#ffffff"},
+  {"s":".loi-ph","ten":"Nội dung","x":45,"y":317,"w":714,"h":28,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":28.1,"mau":"#221c17","nen":""},
+  {"s":".ph-lam","ten":"Ghi chú và thao tác","x":935,"y":317,"w":300,"h":198,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#221c17","nen":""}
+ ],
+ "MH-09-phan-hoi-dt": [
+  {"s":"#trong nav","ten":"Ba mục","x":24,"y":47,"w":342,"h":42,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":""},
+  {"s":".loc","ten":"Tìm, lọc, xuất Excel","x":14,"y":232,"w":362,"h":214,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#221c17","nen":""},
+  {"s":".ph-muc","ten":"Một phiếu","x":14,"y":491,"w":362,"h":519,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#221c17","nen":"#ffffff"},
+  {"s":".loi-ph","ten":"Nội dung","x":35,"y":607,"w":320,"h":84,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":28.1,"mau":"#221c17","nen":""},
+  {"s":".ph-lam","ten":"Ghi chú và thao tác","x":35,"y":793,"w":320,"h":198,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#221c17","nen":""}
+ ],
+ "MH-09-tac-pham-may": [
+  {"s":"#khung h1","ten":"Tiêu đề","x":24,"y":88,"w":1232,"h":39,"phong":"Literata","co_chu":32.3,"dam":500,"dong":38.8,"mau":"#221c17","nen":""},
+  {"s":"#khung .chinh","ten":"Thêm vở mới","x":24,"y":184,"w":129,"h":42,"phong":"Hanken Grotesk","co_chu":17,"dam":600,"dong":27.2,"mau":"#ffffff","nen":"#8f1d25"},
+  {"s":".vo-dong","ten":"Một vở","x":24,"y":244,"w":1232,"h":139,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#221c17","nen":"#ffffff"},
+  {"s":".vo-dong .hang-nut","ten":"Thao tác","x":976,"y":292,"w":267,"h":42,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#221c17","nen":""}
+ ],
+ "MH-09-tac-pham-dt": [
+  {"s":"#khung h1","ten":"Tiêu đề","x":14,"y":177,"w":362,"h":39,"phong":"Literata","co_chu":32.3,"dam":500,"dong":38.8,"mau":"#221c17","nen":""},
+  {"s":"#khung .chinh","ten":"Thêm vở mới","x":14,"y":273,"w":129,"h":42,"phong":"Hanken Grotesk","co_chu":17,"dam":600,"dong":27.2,"mau":"#ffffff","nen":"#8f1d25"},
+  {"s":".vo-dong","ten":"Một vở","x":14,"y":333,"w":362,"h":195,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#221c17","nen":"#ffffff"},
+  {"s":".vo-dong .hang-nut","ten":"Thao tác","x":27,"y":474,"w":336,"h":42,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#221c17","nen":""}
+ ],
+ "MH-09-soan-may": [
+  {"s":".ban-do","ten":"Sơ đồ sàn diễn","x":39,"y":240,"w":542,"h":418,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#221c17","nen":"#2a211b"},
+  {"s":".nv-khoi","ten":"Một nhân vật và các bước","x":39,"y":658,"w":542,"h":232,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#221c17","nen":""},
+  {"s":".xem","ten":"Xem thử 3D, đứng yên khi cuộn","x":626,"y":84,"w":630,"h":512,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#f4e8cf","nen":"#14100e"},
+  {"s":".dinh-luu","ten":"Thanh lưu","x":24,"y":729,"w":1232,"h":71,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#221c17","nen":"#f4f1ea"}
+ ],
+ "MH-09-thong-ke-may": [
+  {"s":".tk-so","ten":"Bốn con số","x":24,"y":143,"w":1232,"h":80,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#221c17","nen":""},
+  {"s":".cot-do","ten":"Biểu đồ thanh","x":24,"y":291,"w":820,"h":62,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#221c17","nen":""}
+ ],
+ "MH-09-thong-ke-dt": [
+  {"s":".tk-so","ten":"Bốn con số","x":14,"y":232,"w":362,"h":169,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#221c17","nen":""},
+  {"s":".cot-do","ten":"Biểu đồ thanh","x":14,"y":470,"w":362,"h":62,"phong":"Hanken Grotesk","co_chu":17,"dam":400,"dong":27.2,"mau":"#221c17","nen":""}
+ ]
+}

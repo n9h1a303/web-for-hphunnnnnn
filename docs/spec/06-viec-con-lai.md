@@ -9,7 +9,7 @@
 | H-03 | Số trang trong bản in của sáu trích đoạn, và nguồn của câu “Những gì cần làm cho cuộc đời và tình yêu…” | `doi-chieu.html`, `phan-hoi.html` |
 | H-04 | Nguồn của nhận định khán giả thập niên 1980 vỗ tay giữa màn | `doi-chieu.html` |
 | H-05 | Đạo diễn bản 2022: Trịnh Mai Nguyên hay Trịnh Mai Nguyễn? | `tu-lieu.html` |
-| H-06 | Duyệt bộ spec này | `docs/spec` |
+| H-06 | Duyệt bộ spec và thiết kế này | `docs/spec`, `docs/thiet-ke`, `docs/mockup` |
 
 ## Chưa làm
 
@@ -21,6 +21,7 @@
 | V-04 | Bốn ảnh không còn trang nào dùng: `images/hero-san-khau.jpg`, `images/nguoi-trong-coi-nho.jpg`, `images/toi-va-chung-ta.jpg`, `images/ban-thao-tu-lieu.svg` | Vẫn đang được đưa lên web; xóa khi chủ dự án đồng ý |
 | V-05 | Sao lưu phản hồi định kỳ | Hiện chỉ có xuất Excel bằng tay |
 | V-06 | Khán phòng, sàn bóng, màu riêng từng vở | Đã đề xuất, chủ dự án chưa muốn làm |
+| V-07 | Đưa script dựng mô hình 3D vào kho hoặc sao lưu | Tệp Blender và script Python chỉ có trên máy chủ dự án. Mất máy là không dựng lại được nhân vật và phòng |
 
 ## Chưa kiểm được
 

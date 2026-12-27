@@ -6,6 +6,8 @@
   "scripts": {
     "test": "node --disable-warning=ExperimentalWarning --test kiem-tra/may-chu.test.mjs && node kiem-tra/dong-bo.mjs",
     "test:trang": "node --disable-warning=ExperimentalWarning kiem-tra/trang.mjs",
+    "mockup": "node --disable-warning=ExperimentalWarning kiem-tra/mockup.mjs",
+    "mockup:kiem": "node --disable-warning=ExperimentalWarning kiem-tra/mockup.mjs --kiem",
     "dong-bo": "node kiem-tra/dong-bo.mjs",
     "word": "node kiem-tra/tao-word.mjs"
   }
