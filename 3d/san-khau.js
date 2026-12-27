@@ -1,6 +1,6 @@
 // The director: one canvas, one scene lit at a time, blackouts between scenes, quality that follows the device.
-import { T, Kho, DuongAnh, DieuTiet, MUC, nghi, kep, muot, duongMay } from './chung.js?v=3';
-import Rem from './rem.js?v=3'; import BanViet from './ban-viet.js?v=3'; import CanhCua from './canh-cua.js?v=3'; import PhongHop from './phong-hop.js?v=3';
+import { T, Kho, DuongAnh, DieuTiet, MUC, nghi, kep, muot, duongMay } from './chung.js?v=4';
+import Rem from './rem.js?v=4'; import BanViet from './ban-viet.js?v=4'; import CanhCua from './canh-cua.js?v=4'; import PhongHop from './phong-hop.js?v=4';
 
 const Z_REM = 5.2;
 /* [progress, camera, look-at, frame shift x/y (+x puts the subject on the right), fov] : landscape, then portrait */

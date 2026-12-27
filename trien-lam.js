@@ -12,7 +12,7 @@ document.querySelector('.ban-den').addEventListener('change', e => { if (e.targe
 { const f = new FormData($('.ban-den')); vo = hien = f.get('vo') || vo; den = f.get('den') || den; lab.dataset.vo = vo; cau.textContent = CAU[vo]; dat(); }
 let thay = true; new IntersectionObserver(([x]) => thay = x.isIntersecting).observe(lab);
 try {
-  const { doGL } = await import('./3d/muc.js?v=3'), gl = doGL(); if (gl === 'khong') throw 0; const { moSan } = await import('./3d/cau.js?v=3');
+  const { doGL } = await import('./3d/muc.js?v=4'), gl = doGL(); if (gl === 'khong') throw 0; const { moSan } = await import('./3d/cau.js?v=4');
   const c = [.0, 1.50, -.35], n = [.10, 1.22, -4], duong = { cua: [[[0, c, n, [0, .17], 46], [1, c, n, [0, .17], 46]], [[0, [0, 1.5, -.1], n, [0, .14], 56], [1, [0, 1.5, -.1], n, [0, .14], 56]]], hop: [[[0, [.95, 1.62, 2.9], [.12, 1.05, -.6], [0, .08], 40], [1, [.95, 1.62, 2.9], [.12, 1.05, -.6], [0, .08], 40]], [[0, [.9, 1.7, 3.1], [.1, .9, -.3], [0, .15], 54], [1, [.9, 1.7, 3.1], [.1, .9, -.3], [0, .15], 54]]] };
   const khong = () => document.documentElement.classList.add('khong-3d'), k = () => ({ canh: hien === 'coi-nho' ? 'cua' : 'hop', p: 1, toi, moi: den === 'trang-nghiem' ? 0 : 1, doi: [...doi], mau, nghi: !thay }); dat();
   san = window.san = await moSan($('#lab'), { chi: ['cua', 'hop'], duong, tinh, k: k() }, khong); if (gl === 'mem' && san.ms > 90) { san.tat(); throw Error('may qua yeu'); }
