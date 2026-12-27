@@ -1,7 +1,7 @@
 // The acting engine. A scene is plain data (see kich/*.json): who stands where, which movement, which lamp, at what second.
 // Everything is a function of time, so a scene can be played, paused and dragged back and forth.
-import { T, Kho, DuongAnh, DieuTiet, MUC, doMay, nghi, neuLau, kep, taoKhoi, taoBui } from './chung.js?v=5';
-import { Chan } from './chan.js?v=5';
+import { T, Kho, DuongAnh, DieuTiet, MUC, doMay, nghi, neuLau, kep, taoKhoi, taoBui } from './chung.js?v=6';
+import { Chan } from './chan.js?v=6';
 const GOC = new URL('.', import.meta.url).href, V3 = T.Vector3, Q4 = T.Quaternion, DO = Math.PI / 180, Y1 = new V3(0, 1, 0), X1 = new V3(1, 0, 0);
 const em = x => x * x * (3 - 2 * x);
 /** value of a key track [[second, number | array], ...] at t */
@@ -11,7 +11,7 @@ export function noi(K, t, macDinh = 0) {
 }
 /* ---------- motion store ---------- */
 class DongTac {
-  async tai() { const [j, b] = await Promise.all([fetch(GOC + 'model/nguoi/dong-tac.json?v=5').then(r => r.json()), fetch(GOC + 'model/nguoi/dong-tac.bin?v=5').then(r => r.arrayBuffer())]); Object.assign(this, j); this.n = j.xuong.length; for (const c of Object.values(this.clip)) { c.q = new Int16Array(b, c.o, c.n * this.n * 4); c.t = new Int16Array(b, c.o + c.n * this.n * 8, c.n * 3); c.dai = (c.n - 1) / 30; } return this; }
+  async tai() { const [j, b] = await Promise.all([fetch(GOC + 'model/nguoi/dong-tac.json?v=6').then(r => r.json()), fetch(GOC + 'model/nguoi/dong-tac.bin?v=6').then(r => r.arrayBuffer())]); Object.assign(this, j); this.n = j.xuong.length; for (const c of Object.values(this.clip)) { c.q = new Int16Array(b, c.o, c.n * this.n * 4); c.t = new Int16Array(b, c.o + c.n * this.n * 8, c.n * 3); c.dai = (c.n - 1) / 30; } return this; }
   /** joint offsets at second s of a clip -> q (n*4), p (3) */
   lay(ten, s, q, p) {
     const c = this.clip[ten] || this.clip.dung; let f = c.loai === 'mot' ? kep(s / c.dai) * (c.n - 1) : ((s / c.dai) % 1 + 1) % 1 * (c.n - 1); const i = Math.min(c.n - 2, f | 0), x = f - i, N = this.n * 4, a = i * N, b = a + N;
@@ -129,7 +129,7 @@ const DEN = 5, CONE = `uniform vec4 uDP[${DEN}], uDH[${DEN}]; uniform vec3 uDM[$
 const SAN = { hop: { model: 'san_hop', cao: () => 0 }, coi: { model: 'san_coi', voan: true, /* front edges of the real steps: [z, height, half width] */ bac: [[-.63, .18, 1.22], [-.93, .36, 99]], cao: (x, z) => { const b = kep((-.72 - z) / .34); return Math.abs(x) < 1.45 ? .18 * em(kep((-.36 - z) / .3)) + .18 * em(b) : .36 * em(b); } } };
 /** the front curtain: two lit velvet halves that gather to the sides; mo = 0 closed, 1 open */
 async function rem(kho) {
-  const o = { lap: true, max: kho.muc.anh }, [map, nor, ro] = await Promise.all([kho.tai('tex/velour_velvet_Diffuse.webp', { ...o, mau: true }), kho.tai('tex/velour_velvet_nor_gl.webp', o), kho.tai('tex/velour_velvet_Rough.webp', o)]), G = new T.Group(), mo = { value: 0 }, giay = { value: 0 };
+  const o = { lap: true, max: kho.muc.anh }, [map, nor, ro] = await Promise.all([kho.tai('tex/velour_velvet_Diffuse.webp', { ...o, mau: true }), kho.tai('tex/velour_velvet_nor_gl.webp', { ...o, max: kho.muc.phu }), kho.tai('tex/velour_velvet_Rough.webp', { ...o, max: kho.muc.phu })]), G = new T.Group(), mo = { value: 0 }, giay = { value: 0 };
   for (const b of [-1, 1]) {
     const M = new T.MeshStandardMaterial({ map: map.clone(), normalMap: nor.clone(), roughnessMap: ro.clone(), color: new T.Color(.62, .035, .05), side: T.DoubleSide }); for (const t of [M.map, M.normalMap, M.roughnessMap]) { t.repeat.set(5, 4); t.needsUpdate = true; }
     M.onBeforeCompile = s => { s.uniforms.uMo = mo; s.uniforms.uGiay = giay; s.vertexShader = `uniform float uMo, uGiay;

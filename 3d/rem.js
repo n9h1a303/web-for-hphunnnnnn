@@ -1,6 +1,6 @@
 // Stage curtain: two velvet panels simulated as cloth (Verlet), hung from carriers on a track.
 // The track only moves the top edge. Folds, lag, swing and settling come from mass, gravity and fabric length.
-import { T, neuLau, LoXo, kep } from './chung.js?v=5';
+import { T, neuLau, LoXo, kep } from './chung.js?v=6';
 const TAU = Math.PI * 2;
 /* slope amplitude of a sine pleat whose arc length is `ratio` times its width */
 const BANG = (() => { const b = []; for (let i = 0; i <= 400; i++) { const m = i * .05; let l = 0; for (let k = 0; k < 64; k++) l += Math.hypot(1, m * Math.cos((k + .5) / 64 * TAU)); b.push(l / 64); } return b; })();
@@ -60,7 +60,7 @@ class Tam {
 export default class Rem {
   constructor() { this.canh = new T.Scene(); this.nhom = new T.Group(); this.canh.add(this.nhom); this.tay = { x: 0, y: 0, vx: 0, vy: 0, luc: 0, sau: 0 }; this.du = 0; }
   async tai(kho, renderer) {
-    const o = { lap: true, max: kho.muc.anh }, [map, nor, ro, sm, sn, sr] = await Promise.all([kho.tai('tex/velour_velvet_Diffuse.webp', { ...o, mau: true }), kho.tai('tex/velour_velvet_nor_gl.webp', o), kho.tai('tex/velour_velvet_Rough.webp', o), kho.tai('tex/old_wood_floor_Diffuse.webp', { ...o, mau: true }), kho.tai('tex/old_wood_floor_nor_gl.webp', o), kho.tai('tex/old_wood_floor_Rough.webp', o)]);
+    const o = { lap: true, max: kho.muc.anh }, [map, nor, ro, sm, sn, sr] = await Promise.all([kho.tai('tex/velour_velvet_Diffuse.webp', { ...o, mau: true }), kho.tai('tex/velour_velvet_nor_gl.webp', { ...o, max: kho.muc.phu }), kho.tai('tex/velour_velvet_Rough.webp', { ...o, max: kho.muc.phu }), kho.tai('tex/old_wood_floor_Diffuse.webp', { ...o, mau: true }), kho.tai('tex/old_wood_floor_nor_gl.webp', { ...o, max: kho.muc.phu }), kho.tai('tex/old_wood_floor_Rough.webp', { ...o, max: kho.muc.phu })]);
     const H = 5.7, W = 6.1;
     /* velvet: pile fibres scatter light at grazing angles, dark when seen head-on */
     const nhung = this.nhung = new T.MeshPhysicalMaterial({ color: new T.Color(.165, .003, .007), roughness: .86, normalMap: nor, normalScale: new T.Vector2(.55, .55), sheen: 1, sheenRoughness: .36, sheenColor: new T.Color(.50, .022, .026), side: T.DoubleSide });

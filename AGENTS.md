@@ -56,6 +56,7 @@ Xong nghĩa là: bốn lệnh đạt, đã tự nhìn trang ở ba cỡ màn hì
 
 ## Vài điều dễ vấp
 
+- Điện thoại có thể xóa trắng mọi canvas bất cứ lúc nào. Hình vẽ một lần rồi để yên thì chuyển thành ảnh. Trước khi tăng cỡ ảnh 3D, đọc phần bộ nhớ trong [docs/thiet-ke/3d.md](docs/thiet-ke/3d.md).
 - Tên lớp, biến và hàm viết bằng tiếng Việt không dấu, ngắn (`rem` là rèm, `den` là đèn, `mo` là mở). Bảng từ nằm ở cuối [co-ban.md](docs/thiet-ke/co-ban.md). Chú thích trong code viết tiếng Anh.
 - Sửa bất kỳ tệp nào trong `3d/` thì tăng số `?v=` ở mọi chỗ gọi, tất cả cùng một số.
 - `trang-chu.js` và 3D đọc chung một giá trị tiến trình. Đổi chiều cao một màn là đổi cả chữ lẫn máy quay.

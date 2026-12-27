@@ -1,5 +1,5 @@
 // Home page: scroll position drives one show. Text timelines and camera read the same progress, so they stay in step.
-import { gsap, ScrollTrigger, SplitText } from './3d/vendor/gsap.js?v=5';
+import { gsap, ScrollTrigger, SplitText } from './3d/vendor/gsap.js?v=6';
 gsap.registerPlugin(ScrollTrigger, SplitText);
 const $ = (s, g = document) => g.querySelector(s), $$ = (s, g = document) => [...g.querySelectorAll(s)], root = document.documentElement;
 const giam = matchMedia('(prefers-reduced-motion: reduce)').matches, tinh = giam; if (tinh) root.classList.add('tinh');
@@ -56,11 +56,16 @@ function dungChu() {
 }
 
 /* ---------- run ---------- */
+/* while a phone rebuilds its graphics, a still of the same moment stands in: never a black screen */
+let che = null; const doiChe = async v => { const o = che, k = v.i + '|' + Math.round(v.p * 12); if (!o || o.k === k) return; o.k = k; const { anhLuc } = await import('./3d/phim.js?v=6'), im = new Image(); im.src = anhLuc(v, doc()); await im.decode().catch(() => {}); if (che === o && o.k === k) o.e.style.backgroundImage = `url(${im.src})`; };
+const moChe = () => { if (che || !san) return; const e = document.createElement('div'); e.id = 'che'; e.style.backgroundImage = `url(images/man-${doc() ? 'doc' : 'ngang'}.webp)`; if (viTri(muotY).i) e.style.backgroundImage = 'none'; $('#san').after(e); che = { e, k: viTri(muotY).i ? '' : '0|0' }; root.classList.remove('co-3d'); doiChe(viTri(muotY)); };
+const dongChe = () => { const { e } = che; che = null; root.classList.add('co-3d'); setTimeout(() => { e.style.opacity = 0; setTimeout(() => e.remove(), 600); }, 250); };
 let san = null, muotY = scrollY, truoc = 0, cu = -1, cuS = '', yen = 0;
 function khung(t) {
   requestAnimationFrame(khung); const dt = Math.min(.05, (t - truoc) / 1e3 || .016); truoc = t; muotY += (scrollY - muotY) * (tinh ? 1 : 1 - Math.exp(-dt * 7)); if (Math.abs(scrollY - muotY) < .3) muotY = scrollY; const v = viTri(muotY); if (scrollY < caoMay) vang?.khung(dt);
   if (muotY !== cu) { if (!dongY) { dongY = true; root.classList.toggle('dang-mo', v.i === 0); } yen = 0; } else if (dongY && (yen += dt) > .4) { dongY = false; root.classList.remove('dang-mo'); hienNhip(); }
   if (muotY !== cu) { MAN.forEach((m, i) => { const T = TL[m.id]; if (T) T.progress(i < v.i ? 1 : i > v.i ? 0 : v.p); }); hienNhip(); cu = muotY; }
+  if (che) san.phim || !san.lai && (san.du || v.i === 0) ? dongChe() : doiChe(v);
   if (san) { const k = kichBan(v); k.y = v; k.nghi = muotY > moc[4][0] + moc[4][1] + caoMay * .46; const s = v.i + '|' + v.p + k.nghi; if (s !== cuS) { cuS = s; san.dat(k); } }
 }
 let cuW = 0, cuH = 0; function lai() { const W = root.clientWidth, H = $('.dinh').offsetHeight; if (W === cuW && H === cuH) return; cuW = W; cuH = H; do_(); cu = -1; cuS = ''; xepChu(); GO.forEach(o => { o.cu = -1; goVe(o); }); }
@@ -69,9 +74,9 @@ $('#mo').addEventListener('click', () => scrollTo({ top: moc[1][0] + moc[1][1] *
 const taiChu = fetch('3d/chu.json').then(r => r.json()); await document.fonts.ready; do_(); dungChu(); requestAnimationFrame(khung);
 taiChu.then(async d => { const { ChuVang } = await import('./chu-vang.js'); vang = new ChuVang(chu, d, false); do_(); xepChu(); lai(); });
 /* 3D in its own worker; a device that cannot carry it plays the same show from pictures */
-const phim = async l => { console.warn('chieu bang khung hinh:', l); const loi = [...(san?.loi || []), String(l)]; san?.tat?.(); const { moPhim } = await import('./3d/phim.js?v=5'); san = window.san = await moPhim($('#san'), doc()); san.loi = loi; cuS = ''; root.classList.add('co-3d'); };
+const phim = async l => { console.warn('chieu bang khung hinh:', l); const loi = [...(san?.loi || []), String(l)]; san?.tat?.(); const { moPhim } = await import('./3d/phim.js?v=6'); san = window.san = await moPhim($('#san'), doc()); san.loi = loi; cuS = ''; root.classList.add('co-3d'); };
 try {
-  const { doGL } = await import('./3d/muc.js?v=5'), gl = doGL(); if (/muc=phim/.test(location.search) || gl !== 'co') throw Error('khong co chip do hoa: ' + gl); const { moSan } = await import('./3d/cau.js?v=5'); const s = await moSan($('#san'), { tinh, k: { ...kichBan(viTri(scrollY)), y: null } }, l => phim(l).catch(() => root.classList.add('khong-3d')));
+  const { doGL } = await import('./3d/muc.js?v=6'), gl = doGL(); if (/muc=phim/.test(location.search) || gl !== 'co') throw Error('khong co chip do hoa: ' + gl); const { moSan } = await import('./3d/cau.js?v=6'); const s = await moSan($('#san'), { tinh, k: { ...kichBan(viTri(scrollY)), y: null } }, l => phim(l).catch(() => { che?.e.remove(); che = null; root.classList.add('khong-3d'); }), moChe);
   /* a real graphics chip always plays the real show, only with fewer pixels */ san = window.san = s; cuS = ''; root.classList.add('co-3d');
 } catch (e) { await phim(e.message).catch(() => root.classList.add('khong-3d')); }
 /* ?do=1 : a small read-out for checking a real phone */

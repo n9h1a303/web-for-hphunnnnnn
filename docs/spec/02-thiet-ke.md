@@ -41,7 +41,7 @@ Không có framework, không có bước build. Three.js và GSAP nằm trong `3
 | `3d/ghep.js` | Đổi biểu mẫu ở trang quản lý thành dữ liệu cảnh |
 | `3d/chung.js` | Tải tài nguyên, chất liệu, hậu kỳ, `DieuTiet` tự chỉnh độ nét |
 | `3d/muc.js` | Đoán sức máy: `cao`, `vua`, `dt` (điện thoại), `nhe` |
-| `3d/phim.js` | Buổi diễn bằng 128 khung ảnh trong `images/phim` |
+| `3d/phim.js` | Buổi diễn bằng 128 khung ảnh mỗi chiều màn hình trong `images/cuon` |
 | `3d/tieng.js` | Tiếng bước chân, đồng hồ, máy xưởng, nốt nhạc tạo ngay trên máy |
 
 Đổi mã trong `3d/` thì tăng số `?v=` ở mọi chỗ gọi, để máy đang giữ bản cũ không ghép lẫn.

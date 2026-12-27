@@ -12,6 +12,12 @@ bai('[YC-01] each act shows its own words, and scrolling back shows the same', a
   await den('van-ban', .3, 'vb1'); await den('coi-nho', .82, 'cn2'); await den('chung-ta', .5, 'ct2'); await den('van-ban', .3, 'vb1');
 });
 bai('[YC-01] the programme leads to every public page', async p => { await p.goto(U + '?muc=phim'); const H = await p.locator('#chuong-trinh .tiet').evaluateAll(a => a.map(x => x.getAttribute('href'))); assert.deepEqual([...H].sort(), CON.filter(x => x !== 'index.html').sort()); });
+/* a phone short of graphics memory restarts its graphics: every canvas on the page comes back empty */
+bai('[YC-01][YC-02] the gilded title outlives the graphics', async p => {
+  await p.goto(U + '?muc=phim'); await p.waitForSelector('.vang img', { state: 'attached', timeout: 20000 }); assert.equal(await p.locator('.vang > canvas').count(), 1, 'only the moving light may stay a canvas');
+  const s = await b.newBrowserCDPSession(); await s.send('Browser.crashGpuProcess').catch(() => {}); await p.waitForTimeout(800);
+  assert.ok(await p.evaluate(() => { const k = document.createElement('canvas'); k.width = k.height = 64; const g = k.getContext('2d', { willReadFrequently: true }); g.drawImage(document.querySelector('.vang img'), 0, 0, 64, 64); return g.getImageData(0, 0, 64, 64).data.filter((v, i) => i % 4 === 3 && v > 60).length; }) > 200);
+});
 bai('[YC-02] without 3D the show runs from pictures', async p => { await p.goto(U + '?muc=phim'); await p.waitForFunction(() => document.documentElement.classList.contains('co-3d') && document.querySelector('.dinh canvas, #san')?.width > 0); assert.equal(await p.evaluate(() => document.documentElement.classList.contains('khong-3d')), false); });
 bai('[YC-03] the shelf lists the plays in order', async p => { await p.goto(U + 'tu-kich.html'); await p.waitForSelector('.tap h2'); const T = await p.locator('.tap h2').allTextContents(); assert.match(T[0], /Người trong cõi nhớ/); assert.match(T[1], /Tôi và chúng ta/); });
 bai('[YC-04] a play has its passages; an unknown one says so', async p => { await p.goto(U + 'vo.html?id=toi-chung-ta'); await p.waitForSelector('.vo-canh'); assert.equal(await p.locator('.vo-canh').count(), 3); assert.equal(await p.locator('.man').count(), 4); await p.goto(U + 'vo.html?id=khong-co-vo'); await cho(p, '#vo', 'Không tìm thấy vở này'); });

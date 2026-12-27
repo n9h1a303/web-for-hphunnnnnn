@@ -1,18 +1,19 @@
 // Shared 3D pieces: texture and model loading, baked-light materials, the render pipeline and its device tiers.
-import * as T from './vendor/three.js?v=5';
+import * as T from './vendor/three.js?v=6';
 const GOC = new URL('.', import.meta.url).href;
 
 /* ---------- device tier ---------- */
-export { doMay } from './muc.js?v=5';
+export { doMay } from './muc.js?v=6';
+/* anh: colour textures, phu: relief and roughness, nen: baked light. A phone draws about 500 px wide, and has little graphics memory: too much at once and it restarts its graphics, wiping the page's canvases */
 export const MUC = {
-  cao: { ra: 1.5, msaa: 4, buoc: 36, anh: 1024, bui: 900, vai: [168, 26] },
-  vua: { ra: 2, msaa: 2, buoc: 20, anh: 768, bui: 420, vai: [120, 20] },
+  cao: { ra: 1.5, msaa: 4, buoc: 36, anh: 1024, bui: 900, vai: [168, 26], phu: 1024, nen: 2048 },
+  vua: { ra: 2, msaa: 2, buoc: 20, anh: 768, bui: 420, vai: [120, 20], phu: 768, nen: 2048 },
   /* phones and tablets: the edge filter does the work of msaa, whose buffers are what a phone runs out of */
-  dt: { ra: 1.25, msaa: 0, buoc: 14, anh: 512, bui: 300, vai: [120, 20] },
-  nhe: { ra: 1.1, msaa: 0, buoc: 12, anh: 512, bui: 180, vai: [84, 14] },
+  dt: { ra: 1.25, msaa: 0, buoc: 14, anh: 512, bui: 300, vai: [120, 20], phu: 256, nen: 1024, cham: 16 },
+  nhe: { ra: 1.1, msaa: 0, buoc: 12, anh: 384, bui: 180, vai: [84, 14], phu: 256, nen: 1024, cham: 16 },
 };
 /* long jobs are cut into short slices so the picture on screen keeps moving while the next scene is being built */
-let batDau = 0; export const nghi = () => new Promise(r => setTimeout(() => { batDau = performance.now(); r(); }));
+let batDau = 0; export const nghi = (ms = 0) => new Promise(r => setTimeout(() => { batDau = performance.now(); r(); }, ms));
 export const neuLau = (ms = 5) => performance.now() - batDau > ms ? nghi() : null;
 /** Watches real frame times and sets how many pixels are drawn. The size of the canvas never changes, only the picture behind it, so nothing flashes. */
 export class DieuTiet {
@@ -54,30 +55,34 @@ export class Kho {
       if (max && im.width > max) { const n = await createImageBitmap(im, { resizeWidth: max, resizeHeight: max, resizeQuality: 'medium' }); im.close(); im = n; }
       const t = new T.Texture(im); t.flipY = false; t.colorSpace = mau ? T.SRGBColorSpace : T.NoColorSpace; t.channel = kenh;
       if (lap) { t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = this.aniso; }
-      t.needsUpdate = true; return t;
+      t.needsUpdate = true; /* once on the graphics chip, the copy in ordinary memory is not needed */ t.onUpdate = () => { t.onUpdate = null; im.close(); }; return t;
     });
     this.anh.set(k, p); return p;
   }
-  async sang(ten) { const s = await this.tiLe, t = await this.tai(`light/${ten}.webp`, { mau: true, kenh: 1 }); t.generateMipmaps = false; t.minFilter = T.LinearFilter; return { t, k: s[ten] }; }
+  async sang(ten) { const s = await this.tiLe, t = await this.tai(`light/${ten}.webp`, { mau: true, kenh: 1, max: this.muc.nen }); t.generateMipmaps = false; t.minFilter = T.LinearFilter; return { t, k: s[ten] }; }
+  /** pictures that came inside a model: smaller where the tier asks for it, and freed once uploaded */
+  gon(t, max) {
+    if (!t?.image?.close) return t; return t.gon ||= (async () => { const im = t.image; if (im.width > max) { const k = max / Math.max(im.width, im.height); t.image = await createImageBitmap(im, { resizeWidth: Math.round(im.width * k), resizeHeight: Math.round(im.height * k), resizeQuality: 'medium' }); im.close(); t.needsUpdate = true; } t.onUpdate = () => { t.onUpdate = null; t.image.close(); }; return t; })();
+  }
   /** compile shaders without blocking and send textures to the GPU one at a time */
   async san(L, them = []) {
     const V = new Set(them); for (const s of L) s.traverse(o => { for (const m of [o.material].flat()) if (m) { for (const k of ['map', 'normalMap', 'roughnessMap', 'metalnessMap', 'lightMap', 'emissiveMap']) if (m[k]) V.add(m[k]); } });
     for (const s of L) { await neuLau(); const cu = this.r.getRenderTarget(); this.r.setRenderTarget(this.dem); const p = this.r.compileAsync(s, this.cam); this.r.setRenderTarget(cu); await p; }
-    for (const t of V) if (t.image && !t.xong) { t.xong = true; await nghi(); this.r.initTexture(t); } await nghi();
+    for (const t of V) if (t.image && !t.xong) { t.xong = true; await nghi(this.muc.cham); this.r.initTexture(t); } await nghi();
   }
   /** an empty reflection of the right size, so that shaders are only built once */
   get rong() { return this._rong || (this._rong = moiTruong(this.r, new T.Scene(), new T.Vector3())); }
-  model(ten) { return this.gltf.loadAsync(GOC + `model/${ten}.glb?v=5`); }
+  model(ten) { return this.gltf.loadAsync(GOC + `model/${ten}.glb?v=6`); }
   /** Turn a Blender material into the web one: tiled PBR maps by name, plus the baked light. */
   async vatLieu(m, bake) {
     const u = m.userData, n = new T.MeshStandardMaterial({ name: m.name });
     if (u.tex) {
       const o = { lap: true, max: this.muc.anh };
-      [n.map, n.normalMap, n.roughnessMap] = await Promise.all([this.tai(`tex/${u.tex}_Diffuse.webp`, { ...o, mau: true }), this.tai(`tex/${u.tex}_nor_gl.webp`, o), this.tai(`tex/${u.tex}_Rough.webp`, o)]);
+      [n.map, n.normalMap, n.roughnessMap] = await Promise.all([this.tai(`tex/${u.tex}_Diffuse.webp`, { ...o, mau: true }), this.tai(`tex/${u.tex}_nor_gl.webp`, { ...o, max: this.muc.phu }), this.tai(`tex/${u.tex}_Rough.webp`, { ...o, max: this.muc.phu })]);
       n.color.setRGB(...u.tint); n.normalScale.setScalar(u.nstr); n.roughness = 1; n.metalness = 0;
     } else if (u.file) { n.map = await this.tai(`tex/${u.file.replace(/\.\w+$/, '')}.webp`, { mau: true }); n.map.anisotropy = this.aniso; n.map.generateMipmaps = true; n.roughness = u.r; n.metalness = 0; }
     else if (u.c) { n.color.setRGB(...u.c); n.roughness = u.r; n.metalness = u.m; }
-    else { n.map = m.map; n.normalMap = m.normalMap; n.roughnessMap = m.roughnessMap; n.metalnessMap = m.metalnessMap; n.color.copy(m.color); n.roughness = m.roughness; n.metalness = m.metalness; if (n.map) n.map.anisotropy = this.aniso; n.transparent = m.transparent; n.opacity = m.opacity; n.alphaTest = m.alphaTest; }
+    else { const { anh, phu } = this.muc; await Promise.all([this.gon(m.map, anh), this.gon(m.normalMap, phu), this.gon(m.roughnessMap, phu), this.gon(m.metalnessMap, phu)]); n.map = m.map; n.normalMap = m.normalMap; n.roughnessMap = m.roughnessMap; n.metalnessMap = m.metalnessMap; n.color.copy(m.color); n.roughness = m.roughness; n.metalness = m.metalness; if (n.map) n.map.anisotropy = this.aniso; n.transparent = m.transparent; n.opacity = m.opacity; n.alphaTest = m.alphaTest; }
     if (/glass/i.test(m.name)) { n.transparent = true; n.opacity = .16; n.roughness = .06; n.metalness = 0; n.depthWrite = false; } if (/flame/i.test(m.name)) { n.emissive.setRGB(1, .5, .16); n.emissiveIntensity = 9; }
     n.side = m.side; n.lightMap = bake.t; n.lightMapIntensity = bake.k * Math.PI; n.envMapIntensity = bake.env ?? 1; n.envMap = this.rong;
     batSang(n, bake.dong, bake.doi); return n;
