@@ -51,7 +51,7 @@ export default class SanKhau {
   /** canh: scene name, p: its progress, toi: stage light 0..1, mo: curtain, them: per-scene extra */
   khung(dt, k) {
     if (this.dung) return; const { canh, p, toi = 1, mo = 1, moi = 0, loa = 0, doi = null, mau = null } = this.k = k, rem = canh === 'ban' || canh === 'ket' ? this.co.rem : null, s = this.co[canh === 'ket' ? 'ban' : canh], co = !!(s || rem); if (dt) this.dt.nhip(this.that || dt); this.giay += dt; this.toi += ((co ? toi : 0) - this.toi) * (1 - Math.exp(-dt * 12)); const u = this.da.phim.uniforms; u.toi.value = this.toi; u.loa.value.setRGB(1.9 * loa, 1.25 * loa, .62 * loa); mau ? u.am.value.lerp(_m.setRGB(...mau), 1 - Math.exp(-dt * 4)) : u.am.value.setRGB(1, 1, 1);
-    if (!co) return; if (this.toi < .004 && toi < .004 && loa < .004) { if (!this.den) { this.den = true; this.dat(canh, p); this.ve(canh); } return; } this.den = false;
+    if (!co) return; this.so = (this.so || 0) + 1; if (this.toi < .004 && toi < .004 && loa < .004) { if (!this.den) { this.den = true; this.dat(canh, p); this.ve(canh); } return; } this.den = false;
     this.dat(canh, p); this.coRem = !!rem && this.cam.position.z > Z_REM - .6; if (this.coRem) rem.buoc(mo, dt);
     if (canh === 'cua') s.buoc(kep(p < .44 ? p * .68 : .30 + (p - .44) * 2.1), dt, this.giay, this.H); else if (canh === 'hop') s.buoc(moi, dt, this.giay, this.H, doi); else s?.buoc(canh === 'ket' ? 1 : p, dt, this.giay, this.H);
     /* behind a closed curtain there is nothing to draw */

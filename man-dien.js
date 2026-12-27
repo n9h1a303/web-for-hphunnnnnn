@@ -12,7 +12,7 @@ export const trailer = V => V.trailer || (V.canh?.[0] && { ...V.canh[0], kieu: '
 export const datVo = (id, V) => kho.set(id, Promise.resolve(V));
 const co3d = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch { return false; } })();
 let san, dang, tieng = false; const gio = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`, tao = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; };
-const laySan = () => san || (san = import('./3d/dien.js').then(m => new m.SanDien(tao('canvas', 'san-3d'))).catch(e => { san = null; throw e; }));
+let matLan = 0; const laySan = () => san || (san = import('./3d/dien.js').then(m => { const s = new m.SanDien(tao('canvas', 'san-3d')); /* phones take 3D memory back when the page is left: build the stage again and carry on from the same second */ s.cv.addEventListener('webglcontextlost', () => { san = null; const d = dang; if (!d || d.s !== s) return; const c = d.chay; d.dung(); s.cv.remove(); d.s = null; const lai = () => { if (document.hidden) return document.addEventListener('visibilitychange', lai, { once: true }); if (dang === d && matLan++ < 3) d.mo(c); }; setTimeout(lai, 300); }); return s; }).catch(e => { san = null; throw e; }));
 const GOC_NHIN = [['may', 'Máy quay'], ['ghe', 'Ghế khán giả'], ['tren', 'Từ trên xuống']];
 export class ManDien {
   /** el: <figure data-vo data-canh>; K: scene data */

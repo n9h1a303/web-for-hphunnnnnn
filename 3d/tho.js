@@ -3,7 +3,7 @@ let san; const hang = []; let ban = false;
 const lam = {
   async mo({ loai, canvas, ...o }) {
     const { default: SanKhau } = await import('./san-khau.js'); san = new SanKhau(canvas, { ...o, hong: l => postMessage({ hong: l }) }); await san.tai(); san.chay(); postMessage({ xong: san.ms }); san.con.then(() => postMessage({ du: 1 })).catch(e => postMessage({ hong: String(e) }));
-    setInterval(() => postMessage({ so: { khung: san.r.info.render.frame, luc: performance.now(), ty: san.dt.ty, tran: san.dt.tran, ms: san.dt.ms, goi: san.r.info.render.calls, bo: san.r.info.memory, co: Object.keys(san.co) } }), 1500);
+    setInterval(() => postMessage({ so: { khung: san.so || 0, luc: performance.now(), ty: san.dt.ty, tran: san.dt.tran, ms: san.dt.ms, goi: san.r.info.render.calls, bo: san.r.info.memory, co: Object.keys(san.co) } }), 1500);
   },
   k(k) { if (san) san.k2 = k; else hang[0] = k; }, co([w, h]) { san?.kichCo(w, h); }, tay([x, y]) { san?.tay(x, y); }
 };

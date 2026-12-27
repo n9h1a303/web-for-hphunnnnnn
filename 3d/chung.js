@@ -7,7 +7,9 @@ export { doMay } from './muc.js';
 export const MUC = {
   cao: { ra: 1.5, msaa: 4, buoc: 36, anh: 1024, bui: 900, vai: [168, 26] },
   vua: { ra: 2, msaa: 2, buoc: 20, anh: 768, bui: 420, vai: [120, 20] },
-  nhe: { ra: 1.75, msaa: 0, buoc: 12, anh: 512, bui: 180, vai: [84, 14] },
+  /* phones and tablets: the edge filter does the work of msaa, whose buffers are what a phone runs out of */
+  dt: { ra: 1.5, msaa: 0, buoc: 14, anh: 512, bui: 300, vai: [120, 20] },
+  nhe: { ra: 1.5, msaa: 0, buoc: 12, anh: 512, bui: 180, vai: [84, 14] },
 };
 /* long jobs are cut into short slices so the picture on screen keeps moving while the next scene is being built */
 let batDau = 0; export const nghi = () => new Promise(r => setTimeout(() => { batDau = performance.now(); r(); }));
@@ -19,17 +21,17 @@ export class DieuTiet {
   dat(ty) { ty = Math.max(this.san, Math.min(this.tran, ty)); this.moi(); if (Math.abs(ty - this.ty) < .02) return false; this.ty = ty; this.doi(ty); return true; }
   /** time a few finished frames at two sizes and pick the size this GPU can hold; returns the time of one frame at that size */
   do(ve, dich = 10) {
-    const thu = ty => { this.ty = ty; this.doi(ty); ve(); ve(); const a = performance.now(); let n = 0; while (n < 3 || (n < 6 && performance.now() - a < 40)) { ve(); n++; } return (performance.now() - a) / n; };
+    const thu = ty => { this.ty = ty; this.doi(ty); ve(); ve(); /* the quickest frame counts: slow ones are the browser warming up, not the device */ let it = 1e9; const a = performance.now(); for (let n = 0; n < 3 || (n < 8 && performance.now() - a < 60); n++) { const b = performance.now(); ve(); it = Math.min(it, performance.now() - b); } return Math.max(.3, it); };
     const x = Math.min(1, this.tran), y = x * .6, a = thu(x), b = a > 120 ? a : thu(y), k = Math.max(1e-3, (a - b) / (x * x - y * y)), c = Math.max(0, a - k * x * x); this.ms = [a, b]; this.ty = 0; /* time that does not shrink with the picture belongs to the processor: blurring would not buy it back */ this.dat(Math.sqrt(Math.max(dich - c, dich * .45) / k)); return c + k * this.ty * this.ty;
   }
   nhip(dt) {
     if (dt > .2) return this.moi(); this.n++; this.tong += dt; if (this.n < 40) return; const tb = this.tong / this.n; this.moi(); if (this.nghi > 0) { this.nghi--; return; }
     if (tb > .0205) {
-      this.tot = 0; if (this.leo) { this.tran = Math.max(this.san, this.ty / 1.15); this.leo = false; return this.dat(this.tran); }
+      this.tot = 0; if (this.leo) { this.tran = Math.max(this.san, this.ty / 1.25); this.leo = false; return this.dat(this.tran); }
       /* fewer pixels did not help twice running: the screen itself is slow (power saving), so give the sharpness back.
          Before that, try a smaller canvas: on some browsers handing the finished picture to the page is the slow part */
       if (this.truoc && tb > this.truoc * .94) { if (++this.khong >= 2) { this.khong = 0; if (this.nhoRa?.()) { this.truoc = tb; return this.moi(); } this.truoc = 0; this.nghi = 25; return this.dat(this.goc); } } else { this.khong = 0; if (!this.truoc) this.goc = this.ty; } this.truoc = tb; this.dat(this.ty * .82);
-    } else { this.truoc = this.khong = 0; this.leo = false; if (++this.tot > 7 && this.ty < this.tran) { this.tot = 0; this.leo = true; this.dat(this.ty * 1.15); } }
+    } else { this.truoc = this.khong = 0; this.leo = false; if (++this.tot > 2 && this.ty < this.tran) { this.tot = 0; this.leo = true; this.dat(this.ty * 1.25); } }
   }
 }
 
